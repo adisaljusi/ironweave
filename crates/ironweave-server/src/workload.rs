@@ -5,7 +5,7 @@ use ironweave_runtime::{
 };
 use order_support::recovery::{self, OrderReceiver};
 use serde_json::Value;
-use std::{future::Future, path::PathBuf, pin::Pin, sync::Arc};
+use std::{fmt::Write, future::Future, path::PathBuf, pin::Pin, sync::Arc};
 pub type Build<'a> = Pin<Box<dyn Future<Output = StoreResult<Graph<Value>>> + Send + 'a>>;
 pub trait Workload: Send + Sync {
     fn version(&self) -> GraphVersion;
@@ -25,12 +25,10 @@ impl Workload for OrderSupport {
     fn build(&self, lease: Arc<Lease>, diagnostics: DiagnosticSink) -> Build<'_> {
         Box::pin(async move {
             // Tenant bytes are encoded so arbitrary host identifiers cannot traverse directories.
-            let tenant: String = lease
-                .thread()
-                .tenant
-                .bytes()
-                .map(|b| format!("{b:02x}"))
-                .collect();
+            let mut tenant = String::with_capacity(lease.thread().tenant.len() * 2);
+            for byte in lease.thread().tenant.bytes() {
+                write!(tenant, "{byte:02x}").expect("writing to a String is infallible");
+            }
             let receiver = OrderReceiver::open(self.0.join(format!("{tenant}.db")), true).await?;
             recovery::observed_workflow(
                 lease,

@@ -41,7 +41,7 @@ pub struct Service {
 }
 #[derive(Clone)]
 pub struct Tenant(pub String);
-/// Add host-owned routes to the same authenticated namespace. Handlers receive Extension<Tenant>.
+/// Add host-owned routes to the same authenticated namespace. Handlers receive `Extension<Tenant>`.
 pub fn router(service: Service, extensions: Router<Service>) -> Router {
     let api = Router::new()
         .route("/threads", get(api::threads).post(api::create))
