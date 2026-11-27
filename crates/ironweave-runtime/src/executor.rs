@@ -30,15 +30,27 @@ impl Default for RunLimits {
     }
 }
 
+/// A cloneable signal that can cancel a graph while its owner awaits completion.
+#[derive(Clone)]
+pub struct RunCancellation(watch::Sender<bool>);
+impl RunCancellation {
+    pub fn cancel(&self) {
+        self.0.send_replace(true);
+    }
+}
+
 /// Owning handle. Dropping it requests cancellation. Await `wait` to join all owned work.
 pub struct Run<V> {
     current: Current<V>,
-    stop: watch::Sender<bool>,
+    stop: RunCancellation,
     task: JoinHandle<()>,
 }
 impl<V: Clone> Run<V> {
     pub fn cancel(&self) {
-        self.stop.send_replace(true);
+        self.stop.cancel();
+    }
+    pub fn cancellation(&self) -> RunCancellation {
+        self.stop.clone()
     }
     pub fn snapshot(&self) -> Snapshot<V> {
         self.current.lock().expect("snapshot lock").clone()
@@ -52,7 +64,7 @@ impl<V: Clone> Run<V> {
 }
 impl<V> Drop for Run<V> {
     fn drop(&mut self) {
-        self.stop.send_replace(true);
+        self.stop.cancel();
     }
 }
 
@@ -145,7 +157,7 @@ impl<V: StateValue> Graph<V> {
         (
             Run {
                 current: current.clone(),
-                stop,
+                stop: RunCancellation(stop),
                 task,
             },
             Observer {

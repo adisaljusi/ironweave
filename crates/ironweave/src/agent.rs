@@ -3,7 +3,9 @@ pub(crate) mod model;
 mod tools;
 use crate::middleware::*;
 use ironweave_core::*;
-pub use ironweave_runtime::{EventKind, Observer, RunIdentity, RunLimits, RunStatus};
+pub use ironweave_runtime::{
+    EventKind, Observer, RunCancellation, RunIdentity, RunLimits, RunStatus,
+};
 use ironweave_runtime::{GraphBuilder, GraphError, Run, RunError, State};
 use serde_json::{Value, json};
 use std::{
@@ -86,6 +88,9 @@ pub struct AgentRun {
     failure: Failure,
 }
 impl AgentRun {
+    pub fn cancellation(&self) -> RunCancellation {
+        self.run.cancellation()
+    }
     pub fn cancel(&self) {
         self.run.cancel()
     }

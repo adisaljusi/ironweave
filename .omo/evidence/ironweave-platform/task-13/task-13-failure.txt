@@ -1,0 +1,12 @@
+cargo test --locked -p ironweave --test delegation -- --exact restricted_child --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/delegation.rs (target/debug/deps/delegation-63a70e88c4b689c7)
+
+running 1 test
+Cross-workspace read and refund denied. Zero refund dispatches and zero failed child records.
+Joined two graph runs after cancellation: [(RunIdentity { thread: "support", run: "order-42/child-1", parent: Some("order-42") }, Failed(Cancelled)), (RunIdentity { thread: "support", run: "order-42/child-2", parent: Some("order-42") }, Failed(Cancelled))]
+test restricted_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+
+Exit 0

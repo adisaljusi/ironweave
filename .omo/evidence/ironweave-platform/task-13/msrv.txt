@@ -1,0 +1,124 @@
+cargo +1.85.0 test --locked -p ironweave -p ironweave-runtime --all-features
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.45s
+     Running unittests src/lib.rs (target/debug/deps/ironweave-a23a0d8638b083e2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composition.rs (target/debug/deps/composition-1cce4dc3ad854a53)
+
+running 2 tests
+test invalid_binding ... ok
+test ordered_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/consumer.rs (target/debug/deps/consumer-037b7fba77cc6b7c)
+
+running 4 tests
+test streaming_requires_a_capable_model ... ok
+test unsupported_input ... ok
+test unsupported_declarations_fail_before_model_dispatch ... ok
+test customer_invokes_model ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/delegation.rs (target/debug/deps/delegation-97eeaa7a39c18263)
+
+running 5 tests
+test restrictions::cancel_before_merge ... ok
+test context::allocated_child_budgets ... ok
+test specialist_handoff ... ok
+test restricted_child ... ok
+test context::offloaded_context ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/order_agent.rs (target/debug/deps/order_agent-9f9e1e42517fe047)
+
+running 4 tests
+test live_text_reaches_observer_before_model_completion ... ok
+test host_supplies_external_result_for_the_registered_call ... ok
+test interleaved_tools ... ok
+test invalid_or_incomplete ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/policy.rs (target/debug/deps/policy-e6968545500e567f)
+
+running 3 tests
+test dropped_handle_finishes_middleware ... ok
+test blocked_dispatch ... ok
+test route_by_decision ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/structured.rs (target/debug/deps/structured-1d00ab7824930358)
+
+running 4 tests
+test registration_rejects_invalid_and_external_schemas ... ok
+test refusal_or_exhaustion ... ok
+test both_strategies ... ok
+test invalid_native_data_and_malformed_tool_calls ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_runtime-1cd31886cec099ec)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/checkpoint_races.rs (target/debug/deps/checkpoint_races-11601d68d7d9412a)
+
+running 4 tests
+test obsolete_handle_cannot_cancel_another_run ... ok
+test review_cannot_authorize_another_thread_or_tenant ... ok
+test late_receiver_reply_resolves_concurrent_uncertainty ... ok
+test stale_loop_snapshot_cannot_replace_committed_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/graph_execution.rs (target/debug/deps/graph_execution-02f78b13367f52c8)
+
+running 3 tests
+test conflict_and_cancel ... ok
+test parallel_join ... ok
+test reducer_panic_terminates_run_at_previous_revision ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/progress.rs (target/debug/deps/progress-f3794912d41ca473)
+
+running 1 test
+test progress_precedes_commit_and_expires_with_node ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/state_isolation.rs (target/debug/deps/state_isolation-eff756e2a43a0303)
+
+running 1 test
+test failed_structured_edit_preserves_committed_and_retained_revisions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave
+
+running 4 tests
+test crates/ironweave/src/middleware.rs - middleware::Middleware (line 141) ... ok
+test crates/ironweave/src/structured.rs - structured::StructuredOutput (line 51) ... ok
+test crates/ironweave/src/decisions.rs - decisions::DecisionModel (line 48) ... ok
+test crates/ironweave/src/harness/mod.rs - harness (line 5) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+   Doc-tests ironweave_runtime
+
+running 1 test
+test crates/ironweave-runtime/src/value.rs - value::StateValue (line 16) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+Exit 0

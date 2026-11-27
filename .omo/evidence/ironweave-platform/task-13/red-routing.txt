@@ -1,0 +1,10 @@
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0432]: unresolved import `ironweave::harness`
+ --> crates/ironweave/tests/delegation.rs:2:27
+  |
+2 | use ironweave::{agent::*, harness::*, *};
+  |                           ^^^^^^^ could not find `harness` in `ironweave`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "delegation") due to 1 previous error

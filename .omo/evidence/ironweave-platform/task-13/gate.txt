@@ -1,0 +1,21 @@
+recommendation APPROVE
+blockers []
+originalIntent / desiredOutcome: Delegate scoped tasks, collect only summaries, and send the next turn to a selected specialist via the existing agent graph.
+userOutcomeReview: Checked explicit input, child run and parent IDs, delegated tools, instruction loading, scoped workspace, real call budgets, stateful handoff, child joining and summary privacy. The cancellation-before-merge case failed before the implementation fix and passed on a fresh rebuild after the fix.
+checkedArtifacts: crates/ironweave/src/harness/{mod,specialist,workspace,planning,cancellation}.rs and crates/ironweave/tests/{delegation.rs,delegation/context.rs,delegation/restrictions.rs}. Five public integration cases passed independently.
+Programming / remove-ai-slops: Child observations at model, tools, middleware and public history verify effects. No deletion-only, tautological or implementation-mirroring tests observed. The encapsulated cancellation state synchronizes real concurrent operations.
+evidenceGaps: No standalone code review report documenting the skill pass. Direct review completed. Local fixtures only.
+
+running 1 test
+parent order-42 retained child summaries [ChildSummary { specialist: "orders", identity: RunIdentity { thread: "support", run: "order-42/child-1", parent: Some("order-42") }, summary: "both found" }, ChildSummary { specialist: "returns", identity: RunIdentity { thread: "support", run: "order-42/child-2", parent: Some("order-42") }, summary: "eligible" }, ChildSummary { specialist: "returns", identity: RunIdentity { thread: "support", run: "order-42/child-3", parent: Some("order-42") }, summary: "both found" }]
+test specialist_handoff ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.01s
+
+
+running 1 test
+Cross-workspace read and refund denied. Zero refund dispatches and zero failed child records.
+Joined two graph runs after cancellation: [(RunIdentity { thread: "support", run: "order-42/child-1", parent: Some("order-42") }, Failed(Cancelled)), (RunIdentity { thread: "support", run: "order-42/child-2", parent: Some("order-42") }, Failed(Cancelled))]
+test restricted_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s

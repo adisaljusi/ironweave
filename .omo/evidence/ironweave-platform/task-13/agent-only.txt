@@ -1,0 +1,15 @@
+cargo test --locked -p ironweave --no-default-features --features agent --test delegation
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.30s
+     Running tests/delegation.rs (target/debug/deps/delegation-e987a6bd1ccf35bc)
+
+running 5 tests
+test restrictions::cancel_before_merge ... ok
+test context::allocated_child_budgets ... ok
+test specialist_handoff ... ok
+test restricted_child ... ok
+test context::offloaded_context ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+Exit 0

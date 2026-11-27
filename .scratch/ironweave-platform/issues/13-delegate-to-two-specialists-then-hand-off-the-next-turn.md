@@ -8,9 +8,11 @@ Let a parent delegate scoped inputs, tools and budgets to two child agents and r
 
 ## Acceptance criteria
 
-- [ ] Two children of the same parent have distinct run IDs, receive their assigned inputs and return summaries. The chosen specialist supplies the next turn’s prompt and tools. Named instructions load on demand.
-- [ ] A child cannot access another workspace or call an undelegated tool. Cancelling the parent reaches both children. Their private working transcripts stay out of the parent result.
+- [x] Two children of the same parent have distinct run IDs, receive their assigned inputs and return summaries. The chosen specialist supplies the next turn’s prompt and tools. Named instructions load on demand.
+- [x] A child cannot access another workspace or call an undelegated tool. Cancelling the parent reaches both children. Their private working transcripts stay out of the parent result.
 
 [Spec](../spec.md) · [Plan task 13](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 13 evidence](../../../.omo/evidence/ironweave-platform/task-13/)

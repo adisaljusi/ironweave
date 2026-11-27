@@ -8,7 +8,7 @@ mod state;
 mod value;
 
 pub use events::*;
-pub use executor::{Run, RunLimits};
+pub use executor::{Run, RunCancellation, RunLimits};
 pub use graph::{Graph, GraphBuilder, GraphError, NodeContext, NodeOutput};
 pub use state::{RunError, State};
 

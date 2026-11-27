@@ -1,0 +1,11 @@
+cargo test --locked -p ironweave --test delegation -- --exact restrictions::cancel_before_merge --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.37s
+     Running tests/delegation.rs (target/debug/deps/delegation-63a70e88c4b689c7)
+
+running 1 test
+test restrictions::cancel_before_merge ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+Exit 0

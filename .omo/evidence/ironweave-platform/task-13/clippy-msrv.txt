@@ -1,0 +1,4 @@
+cargo +1.85.0 clippy --locked -p ironweave -p ironweave-runtime --all-targets --all-features -- -D warnings
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.07s
+Exit 0

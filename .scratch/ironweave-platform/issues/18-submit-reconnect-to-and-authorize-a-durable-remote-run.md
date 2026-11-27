@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 
-Blocked by: 16, 14, 10
+Blocked by: 16, 14, 10, 13
 
 Let an authenticated caller submit, cancel, inspect and resume tenant-owned work through the versioned HTTP API. Persist committed events, resume SSE using a run-local cursor, and offer authorized snapshot resynchronization. Workers continue independently of an HTTP connection.
 

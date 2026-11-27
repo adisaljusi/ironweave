@@ -1,0 +1,2 @@
+cargo fmt -p ironweave -p ironweave-runtime -- --check
+Exit 0

@@ -14,3 +14,6 @@ pub mod structured;
 pub mod decisions;
 #[cfg(feature = "agent")]
 pub mod middleware;
+
+#[cfg(feature = "agent")]
+pub mod harness;

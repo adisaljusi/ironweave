@@ -1,0 +1,21 @@
+    Blocking waiting for file lock on build directory
+    Blocking waiting for file lock on artifact directory
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.79s
+     Running tests/delegation.rs (target/debug/deps/delegation-63a70e88c4b689c7)
+
+running 1 test
+
+thread 'restrictions::cancel_before_merge' (96893376) panicked at crates/ironweave/tests/delegation/restrictions.rs:176:5:
+Ok([ChildSummary { specialist: "orders", identity: RunIdentity { thread: "support", run: "order-42/child-1", parent: Some("order-42") }, summary: "shipment found" }])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test restrictions::cancel_before_merge ... FAILED
+
+failures:
+
+failures:
+    restrictions::cancel_before_merge
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test delegation`

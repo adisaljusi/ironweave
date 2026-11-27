@@ -107,12 +107,12 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
 | 10 | `crates/ironweave-core/src/store.rs`, `crates/ironweave-sqlite/src/store.rs`, `crates/ironweave-sqlite/tests/memory.rs` | 8 (thread identity and SQLite/checkpoint fixtures) | 16, 18 |
 | 11 | `crates/ironweave-retrieval`, `fixtures/orders/policies` | 4 (fixed prompt workflows), 6 (agent tool interface) | 17, 21 |
 | 12 | `crates/ironweave-mcp`, `fixtures/mcp` | 8 (interrupted calls and external result correlation) | 21 |
-| 13 | `crates/ironweave/src/harness`, `crates/ironweave/tests/delegation.rs` | 9 (policy wrappers and run-specific tool availability) | 21 |
+| 13 | `crates/ironweave/src/harness`, `crates/ironweave/tests/delegation.rs` | 9 (policy wrappers and run-specific tool availability) | 18, 21 |
 | 14 | `crates/ironweave-observe`, `fixtures/telemetry` | 6 (model/tool events on the shared scheduler) | 17, 18 |
 | 15 | `crates/ironweave/src/cache.rs`, `crates/ironweave/tests/model_cache.rs` | 5 (two distinct model adapters), 7 (schema/strategy in the request) | 21 |
 | 16 | `crates/ironweave-postgres`, `compose.yaml`, `crates/ironweave-postgres/migrations` | 8 (checkpoint, approvals and effect invariants), 10 (shared namespaced store contract and conformance cases) | 18 |
 | 17 | `crates/ironweave-eval`, `fixtures/evals/order-support` | 14 (trace records as sampled production input), 11 (retrieval target and independent evidence) | 20, 21 |
-| 18 | `crates/ironweave-server`, `docs/protocol/v1.md`, `fixtures/server` | 16 (transactional queue, checkpoint and memory adapters), 14 (trace and cost records), 10 (store namespace contract) | 19, 20 |
+| 18 | `crates/ironweave-server`, `docs/protocol/v1.md`, `fixtures/server` | 16 (transactional queue, checkpoint and memory adapters), 14 (trace and cost records), 10 (store namespace contract), 13 (shared cancellation handle for supervised runs) | 19, 20 |
 | 19 | `crates/ironweave-client`, `crates/ironweave-cli` | 18 (versioned remote protocol and test service) | 21 |
 | 20 | `studio`, `crates/ironweave-server/src/studio.rs`, `crates/ironweave-server/tests/studio_api.rs` | 18 (authorized HTTP and SSE interfaces), 17 (experiment and comparison shape) | 21 |
 | 21 | `docs/support-matrix.md`, `README.md`, `examples/order-support`, `qa/order-support`, `.github/workflows/ci.yml` | 4 (composition), 7 (structured outputs), 9 (decision policies), 11 (cited retrieval), 12 (MCP), 13 (delegation), 15 (cache), 17 (experiments), 19 (SDK and CLI), 20 (Studio) | F1–F4 |
@@ -229,9 +229,9 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Invalid schema/input, unknown correlation ID or failed negotiation fails the relevant call. A provider-hosted result takes the model-adapter path and produces zero local/MCP calls. Run `cargo test --locked -p ironweave-mcp --test mcp_flow -- --exact untrusted_result --nocapture`. Evidence `E/task-12-failure.txt`.
   - Commit: Y | `feat(mcp): call a discovered MCP tool and answer its request for input`
 
-- [ ] 13. Delegate to two specialists, then hand off the next turn
+- [x] 13. Delegate to two specialists, then hand off the next turn
   - Recommended task executor category: unspecified-high — Checks composition and scope across parent and child runs.
-  - Closes: GAP-4. Wave 6. Blocked by: 9. Blocks: 21.
+  - Closes: GAP-4. Wave 6. Blocked by: 9. Blocks: 18, 21.
   - References: L row 12; G § Optional agent harness. Write paths: `crates/ironweave/src/harness`, `crates/ironweave/tests/delegation.rs`.
   - Deliverable: Compose child agents from the existing builder. Pass explicit input, tool set, bounded budget and result to each child; preserve parent IDs. Implement router, stateful handoff and on-demand named instructions. Demonstrate an optional planning list and a caller-injected scoped in-memory workspace for context offload. Keep the child's transcript private to its run. All of these use the existing executor.
   - Acceptance and happy-path QA: Two children receive only their assigned inputs, return summaries, and have distinct child IDs under one parent. The next turn uses the selected specialist's prompt and tools; named instructions load on demand. Run `cargo test --locked -p ironweave --test delegation -- --exact specialist_handoff --nocapture`. Evidence `E/task-13-happy.txt`.
@@ -276,7 +276,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
 
 - [ ] 18. Submit, reconnect to and authorize a durable remote run
   - Recommended task executor category: deep-high — A consistent tenant boundary spans queue, recovery and streaming.
-  - Closes: GAP-2, GAP-3, GAP-5, GAP-6. Wave 7. Blocked by: 16, 14, 10. Blocks: 19, 20.
+  - Closes: GAP-2, GAP-3, GAP-5, GAP-6. Wave 7. Blocked by: 16, 14, 10, 13. Blocks: 19, 20.
   - References: G §§ Agent Server, Deployment; A §§ Runs and streams, Operations and privacy; S § Workspace. Write paths: `crates/ironweave-server`, `docs/protocol/v1.md`, `fixtures/server`.
   - Deliverable: Expose an Axum JSON/HTTP API under /v1 for threads, submit/get/cancel runs, events via SSE, interrupt decisions, thread memory, checkpoints and trace inspection. Use a host-provided bearer credential resolver with a static config-backed implementation for self-hosting; derive tenant from auth. Support tenant-scoped Idempotency-Key, immutable run/interrupt IDs, expected revision and run-local event cursors. Same key with conflicting body returns conflict. Persist committed events for reconnect; expired cursors return an explicit resync response and an authorized snapshot path. Host SQLx-backed workers separately from the HTTP request lifecycle; supply a self-hosted runbook and health/readiness endpoints.
   - Acceptance and happy-path QA: Drop the first submission reply after commit, retry, and see the same run ID. Disconnect the SSE client, restart the server, reconnect by cursor, see a pending approval once, and resume to the expected final state. Exercise expired-cursor resync. Run `cargo test --locked -p ironweave-server --test remote_runs -- --exact lost_reply_and_resume --nocapture`. Evidence `E/task-18-happy.txt`.

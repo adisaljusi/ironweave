@@ -1,0 +1,16 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0599]: no method named `cancellation` found for struct `ironweave::harness::Harness` in the current scope
+   --> crates/ironweave/tests/delegation.rs:291:26
+    |
+291 |     let parent = session.cancellation();
+    |                          ^^^^^^^^^^^^ method not found in `ironweave::harness::Harness`
+
+error[E0599]: no variant, associated function, or constant named `Cancelled` found for enum `ironweave::harness::HarnessError` in the current scope
+   --> crates/ironweave/tests/delegation.rs:302:107
+    |
+302 |         assert!(matches!(session.route([Assignment::new("a","later",Budget::new(1,0))]),Err(HarnessError::Cancelled)));
+    |                                                                                                           ^^^^^^^^^ variant, associated function, or constant not found in `ironweave::harness::HarnessError`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `ironweave` (test "delegation") due to 2 previous errors
