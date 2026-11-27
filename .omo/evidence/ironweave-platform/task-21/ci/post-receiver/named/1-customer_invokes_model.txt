@@ -1,0 +1,12 @@
+cargo test --locked -p ironweave --test consumer -- --exact customer_invokes_model --nocapture
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 1.58s
+     Running tests/consumer.rs (target/task21-clean/debug/deps/consumer-7cb6b0877fb80b7a)
+
+running 1 test
+A-104 response: ModelResponse { model: ModelId("fixture-status"), content: [Text("A-104"), Text("processing")], usage: Some(Usage { input_tokens: 5, output_tokens: 2 }), provider_metadata: {} }
+test customer_invokes_model ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

@@ -1,0 +1,11 @@
+cargo test --locked -p ironweave-openai --test responses_wire -- --exact broken_stream --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.32s
+     Running tests/responses_wire.rs (target/task21-clean/debug/deps/responses_wire-f28f9ec32211379b)
+
+running 1 test
+disconnect after one valid tool delta: terminal InvalidResponse, zero completed calls
+observed typed refusal and refusal delta, invalid protocol/arguments, 429, 401 and transport failure with redacted diagnostics
+test broken_stream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+

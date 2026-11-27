@@ -1,9 +1,5 @@
 cargo test --locked -p order-support --test qualified_flow -- --exact release_boundaries --nocapture
-    Blocking waiting for file lock on package cache
-    Blocking waiting for file lock on package cache
-    Blocking waiting for file lock on package cache
-    Blocking waiting for file lock on build directory
-    Finished `test` profile [unoptimized] target(s) in 6.91s
+    Finished `test` profile [unoptimized] target(s) in 0.22s
      Running tests/qualified_flow.rs (target/task21-clean/debug/deps/qualified_flow-494014d7f24ebf1a)
 
 running 1 test
@@ -17,5 +13,5 @@ post-write child exit 73, foreign current and historic checkpoints missing, reco
 model calls after original, repeated, changed tool schema: 1, 1, 2
 test release_boundaries ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.57s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.33s
 

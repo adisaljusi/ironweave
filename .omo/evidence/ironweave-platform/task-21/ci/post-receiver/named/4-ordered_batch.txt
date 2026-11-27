@@ -1,0 +1,14 @@
+cargo test --locked -p ironweave --test composition -- --exact ordered_batch --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.92s
+     Running tests/composition.rs (target/task21-clean/debug/deps/composition-2caf998ea15df030)
+
+running 1 test
+history and rendered input: [Message { role: System, content: [Text("Read the order")] }, Message { role: User, content: [Text("Previous order")] }, Message { role: Assistant, content: [Text("Delivered")] }, Message { role: User, content: [Text("Order 101")] }]
+completion order ["202", "303", "101"], input-order results [101, 202, 303], peak=2, calls=3
+streamed text fragment 7, parsed completion 707, streams=1
+public graph fan-out parsed {"first": 41, "second": 82}, calls=2
+test ordered_batch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

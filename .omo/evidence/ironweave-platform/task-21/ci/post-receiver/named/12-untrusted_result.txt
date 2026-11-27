@@ -1,0 +1,16 @@
+cargo test --locked -p ironweave-mcp --test mcp_flow -- --exact untrusted_result --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.41s
+     Running tests/mcp_flow.rs (target/task21-clean/debug/deps/mcp_flow-786f844a759b7101)
+
+running 1 test
+schema: invalid tool or elicitation schema: "invalid" is not valid under any of the schemas listed in the 'anyOf' keyword, zero calls
+version: unsupported server negotiation: 1900-01-01 with capabilities {"tools":{}}, zero calls
+capabilities: unsupported server negotiation: 2025-06-18 with capabilities {}, zero calls
+correlation: MCP transport failed: conflict initialized response id: expected 0, got unknown, zero calls
+Invalid input, denied tool and provider-hosted mcp_call: zero local and zero MCP dispatches
+Unknown model call ID rejected, decline consumed once on the original wire request
+Invalid structuredContent rejected against the discovered outputSchema
+test untrusted_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.43s
+

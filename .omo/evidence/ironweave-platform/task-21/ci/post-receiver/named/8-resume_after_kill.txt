@@ -1,0 +1,18 @@
+cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact resume_after_kill --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.42s
+     Running tests/order_recovery.rs (target/task21-clean/debug/deps/order_recovery-a5e46b1ca3108146)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+keyed crash and restart ledger Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }
+test resume_after_kill ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.10s
+

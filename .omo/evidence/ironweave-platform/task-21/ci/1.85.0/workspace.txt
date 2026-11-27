@@ -1,0 +1,2444 @@
++ rustc --version
+rustc 1.85.0 (4d91de4e4 2025-02-17)
++ cargo fmt --all -- --check
++ cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+    Checking ring v0.17.14
+    Checking rustls-webpki v0.103.17
+    Checking rustls v0.23.46
+    Checking tokio-rustls v0.26.6
+    Checking sqlx-core v0.8.6
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.12.28
+    Checking ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Checking ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Checking ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Checking ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+    Checking rmcp v0.6.4
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+    Checking sqlx-sqlite v0.8.6
+    Checking sqlx-postgres v0.8.6
+    Checking ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Checking ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Checking ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.81s
++ cargo build --locked --workspace
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.95s
++ cargo test --locked --workspace
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.63s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave-e856de81011f7a1d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composition.rs (target/ci/1.85.0/debug/deps/composition-6400af8901988e19)
+
+running 2 tests
+test invalid_binding ... ok
+test ordered_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/consumer.rs (target/ci/1.85.0/debug/deps/consumer-725b69d129d4e13a)
+
+running 4 tests
+test streaming_requires_a_capable_model ... ok
+test customer_invokes_model ... ok
+test unsupported_declarations_fail_before_model_dispatch ... ok
+test unsupported_input ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/delegation.rs (target/ci/1.85.0/debug/deps/delegation-ea83530807ff0f8a)
+
+running 5 tests
+test restrictions::cancel_before_merge ... ok
+test context::allocated_child_budgets ... ok
+test specialist_handoff ... ok
+test restricted_child ... ok
+test context::offloaded_context ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/model_cache.rs (target/ci/1.85.0/debug/deps/model_cache-a72abb316b760cee)
+
+running 7 tests
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+test changed_scope ... ok
+test same_request ... ok
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... ok
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/order_agent.rs (target/ci/1.85.0/debug/deps/order_agent-c26c5c7bd705a0bb)
+
+running 4 tests
+test live_text_reaches_observer_before_model_completion ... ok
+test host_supplies_external_result_for_the_registered_call ... ok
+test interleaved_tools ... ok
+test invalid_or_incomplete ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/policy.rs (target/ci/1.85.0/debug/deps/policy-5933bb52d5f9b3ec)
+
+running 3 tests
+test dropped_handle_finishes_middleware ... ok
+test blocked_dispatch ... ok
+test route_by_decision ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/structured.rs (target/ci/1.85.0/debug/deps/structured-e876725521b023f2)
+
+running 4 tests
+test registration_rejects_invalid_and_external_schemas ... ok
+test both_strategies ... ok
+test refusal_or_exhaustion ... ok
+test invalid_native_data_and_malformed_tool_calls ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_anthropic-1f6a7b0d9312eb23)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/messages_wire.rs (target/ci/1.85.0/debug/deps/messages_wire-e5628bdc9d005120)
+
+running 6 tests
+test native::redirect_returns_provider_status_without_forwarding_the_key ... ok
+test native::tool_use_retains_provider_caller_metadata ... ok
+test native::sends_image_and_schema_and_retains_native_details ... ok
+test native::partial_text_and_refusal_explanation_survive_both_wire_modes ... ok
+test two_protocols ... ok
+test unsupported_or_truncated ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/ironweave-4d25852fc1862ad5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote_cli.rs (target/ci/1.85.0/debug/deps/remote_cli-74fdc335b60d05a1)
+
+running 3 tests
+test sdk_then_cli ... ok
+test invalid_decision ... ok
+test reject_and_cancel_before_dispatch ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.60s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_client-0f4ebe39475addff)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/watch.rs (target/ci/1.85.0/debug/deps/watch-844a78320c14482c)
+
+running 2 tests
+test live_resync_applies_checkpoint_before_resuming ... ok
+test server_locations_cannot_forward_the_credential ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_core-5517ce4dd67e68f3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_eval-5ac28fa6435c7db7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/experiment.rs (target/ci/1.85.0/debug/deps/experiment-d7ef798611ca231d)
+
+running 2 tests
+test evaluation_failure ... ok
+test regression_detected ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_mcp-8208ce7904c4e929)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mcp_flow.rs (target/ci/1.85.0/debug/deps/mcp_flow-d63a403f5c8c01de)
+
+running 3 tests
+test dropped_form_releases_graph_interrupt ... ok
+test elicited_result ... ok
+test untrusted_result ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_observe-01e1d652e4c5b56d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/child_run.rs (target/ci/1.85.0/debug/deps/child_run-df66e19bd76c1242)
+
+running 1 test
+test detached_child_threads_keep_the_parent_trace_and_select_only_allowed_payloads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/otlp_receiver.rs (target/ci/1.85.0/debug/deps/otlp_receiver-f23bcebd505968fb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/trace_export.rs (target/ci/1.85.0/debug/deps/trace_export-4026a5d26cbe42bd)
+
+running 2 tests
+test failed_export ... ok
+test nested_trace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_openai-6861ff3c750237f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/responses_wire.rs (target/ci/1.85.0/debug/deps/responses_wire-bf71756934c0d4b9)
+
+running 2 tests
+test ordered_response ... ok
+test broken_stream ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_postgres-6cee71d3bdab1e3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/leased_runs.rs (target/ci/1.85.0/debug/deps/leased_runs-339109e2f90918ea)
+
+running 4 tests
+test process_worker ... ignored, worker process entry point spawned by the two leased-run tests
+
+running 1 test
+test storage_contract ... ok
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.07s
+
+
+running 1 test
+test worker_takeover ... ok
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+
+running 1 test
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.07s
+
+test stale_fence ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.73s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_retrieval-23667fd55efedee9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cited_answers.rs (target/ci/1.85.0/debug/deps/cited_answers-f16d93eee86f2166)
+
+running 2 tests
+test empty_evidence ... ok
+test cited_answers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_runtime-af022986edf67257)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/checkpoint_races.rs (target/ci/1.85.0/debug/deps/checkpoint_races-b151d888e4eed8d7)
+
+running 4 tests
+test review_cannot_authorize_another_thread_or_tenant ... ok
+test obsolete_handle_cannot_cancel_another_run ... ok
+test late_receiver_reply_resolves_concurrent_uncertainty ... ok
+test stale_loop_snapshot_cannot_replace_committed_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/graph_execution.rs (target/ci/1.85.0/debug/deps/graph_execution-ad069adf40d5c6a8)
+
+running 3 tests
+test parallel_join ... ok
+test conflict_and_cancel ... ok
+test reducer_panic_terminates_run_at_previous_revision ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/progress.rs (target/ci/1.85.0/debug/deps/progress-42ad222ed139da89)
+
+running 1 test
+test progress_precedes_commit_and_expires_with_node ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/state_isolation.rs (target/ci/1.85.0/debug/deps/state_isolation-0959789849c77706)
+
+running 1 test
+test failed_structured_edit_preserves_committed_and_retained_revisions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_server-e08f565f36379a75)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/ironweave_server-1a349cce0ff29e6d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote_runs.rs (target/ci/1.85.0/debug/deps/remote_runs-42333e9174b4600e)
+
+running 3 tests
+test parked::worker_process ... ignored, child process entry point for cross_tenant_denied
+
+running 1 test
+test lost_reply_and_resume ... ok
+test parked::worker_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.23s
+
+test cross_tenant_denied ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests/studio_api.rs (target/ci/1.85.0/debug/deps/studio_api-e032127bf3dbb18d)
+
+running 3 tests
+test browser_service ... ignored, controlled by studio/tests/fixture.ts
+test inspect_pending ... ok
+test stale_view ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_sqlite-75871094693f08a5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/memory.rs (target/ci/1.85.0/debug/deps/memory-1b5b7758dc13eb3c)
+
+running 3 tests
+test in_memory_namespace_contract ... ok
+test isolated_memory ... ok
+test separate_history ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/migration.rs (target/ci/1.85.0/debug/deps/migration-92997db420b30250)
+
+running 2 tests
+test migrate_supported_file_and_preserve_future_bytes ... ok
+test memory_open_preserves_v3_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/order_recovery.rs (target/ci/1.85.0/debug/deps/order_recovery-afb17a76b2fefb70)
+
+running 3 tests
+test process_worker ... ignored, child process entry point for the crash/restart scenarios
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test resume_after_kill ... ok
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test uncertain_effect ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_sse-540db7317b161787)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_testkit-b4a6bf6acf7516de)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/order_support-17e41ea512110140)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/order_support-c2eb6bf84a213f4b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/follow_up_retry.rs (target/ci/1.85.0/debug/deps/follow_up_retry-53e4a479d5d52ab0)
+
+running 2 tests
+test follow_up_child ... ignored, spawned by the follow-up crash and restart scenario
+
+running 1 test
+
+running 1 test
+test follow_up_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+test follow_up_survives_receiver_commit_before_graph_acknowledgment ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/qualified_flow.rs (target/ci/1.85.0/debug/deps/qualified_flow-534c83a6d8c1e093)
+
+running 3 tests
+test post_write_worker ... ignored, the release-boundaries test starts this process and observes its exit
+
+running 1 test
+test complete_order ... ok
+test release_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+   Doc-tests ironweave
+
+running 5 tests
+test crates/ironweave/src/cache.rs - cache (line 12) ... ok
+test crates/ironweave/src/decisions.rs - decisions::DecisionModel (line 48) ... ok
+test crates/ironweave/src/middleware.rs - middleware::Middleware (line 141) ... ok
+test crates/ironweave/src/structured.rs - structured::StructuredOutput (line 51) ... ok
+test crates/ironweave/src/harness/mod.rs - harness (line 5) ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+   Doc-tests ironweave_anthropic
+
+running 1 test
+test crates/ironweave-anthropic/src/lib.rs - (line 14) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+   Doc-tests ironweave_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_core
+
+running 2 tests
+test crates/ironweave-core/src/lib.rs - ModelAdapter (line 124) ... ok
+test crates/ironweave-core/src/store.rs - store::MemoryStore (line 56) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+   Doc-tests ironweave_eval
+
+running 1 test
+test crates/ironweave-eval/src/evaluation.rs - evaluation::Evaluator (line 76) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+   Doc-tests ironweave_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_observe
+
+running 1 test
+test crates/ironweave-observe/src/lib.rs - (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+   Doc-tests ironweave_openai
+
+running 1 test
+test crates/ironweave-openai/src/lib.rs - ResponsesConfig (line 21) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+   Doc-tests ironweave_postgres
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_retrieval
+
+running 1 test
+test crates/ironweave-retrieval/src/search.rs - search::Retriever (line 28) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+   Doc-tests ironweave_runtime
+
+running 1 test
+test crates/ironweave-runtime/src/value.rs - value::StateValue (line 16) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests ironweave_server
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_sqlite
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_sse
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests order_support
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ cargo build --locked --workspace --all-features
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling sqlx-core v0.8.6
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling rmcp v0.6.4
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.20s
++ cargo test --locked --workspace --all-features
+   Compiling tokio-rustls v0.26.6
+   Compiling sqlx-core v0.8.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling rmcp v0.6.4
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.47s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave-e856de81011f7a1d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composition.rs (target/ci/1.85.0/debug/deps/composition-6400af8901988e19)
+
+running 2 tests
+test invalid_binding ... ok
+test ordered_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/consumer.rs (target/ci/1.85.0/debug/deps/consumer-725b69d129d4e13a)
+
+running 4 tests
+test streaming_requires_a_capable_model ... ok
+test unsupported_input ... ok
+test customer_invokes_model ... ok
+test unsupported_declarations_fail_before_model_dispatch ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/delegation.rs (target/ci/1.85.0/debug/deps/delegation-ea83530807ff0f8a)
+
+running 5 tests
+test restrictions::cancel_before_merge ... ok
+test context::allocated_child_budgets ... ok
+test specialist_handoff ... ok
+test restricted_child ... ok
+test context::offloaded_context ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/model_cache.rs (target/ci/1.85.0/debug/deps/model_cache-a72abb316b760cee)
+
+running 7 tests
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+test changed_scope ... ok
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... ok
+test same_request ... ok
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/order_agent.rs (target/ci/1.85.0/debug/deps/order_agent-c26c5c7bd705a0bb)
+
+running 4 tests
+test live_text_reaches_observer_before_model_completion ... ok
+test host_supplies_external_result_for_the_registered_call ... ok
+test interleaved_tools ... ok
+test invalid_or_incomplete ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/policy.rs (target/ci/1.85.0/debug/deps/policy-5933bb52d5f9b3ec)
+
+running 3 tests
+test dropped_handle_finishes_middleware ... ok
+test blocked_dispatch ... ok
+test route_by_decision ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/structured.rs (target/ci/1.85.0/debug/deps/structured-e876725521b023f2)
+
+running 4 tests
+test registration_rejects_invalid_and_external_schemas ... ok
+test refusal_or_exhaustion ... ok
+test both_strategies ... ok
+test invalid_native_data_and_malformed_tool_calls ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_anthropic-1f6a7b0d9312eb23)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/messages_wire.rs (target/ci/1.85.0/debug/deps/messages_wire-e5628bdc9d005120)
+
+running 6 tests
+test native::redirect_returns_provider_status_without_forwarding_the_key ... ok
+test native::sends_image_and_schema_and_retains_native_details ... ok
+test native::tool_use_retains_provider_caller_metadata ... ok
+test native::partial_text_and_refusal_explanation_survive_both_wire_modes ... ok
+test two_protocols ... ok
+test unsupported_or_truncated ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/ironweave-70652047b8137354)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote_cli.rs (target/ci/1.85.0/debug/deps/remote_cli-0a6c98e952e826ca)
+
+running 3 tests
+test sdk_then_cli ... ok
+test invalid_decision ... ok
+test reject_and_cancel_before_dispatch ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.95s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_client-0f4ebe39475addff)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/watch.rs (target/ci/1.85.0/debug/deps/watch-844a78320c14482c)
+
+running 2 tests
+test live_resync_applies_checkpoint_before_resuming ... ok
+test server_locations_cannot_forward_the_credential ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_core-5517ce4dd67e68f3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_eval-c427af05705f93e5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/experiment.rs (target/ci/1.85.0/debug/deps/experiment-83cb75f885748ab7)
+
+running 2 tests
+test regression_detected ... ok
+test evaluation_failure ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_mcp-8208ce7904c4e929)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mcp_flow.rs (target/ci/1.85.0/debug/deps/mcp_flow-d63a403f5c8c01de)
+
+running 3 tests
+test dropped_form_releases_graph_interrupt ... ok
+test elicited_result ... ok
+test untrusted_result ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_observe-39713399cbb9493b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/child_run.rs (target/ci/1.85.0/debug/deps/child_run-8e24e4beb9560940)
+
+running 1 test
+test detached_child_threads_keep_the_parent_trace_and_select_only_allowed_payloads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/otlp_receiver.rs (target/ci/1.85.0/debug/deps/otlp_receiver-04318c385e207dd3)
+
+running 2 tests
+test otlp_collector_receives_local_span_ids ... ok
+test rejected_exports_hide_credentials_and_receiver_messages ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/trace_export.rs (target/ci/1.85.0/debug/deps/trace_export-fc0308a1c61d71f9)
+
+running 2 tests
+test failed_export ... ok
+test nested_trace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_openai-6861ff3c750237f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/responses_wire.rs (target/ci/1.85.0/debug/deps/responses_wire-bf71756934c0d4b9)
+
+running 2 tests
+test ordered_response ... ok
+test broken_stream ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_postgres-756ed29ce53ac792)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/leased_runs.rs (target/ci/1.85.0/debug/deps/leased_runs-c810ed33f6f5d00e)
+
+running 4 tests
+test process_worker ... ignored, worker process entry point spawned by the two leased-run tests
+
+running 1 test
+test storage_contract ... ok
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.09s
+
+
+running 1 test
+test worker_takeover ... ok
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.11s
+
+
+running 1 test
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.10s
+
+test stale_fence ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_retrieval-23667fd55efedee9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cited_answers.rs (target/ci/1.85.0/debug/deps/cited_answers-f16d93eee86f2166)
+
+running 2 tests
+test empty_evidence ... ok
+test cited_answers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_runtime-af022986edf67257)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/checkpoint_races.rs (target/ci/1.85.0/debug/deps/checkpoint_races-b151d888e4eed8d7)
+
+running 4 tests
+test review_cannot_authorize_another_thread_or_tenant ... ok
+test obsolete_handle_cannot_cancel_another_run ... ok
+test late_receiver_reply_resolves_concurrent_uncertainty ... ok
+test stale_loop_snapshot_cannot_replace_committed_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/graph_execution.rs (target/ci/1.85.0/debug/deps/graph_execution-ad069adf40d5c6a8)
+
+running 3 tests
+test parallel_join ... ok
+test conflict_and_cancel ... ok
+test reducer_panic_terminates_run_at_previous_revision ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/progress.rs (target/ci/1.85.0/debug/deps/progress-42ad222ed139da89)
+
+running 1 test
+test progress_precedes_commit_and_expires_with_node ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/state_isolation.rs (target/ci/1.85.0/debug/deps/state_isolation-0959789849c77706)
+
+running 1 test
+test failed_structured_edit_preserves_committed_and_retained_revisions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_server-6bd3c9a70e6ab582)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/ironweave_server-2b783ea25bc34a62)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote_runs.rs (target/ci/1.85.0/debug/deps/remote_runs-29537ca51f9e59a8)
+
+running 3 tests
+test parked::worker_process ... ignored, child process entry point for cross_tenant_denied
+
+running 1 test
+test parked::worker_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.25s
+
+test cross_tenant_denied ... ok
+test lost_reply_and_resume ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests/studio_api.rs (target/ci/1.85.0/debug/deps/studio_api-b20fadd386e7ca37)
+
+running 3 tests
+test browser_service ... ignored, controlled by studio/tests/fixture.ts
+test inspect_pending ... ok
+test stale_view ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_sqlite-2e5dbf9c56a4ac66)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/memory.rs (target/ci/1.85.0/debug/deps/memory-27bc65fbd0854eda)
+
+running 3 tests
+test in_memory_namespace_contract ... ok
+test isolated_memory ... ok
+test separate_history ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/migration.rs (target/ci/1.85.0/debug/deps/migration-1cfaa545dec81d2f)
+
+running 2 tests
+test memory_open_preserves_v3_checkpoint ... ok
+test migrate_supported_file_and_preserve_future_bytes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/order_recovery.rs (target/ci/1.85.0/debug/deps/order_recovery-68567d49b9155971)
+
+running 3 tests
+test process_worker ... ignored, child process entry point for the crash/restart scenarios
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test resume_after_kill ... ok
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test uncertain_effect ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_sse-540db7317b161787)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_testkit-b4a6bf6acf7516de)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/order_support-4e6ff66e388394c5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/order_support-f8a5d53a4fb12618)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/follow_up_retry.rs (target/ci/1.85.0/debug/deps/follow_up_retry-d139b3f794a6b7b1)
+
+running 2 tests
+test follow_up_child ... ignored, spawned by the follow-up crash and restart scenario
+
+running 1 test
+
+running 1 test
+test follow_up_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+test follow_up_survives_receiver_commit_before_graph_acknowledgment ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/qualified_flow.rs (target/ci/1.85.0/debug/deps/qualified_flow-9b3a778070a76d31)
+
+running 3 tests
+test post_write_worker ... ignored, the release-boundaries test starts this process and observes its exit
+
+running 1 test
+test release_boundaries ... ok
+test complete_order ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+   Doc-tests ironweave
+
+running 5 tests
+test crates/ironweave/src/structured.rs - structured::StructuredOutput (line 51) ... ok
+test crates/ironweave/src/cache.rs - cache (line 12) ... ok
+test crates/ironweave/src/middleware.rs - middleware::Middleware (line 141) ... ok
+test crates/ironweave/src/decisions.rs - decisions::DecisionModel (line 48) ... ok
+test crates/ironweave/src/harness/mod.rs - harness (line 5) ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+   Doc-tests ironweave_anthropic
+
+running 1 test
+test crates/ironweave-anthropic/src/lib.rs - (line 14) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+   Doc-tests ironweave_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_core
+
+running 2 tests
+test crates/ironweave-core/src/store.rs - store::MemoryStore (line 56) ... ok
+test crates/ironweave-core/src/lib.rs - ModelAdapter (line 124) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+   Doc-tests ironweave_eval
+
+running 1 test
+test crates/ironweave-eval/src/evaluation.rs - evaluation::Evaluator (line 76) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+   Doc-tests ironweave_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_observe
+
+running 1 test
+test crates/ironweave-observe/src/lib.rs - (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+   Doc-tests ironweave_openai
+
+running 1 test
+test crates/ironweave-openai/src/lib.rs - ResponsesConfig (line 21) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+   Doc-tests ironweave_postgres
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_retrieval
+
+running 1 test
+test crates/ironweave-retrieval/src/search.rs - search::Retriever (line 28) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+   Doc-tests ironweave_runtime
+
+running 1 test
+test crates/ironweave-runtime/src/value.rs - value::StateValue (line 16) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests ironweave_server
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_sqlite
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_sse
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests order_support
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ cargo doc --locked --workspace --all-features --no-deps
+warning: output filename collision.
+The bin target `ironweave` in package `ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)` has the same output filename as the lib target `ironweave` in package `ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)`.
+Colliding filename is: /Users/adis.aljusi/repos/personal/ironweave/target/ci/1.85.0/doc/ironweave/index.html
+The targets should have unique names.
+This is a known bug where multiple crates with the same name use
+the same path; see <https://github.com/rust-lang/cargo/issues/6313>.
+   Compiling ring v0.17.14
+    Checking tokio v1.54.1
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+ Documenting ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+ Documenting ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling rustls v0.23.46
+    Checking hyper v1.13.0
+    Checking tower v0.5.3
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking tokio-util v0.7.20
+    Checking tokio-stream v0.1.19
+    Checking process-wrap v8.2.2
+ Documenting ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking tower-http v0.6.11
+    Checking hyper-util v0.1.21
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+ Documenting ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+ Documenting ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking rustls-webpki v0.103.17
+    Checking ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+ Documenting ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+    Checking axum v0.8.9
+    Checking tokio-rustls v0.26.6
+    Checking sqlx-core v0.8.6
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.12.28
+    Checking ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Checking ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Checking ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Checking rmcp v0.6.4
+    Checking ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+ Documenting ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+ Documenting ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+ Documenting ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+ Documenting ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Checking sqlx-sqlite v0.8.6
+    Checking sqlx-postgres v0.8.6
+ Documenting ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Checking ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+ Documenting ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+ Documenting ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+ Documenting ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+ Documenting ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+ Documenting order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+ Documenting ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.46s
+   Generated /Users/adis.aljusi/repos/personal/ironweave/target/ci/1.85.0/doc/ironweave/index.html and 16 other files
++ bash qa/ci/member-features.sh
+cargo test --locked -p ironweave --no-default-features
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling ring v0.17.14
+   Compiling tracing v0.1.44
+   Compiling syn v2.0.119
+   Compiling futures-channel v0.3.34
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling bitflags v2.13.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.46
+   Compiling serde_json v1.0.154
+   Compiling async-stream-impl v0.3.6
+   Compiling serde_urlencoded v0.7.1
+   Compiling async-stream v0.3.6
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling schemars v1.2.3
+   Compiling hyper v1.13.0
+   Compiling tower v0.5.3
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.38s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave-d6078fbaaf5175ae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composition.rs (target/ci/1.85.0/debug/deps/composition-be3e5c5a0a45f853)
+
+running 2 tests
+test invalid_binding ... ok
+test ordered_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/consumer.rs (target/ci/1.85.0/debug/deps/consumer-3252e98e6486643e)
+
+running 4 tests
+test streaming_requires_a_capable_model ... ok
+test customer_invokes_model ... ok
+test unsupported_input ... ok
+test unsupported_declarations_fail_before_model_dispatch ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/delegation.rs (target/ci/1.85.0/debug/deps/delegation-bc489bb8c42fcc0a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/model_cache.rs (target/ci/1.85.0/debug/deps/model_cache-afb9b652ac0ee5c4)
+
+running 5 tests
+test same_request ... ok
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+test changed_scope ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/policy.rs (target/ci/1.85.0/debug/deps/policy-83b4368b0ef3e904)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave
+
+running 1 test
+test crates/ironweave/src/cache.rs - cache (line 12) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+cargo test --locked -p ironweave --no-default-features --features agent
+   Compiling aho-corasick v1.1.5
+   Compiling fluent-uri v0.3.2
+   Compiling ahash v0.8.14
+   Compiling email_address v0.2.10
+   Compiling tower-http v0.6.11
+   Compiling reqwest v0.12.28
+   Compiling referencing v0.33.0
+   Compiling regex-automata v0.4.19
+   Compiling regex v1.13.2
+   Compiling fancy-regex v0.16.2
+   Compiling jsonschema v0.33.0
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.55s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave-1b889252aaa5a2f6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composition.rs (target/ci/1.85.0/debug/deps/composition-e3119767d25335c9)
+
+running 2 tests
+test invalid_binding ... ok
+test ordered_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/consumer.rs (target/ci/1.85.0/debug/deps/consumer-389d0e2908b35a79)
+
+running 4 tests
+test streaming_requires_a_capable_model ... ok
+test unsupported_input ... ok
+test unsupported_declarations_fail_before_model_dispatch ... ok
+test customer_invokes_model ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/delegation.rs (target/ci/1.85.0/debug/deps/delegation-4d0b30a4eb3366cc)
+
+running 5 tests
+test restrictions::cancel_before_merge ... ok
+test context::allocated_child_budgets ... ok
+test specialist_handoff ... ok
+test restricted_child ... ok
+test context::offloaded_context ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/model_cache.rs (target/ci/1.85.0/debug/deps/model_cache-c8bea2032c251681)
+
+running 5 tests
+test same_request ... ok
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+test changed_scope ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/order_agent.rs (target/ci/1.85.0/debug/deps/order_agent-7afe2753653e568d)
+
+running 4 tests
+test live_text_reaches_observer_before_model_completion ... ok
+test host_supplies_external_result_for_the_registered_call ... ok
+test interleaved_tools ... ok
+test invalid_or_incomplete ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/policy.rs (target/ci/1.85.0/debug/deps/policy-b5007684cdf9fdae)
+
+running 3 tests
+test dropped_handle_finishes_middleware ... ok
+test route_by_decision ... ok
+test blocked_dispatch ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests ironweave
+
+running 4 tests
+test crates/ironweave/src/middleware.rs - middleware::Middleware (line 141) ... ok
+test crates/ironweave/src/decisions.rs - decisions::DecisionModel (line 48) ... ok
+test crates/ironweave/src/cache.rs - cache (line 12) ... ok
+test crates/ironweave/src/harness/mod.rs - harness (line 5) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+cargo test --locked -p ironweave --no-default-features --features structured
+    Blocking waiting for file lock on package cache
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.18s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave-6829df01cad1bff3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composition.rs (target/ci/1.85.0/debug/deps/composition-adc9ba827095c4c4)
+
+running 2 tests
+test invalid_binding ... ok
+test ordered_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/consumer.rs (target/ci/1.85.0/debug/deps/consumer-305a397a58c97204)
+
+running 4 tests
+test streaming_requires_a_capable_model ... ok
+test customer_invokes_model ... ok
+test unsupported_input ... ok
+test unsupported_declarations_fail_before_model_dispatch ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/delegation.rs (target/ci/1.85.0/debug/deps/delegation-2d2df9c784e2bdc8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/model_cache.rs (target/ci/1.85.0/debug/deps/model_cache-8c0ea1dad85fadb0)
+
+running 7 tests
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+test changed_scope ... ok
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... ok
+test same_request ... ok
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/policy.rs (target/ci/1.85.0/debug/deps/policy-1eea75891ce8970e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/structured.rs (target/ci/1.85.0/debug/deps/structured-1c26116773036a96)
+
+running 4 tests
+test registration_rejects_invalid_and_external_schemas ... ok
+test refusal_or_exhaustion ... ok
+test both_strategies ... ok
+test invalid_native_data_and_malformed_tool_calls ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests ironweave
+
+running 2 tests
+test crates/ironweave/src/cache.rs - cache (line 12) ... ok
+test crates/ironweave/src/structured.rs - structured::StructuredOutput (line 51) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+cargo test --locked -p ironweave-anthropic --no-default-features
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling tokio v1.54.1
+   Compiling serde_urlencoded v0.7.1
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling hyper v1.13.0
+   Compiling tokio-rustls v0.26.6
+   Compiling tower v0.5.3
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.96s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_anthropic-b35ff58ca785e0b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/messages_wire.rs (target/ci/1.85.0/debug/deps/messages_wire-1d688f314f572738)
+
+running 6 tests
+test native::redirect_returns_provider_status_without_forwarding_the_key ... ok
+test native::tool_use_retains_provider_caller_metadata ... ok
+test native::sends_image_and_schema_and_retains_native_details ... ok
+test native::partial_text_and_refusal_explanation_survive_both_wire_modes ... ok
+test two_protocols ... ok
+test unsupported_or_truncated ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests ironweave_anthropic
+
+running 1 test
+test crates/ironweave-anthropic/src/lib.rs - (line 14) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+cargo test --locked -p ironweave-cli --no-default-features
+   Compiling ring v0.17.14
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.46
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.39s
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/ironweave-ea391a91dddcf56d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote_cli.rs (target/ci/1.85.0/debug/deps/remote_cli-023365bd7919ff25)
+
+running 3 tests
+test sdk_then_cli ... ok
+test invalid_decision ... ok
+test reject_and_cancel_before_dispatch ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.24s
+
+cargo test --locked -p ironweave-client --no-default-features
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.80s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_client-1fbc9c8abc03b9ee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/watch.rs (target/ci/1.85.0/debug/deps/watch-0ecb0ff602be65be)
+
+running 2 tests
+test live_resync_applies_checkpoint_before_resuming ... ok
+test server_locations_cannot_forward_the_credential ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+   Doc-tests ironweave_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-core --no-default-features
+   Compiling serde_derive v1.0.229
+   Compiling serde v1.0.229
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.08s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_core-43b02b11ebdde5fd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_core
+
+running 2 tests
+test crates/ironweave-core/src/store.rs - store::MemoryStore (line 56) ... ok
+test crates/ironweave-core/src/lib.rs - ModelAdapter (line 124) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+cargo test --locked -p ironweave-core --no-default-features --features schema
+   Compiling smallvec v1.16.6
+   Compiling syn v3.0.10
+   Compiling parking_lot_core v0.9.12
+   Compiling parking_lot v0.12.5
+   Compiling synstructure v0.14.0
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling ref-cast v1.0.27
+   Compiling zerofrom v0.1.8
+   Compiling thiserror v2.0.21
+   Compiling yoke v0.8.4
+   Compiling serde v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling fluent-uri v0.3.2
+   Compiling ahash v0.8.14
+   Compiling email_address v0.2.10
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.1.1
+   Compiling icu_locale_core v2.1.1
+   Compiling referencing v0.33.0
+   Compiling icu_provider v2.1.1
+   Compiling icu_properties v2.1.2
+   Compiling icu_normalizer v2.1.1
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling jsonschema v0.33.0
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.65s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_core-04e6a9677e7d72d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_core
+
+running 2 tests
+test crates/ironweave-core/src/lib.rs - ModelAdapter (line 124) ... ok
+test crates/ironweave-core/src/store.rs - store::MemoryStore (line 56) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+cargo test --locked -p ironweave-core --no-default-features --features tools
+   Compiling serde_derive_internals v0.30.0
+   Compiling serde v1.0.229
+   Compiling ahash v0.8.14
+   Compiling fluent-uri v0.3.2
+   Compiling email_address v0.2.10
+   Compiling schemars_derive v1.2.3
+   Compiling referencing v0.33.0
+   Compiling jsonschema v0.33.0
+   Compiling schemars v1.2.3
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.66s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_core-084332591e9d9302)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_core
+
+running 2 tests
+test crates/ironweave-core/src/lib.rs - ModelAdapter (line 124) ... ok
+test crates/ironweave-core/src/store.rs - store::MemoryStore (line 56) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+cargo test --locked -p ironweave-eval --no-default-features
+    Blocking waiting for file lock on package cache
+   Compiling tokio v1.54.1
+   Compiling referencing v0.33.0
+   Compiling icu_normalizer v2.1.1
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling jsonschema v0.33.0
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.68s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_eval-4119459f48d186ec)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/experiment.rs (target/ci/1.85.0/debug/deps/experiment-50a266a3f64ed983)
+
+running 2 tests
+test regression_detected ... ok
+test evaluation_failure ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests ironweave_eval
+
+running 1 test
+test crates/ironweave-eval/src/evaluation.rs - evaluation::Evaluator (line 76) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+cargo test --locked -p ironweave-mcp --no-default-features
+    Blocking waiting for file lock on package cache
+   Compiling futures-io v0.3.34
+   Compiling tokio v1.54.1
+   Compiling parking_lot_core v0.9.12
+   Compiling getrandom v0.2.17
+   Compiling chrono v0.4.45
+   Compiling ahash v0.8.14
+   Compiling tracing v0.1.44
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling serde_json v1.0.154
+   Compiling futures-util v0.3.34
+   Compiling ring v0.17.14
+   Compiling parking_lot v0.12.5
+   Compiling referencing v0.33.0
+   Compiling jsonschema v0.33.0
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.46
+   Compiling futures-executor v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling futures v0.3.34
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling rmcp-macros v0.6.4
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling hyper v1.13.0
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling process-wrap v8.2.2
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling rmcp v0.6.4
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.53s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_mcp-eca1858f72df11b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mcp_flow.rs (target/ci/1.85.0/debug/deps/mcp_flow-a79a48e4e5f660f3)
+
+running 3 tests
+test dropped_form_releases_graph_interrupt ... ok
+test elicited_result ... ok
+test untrusted_result ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+
+   Doc-tests ironweave_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-observe --no-default-features
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.57s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_observe-99ac419fce5802c0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/child_run.rs (target/ci/1.85.0/debug/deps/child_run-69da45cec6db84ae)
+
+running 1 test
+test detached_child_threads_keep_the_parent_trace_and_select_only_allowed_payloads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/otlp_receiver.rs (target/ci/1.85.0/debug/deps/otlp_receiver-be798300af24d37f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/trace_export.rs (target/ci/1.85.0/debug/deps/trace_export-08287ab27b1eb0d7)
+
+running 2 tests
+test failed_export ... ok
+test nested_trace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests ironweave_observe
+
+running 1 test
+test crates/ironweave-observe/src/lib.rs - (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+cargo test --locked -p ironweave-observe --no-default-features --features otlp
+    Blocking waiting for file lock on package cache
+   Compiling tokio-rustls v0.26.6
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.38s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_observe-b65203b1e3cae724)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/child_run.rs (target/ci/1.85.0/debug/deps/child_run-903a4e4bc5442320)
+
+running 1 test
+test detached_child_threads_keep_the_parent_trace_and_select_only_allowed_payloads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/otlp_receiver.rs (target/ci/1.85.0/debug/deps/otlp_receiver-2bdfcfd80977d433)
+
+running 2 tests
+test otlp_collector_receives_local_span_ids ... ok
+test rejected_exports_hide_credentials_and_receiver_messages ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/trace_export.rs (target/ci/1.85.0/debug/deps/trace_export-96af9d4cc57fcf8d)
+
+running 2 tests
+test failed_export ... ok
+test nested_trace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests ironweave_observe
+
+running 1 test
+test crates/ironweave-observe/src/lib.rs - (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
+
+cargo test --locked -p ironweave-openai --no-default-features
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.64s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_openai-63f23a096b619e53)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/responses_wire.rs (target/ci/1.85.0/debug/deps/responses_wire-499f8a72a246368c)
+
+running 2 tests
+test ordered_response ... ok
+test broken_stream ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests ironweave_openai
+
+running 1 test
+test crates/ironweave-openai/src/lib.rs - ResponsesConfig (line 21) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+cargo test --locked -p ironweave-postgres --no-default-features
+   Compiling ring v0.17.14
+   Compiling smallvec v1.16.6
+   Compiling serde_json v1.0.154
+   Compiling jsonschema v0.33.0
+   Compiling icu_normalizer v2.1.1
+   Compiling parking_lot_core v0.9.12
+   Compiling parking_lot v0.12.5
+   Compiling idna_adapter v1.2.1
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+   Compiling rustls-webpki v0.103.17
+   Compiling url v2.5.9
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling rustls v0.23.46
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling sqlx-core v0.8.6
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.77s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_postgres-f950c9e141ea021a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/leased_runs.rs (target/ci/1.85.0/debug/deps/leased_runs-8832f61bb3bd641e)
+
+running 4 tests
+test process_worker ... ignored, worker process entry point spawned by the two leased-run tests
+
+running 1 test
+test storage_contract ... ok
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.07s
+
+
+running 1 test
+test worker_takeover ... ok
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.10s
+
+
+running 1 test
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+test stale_fence ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+   Doc-tests ironweave_postgres
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-retrieval --no-default-features
+    Blocking waiting for file lock on package cache
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.56s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_retrieval-fe21e6a4420bedeb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cited_answers.rs (target/ci/1.85.0/debug/deps/cited_answers-b51320ca33eb29b0)
+
+running 2 tests
+test empty_evidence ... ok
+test cited_answers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests ironweave_retrieval
+
+running 1 test
+test crates/ironweave-retrieval/src/search.rs - search::Retriever (line 28) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+cargo test --locked -p ironweave-runtime --no-default-features
+    Blocking waiting for file lock on package cache
+   Compiling serde_derive v1.0.229
+   Compiling tokio v1.54.1
+   Compiling serde v1.0.229
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.11s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_runtime-431a70349cd8b91a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/checkpoint_races.rs (target/ci/1.85.0/debug/deps/checkpoint_races-036bc21f42ddd018)
+
+running 4 tests
+test obsolete_handle_cannot_cancel_another_run ... ok
+test review_cannot_authorize_another_thread_or_tenant ... ok
+test late_receiver_reply_resolves_concurrent_uncertainty ... ok
+test stale_loop_snapshot_cannot_replace_committed_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/graph_execution.rs (target/ci/1.85.0/debug/deps/graph_execution-4597e870c885ecb7)
+
+running 3 tests
+test reducer_panic_terminates_run_at_previous_revision ... ok
+test parallel_join ... ok
+test conflict_and_cancel ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/progress.rs (target/ci/1.85.0/debug/deps/progress-f21a603432ab2a71)
+
+running 1 test
+test progress_precedes_commit_and_expires_with_node ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/state_isolation.rs (target/ci/1.85.0/debug/deps/state_isolation-bd0cd5be06bb2dc9)
+
+running 1 test
+test failed_structured_edit_preserves_committed_and_retained_revisions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_runtime
+
+running 1 test
+test crates/ironweave-runtime/src/value.rs - value::StateValue (line 16) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+cargo test --locked -p ironweave-server --no-default-features
+   Compiling futures-util v0.3.34
+   Compiling tokio-rustls v0.26.6
+   Compiling tokio-util v0.7.20
+   Compiling sqlx-core v0.8.6
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.21
+   Compiling futures-executor v0.3.34
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling sqlx-postgres v0.8.6
+   Compiling sqlx-sqlite v0.8.6
+   Compiling tower-http v0.6.11
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling hyper-rustls v0.27.10
+   Compiling axum v0.8.9
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.66s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_server-85b1de98b4c8cda9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/ironweave_server-131b482de789fa60)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote_runs.rs (target/ci/1.85.0/debug/deps/remote_runs-69fb59d7d19e3e39)
+
+running 3 tests
+test parked::worker_process ... ignored, child process entry point for cross_tenant_denied
+
+running 1 test
+test parked::worker_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.24s
+
+test lost_reply_and_resume ... ok
+test cross_tenant_denied ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.05s
+
+     Running tests/studio_api.rs (target/ci/1.85.0/debug/deps/studio_api-dad88e215d876b69)
+
+running 3 tests
+test browser_service ... ignored, controlled by studio/tests/fixture.ts
+test inspect_pending ... ok
+test stale_view ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+   Doc-tests ironweave_server
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-sqlite --no-default-features
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.64s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_sqlite-abbe08c5601b3c3a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/memory.rs (target/ci/1.85.0/debug/deps/memory-fa610044705bd537)
+
+running 3 tests
+test in_memory_namespace_contract ... ok
+test isolated_memory ... ok
+test separate_history ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/migration.rs (target/ci/1.85.0/debug/deps/migration-fa3386030e66a6a9)
+
+running 2 tests
+test migrate_supported_file_and_preserve_future_bytes ... ok
+test memory_open_preserves_v3_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/order_recovery.rs (target/ci/1.85.0/debug/deps/order_recovery-3f33a439f255f4de)
+
+running 3 tests
+test process_worker ... ignored, child process entry point for the crash/restart scenarios
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test resume_after_kill ... ok
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test uncertain_effect ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+   Doc-tests ironweave_sqlite
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-sse --no-default-features
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.34s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_sse-17be0f6ddfe62a83)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_sse
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-testkit --no-default-features
+    Blocking waiting for file lock on package cache
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_testkit-3292a8965ec7ab28)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-testkit --no-default-features --features http
+   Compiling futures-macro v0.3.34
+   Compiling tokio v1.54.1
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling futures-util v0.3.34
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.25s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_testkit-10a5c9bf68c98552)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-testkit --no-default-features --features storage
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling tokio v1.54.1
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.77s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/ironweave_testkit-788fa38b1470c419)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test --locked -p order-support --no-default-features
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.75s
+     Running unittests src/lib.rs (target/ci/1.85.0/debug/deps/order_support-eb505117d195abc3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/ci/1.85.0/debug/deps/order_support-654e6db6b97cfcdc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/follow_up_retry.rs (target/ci/1.85.0/debug/deps/follow_up_retry-f08d2cb4eca5b70a)
+
+running 2 tests
+test follow_up_child ... ignored, spawned by the follow-up crash and restart scenario
+
+running 1 test
+
+running 1 test
+test follow_up_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+test follow_up_survives_receiver_commit_before_graph_acknowledgment ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/qualified_flow.rs (target/ci/1.85.0/debug/deps/qualified_flow-493d7b774e3320b3)
+
+running 3 tests
+test post_write_worker ... ignored, the release-boundaries test starts this process and observes its exit
+
+running 1 test
+test release_boundaries ... ok
+test complete_order ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+   Doc-tests order_support
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ cargo tree --locked -p ironweave --no-default-features --target all -e normal,build,features --prefix none
++ grep -E '^(reqwest|hyper|ureq|sqlx|diesel|rusqlite|libsqlite3-sys|postgres|tokio-postgres|opentelemetry-otlp)([ -])' /Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/ironweave-platform/task-21/ci/1.85.0/sdk-tree.txt

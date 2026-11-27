@@ -1,0 +1,18 @@
+cargo test --locked -p ironweave-cli --test remote_cli -- --exact sdk_then_cli --nocapture
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Finished `test` profile [unoptimized] target(s) in 2.20s
+     Running tests/remote_cli.rs (target/task21-clean/debug/deps/remote_cli-c265ee0496375fe6)
+
+running 1 test
+CLI status before approval: {"epoch":1,"interrupt":{"call":{"arguments":{"note":"leave at front desk","order":"A-104"},"id":"change-1","resource_version":1,"tool":"change_delivery_note"},"interrupt":"review-order","owner":{"tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"},"revision":5,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c"},"revision":5,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c","status":"paused","tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"}
+CLI approve: {"epoch":2,"revision":6,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c","status":"queued","tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"}
+CLI terminal status: {"epoch":3,"interrupt":null,"revision":10,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c","status":"completed","tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"}
+SDK and CLI agreed on run d3b7e06a-40ae-4f39-a622-30d414c06c9c, status completed, receiver mutations 1
+test sdk_then_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 11.68s
+

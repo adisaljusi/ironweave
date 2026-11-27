@@ -1,0 +1,11 @@
+cargo test --locked -p ironweave-retrieval --test cited_answers -- --exact cited_answers --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.42s
+     Running tests/cited_answers.rs (target/task21-clean/debug/deps/cited_answers-61f25f959a00db27)
+
+running 1 test
+fixed searches=1, agent skip searches=0, agent policy searches=1; final [Text("Delivery note changes require approval before dispatch. [delivery / bytes-40-95]")]
+replacement search returned Supported { citation: Citation { source_id: SourceId("delivery"), chunk_id: ChunkId("bytes-40-95") }, quote: "Delivery note changes require approval before dispatch.", metadata: {"edition": "1"} }
+test cited_answers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+

@@ -1,0 +1,679 @@
+cargo test --locked -p ironweave --test consumer -- --exact customer_invokes_model --nocapture
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 1.58s
+     Running tests/consumer.rs (target/task21-clean/debug/deps/consumer-7cb6b0877fb80b7a)
+
+running 1 test
+A-104 response: ModelResponse { model: ModelId("fixture-status"), content: [Text("A-104"), Text("processing")], usage: Some(Usage { input_tokens: 5, output_tokens: 2 }), provider_metadata: {} }
+test customer_invokes_model ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave --test consumer -- --exact unsupported_input --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.37s
+     Running tests/consumer.rs (target/task21-clean/debug/deps/consumer-7cb6b0877fb80b7a)
+
+running 1 test
+image request: Err(UnsupportedCapability { kind: Image }), handler invocations=0
+model setting None: Err(MissingConfiguration { field: "model" })
+model setting Some("  "): Err(MissingConfiguration { field: "model" })
+test unsupported_input ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-openai --test responses_wire -- --exact ordered_response --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.24s
+     Running tests/responses_wire.rs (target/task21-clean/debug/deps/responses_wire-f28f9ec32211379b)
+
+running 1 test
+fixture observed POST /v1/responses HTTP/1.1 on 127.0.0.1 with dummy auth, matching text/image, tool history, schemas, provider options and stream=false
+fixture observed POST /v1/responses HTTP/1.1 on 127.0.0.1 with dummy auth, matching text/image, tool history, schemas, provider options and stream=true
+observed first delta before final bytes, two correlated call IDs, hosted output, provider extension and usage; final response equals buffered response
+test ordered_response ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+cargo test --locked -p ironweave-openai --test responses_wire -- --exact broken_stream --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.32s
+     Running tests/responses_wire.rs (target/task21-clean/debug/deps/responses_wire-f28f9ec32211379b)
+
+running 1 test
+disconnect after one valid tool delta: terminal InvalidResponse, zero completed calls
+observed typed refusal and refusal delta, invalid protocol/arguments, 429, 401 and transport failure with redacted diagnostics
+test broken_stream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+cargo test --locked -p ironweave-runtime --test graph_execution -- --exact parallel_join --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.16s
+     Running tests/graph_execution.rs (target/task21-clean/debug/deps/graph_execution-fb8a1b6e6acc6e14)
+
+running 1 test
+Released A first, peak 2, state {"joined": ">ABC", "verdict": "pass"}, events [(1, 1, Committed), (2, 2, Committed), (3, 3, Committed), (4, 4, Committed), (5, 4, Terminal(Succeeded))]
+Released B first, peak 2, state {"joined": ">ABC", "verdict": "pass"}, events [(1, 1, Committed), (2, 2, Committed), (3, 3, Committed), (4, 4, Committed), (5, 4, Terminal(Succeeded))]
+test parallel_join ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-runtime --test graph_execution -- --exact conflict_and_cancel --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.23s
+     Running tests/graph_execution.rs (target/task21-clean/debug/deps/graph_execution-fb8a1b6e6acc6e14)
+
+running 1 test
+Conflict Failed(Conflict("same")), retained {"committed": "yes"}
+Stopped Failed(Cancelled) at step 1, drained ["a", "b"]
+Stopped Failed(Deadline) at step 1, drained ["a", "b"]
+Lagged by 3 events, resynced sequence 4, committed {"value": "!!!"}
+test conflict_and_cancel ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave --test composition -- --exact ordered_batch --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.92s
+     Running tests/composition.rs (target/task21-clean/debug/deps/composition-2caf998ea15df030)
+
+running 1 test
+history and rendered input: [Message { role: System, content: [Text("Read the order")] }, Message { role: User, content: [Text("Previous order")] }, Message { role: Assistant, content: [Text("Delivered")] }, Message { role: User, content: [Text("Order 101")] }]
+completion order ["202", "303", "101"], input-order results [101, 202, 303], peak=2, calls=3
+streamed text fragment 7, parsed completion 707, streams=1
+public graph fan-out parsed {"first": 41, "second": 82}, calls=2
+test ordered_batch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave --test composition -- --exact invalid_binding --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.32s
+     Running tests/composition.rs (target/task21-clean/debug/deps/composition-2caf998ea15df030)
+
+running 1 test
+missing, unknown and wrong-kind bindings: zero model calls
+per-input results [Ok(11), Err(Parse(ParseIntError { kind: InvalidDigit })), Ok(33)], model calls=3
+incomplete stream returned a model error after the first delta
+test invalid_binding ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-anthropic --test messages_wire -- --exact two_protocols --nocapture
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Finished `test` profile [unoptimized] target(s) in 1.10s
+     Running tests/messages_wire.rs (target/task21-clean/debug/deps/messages_wire-d8121e65724db745)
+
+running 1 test
+openai streamed 2 correlated local calls, 1 inspectable hosted blocks, usage 41/19
+openai: verified both wire requests and received A-104 shipped.
+anthropic streamed 2 correlated local calls, 2 inspectable hosted blocks, usage 41/19
+anthropic: verified both wire requests and received A-104 shipped.
+test two_protocols ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s
+
+cargo test --locked -p ironweave-anthropic --test messages_wire -- --exact unsupported_or_truncated --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.21s
+     Running tests/messages_wire.rs (target/task21-clean/debug/deps/messages_wire-d8121e65724db745)
+
+running 1 test
+Unsupported image and schema requests returned typed capability failures.
+One call fragment, terminal stream ended before message_stop, zero completions.
+One call fragment, terminal message ended with an incomplete content block, zero completions.
+One call fragment, terminal malformed tool input JSON, zero completions.
+One call fragment, terminal malformed SSE event JSON, zero completions.
+Empty-content HTTP 200 refusal is distinct from malformed response JSON.
+The final streaming refusal equals the buffered refusal.
+test unsupported_or_truncated ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave --test order_agent -- --exact interleaved_tools --nocapture
+    Blocking waiting for file lock on package cache
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.69s
+     Running tests/order_agent.rs (target/task21-clean/debug/deps/order_agent-dafdc352699dd58d)
+
+running 1 test
+stream=false: receiver B then A, correlated results [("a", "customer:A"), ("b", "customer:B")]
+stream=true: receiver B then A, correlated results [("a", "customer:A"), ("b", "customer:B")]
+test interleaved_tools ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.02s
+
+cargo test --locked -p ironweave --test order_agent -- --exact invalid_or_incomplete --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.44s
+     Running tests/order_agent.rs (target/task21-clean/debug/deps/order_agent-dafdc352699dd58d)
+
+running 1 test
+invalid: invalid arguments for tool: lookup, zero dispatched
+schema: invalid arguments for tool: lookup, zero dispatched
+unknown: unknown tool: invented, zero dispatched
+denied: tool permission denied: secret, zero dispatched
+truncated: invalid model response: model stream ended before completion, zero dispatched
+mismatch: invalid model response: incomplete or inconsistent tool arguments, zero dispatched
+changed identity: invalid model response: streamed tool call identity changed, zero dispatched
+stopped at two model calls
+test invalid_or_incomplete ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.03s
+
+cargo test --locked -p ironweave --test structured -- --exact both_strategies --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.76s
+     Running tests/structured.rs (target/task21-clean/debug/deps/structured-4f70b66ab99f4c57)
+
+running 1 test
+native schema → Order { order_id: "A-3", quantity: 2 }
+tool correction for bad-identity: Call order again. validation failed: at '/quantity', 0 is less than the minimum of 1 (schema /properties/quantity/minimum); returned Order { order_id: "A-3", quantity: 2 }
+test both_strategies ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.03s
+
+cargo test --locked -p ironweave --test structured -- --exact refusal_or_exhaustion --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.37s
+     Running tests/structured.rs (target/task21-clean/debug/deps/structured-4f70b66ab99f4c57)
+
+running 1 test
+both strategies preserved refusal; structured output exhausted the budget after 2 model calls
+unsupported native schema and zero budget: 0 provider calls
+test refusal_or_exhaustion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.03s
+
+cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact resume_after_kill --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.42s
+     Running tests/order_recovery.rs (target/task21-clean/debug/deps/order_recovery-a5e46b1ca3108146)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+keyed crash and restart ledger Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }
+test resume_after_kill ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.10s
+
+cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact uncertain_effect --nocapture
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized] target(s) in 0.42s
+     Running tests/order_recovery.rs (target/task21-clean/debug/deps/order_recovery-a5e46b1ca3108146)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+kill, keyed=false, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+kill, keyed=false, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=true, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }, outcome Receipt { intent: Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: true }, result: Object {"version": Number(2)} }
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=true, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }, outcome Receipt { intent: Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: true }, result: Object {"version": Number(2)} }
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=false, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=false, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+test uncertain_effect ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.18s
+
+cargo test --locked -p ironweave --test policy -- --exact route_by_decision --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.71s
+     Running tests/policy.rs (target/task21-clean/debug/deps/policy-f06dd01431fef7c0)
+
+running 1 test
+one summary of redacted old context, two agent calls, one lookup; fresh run restored edit and lookup; hook order ["a.run.enter", "b.run.enter", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "a.tool.enter", "b.tool.enter", "b.tool.exit", "a.tool.exit", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "b.run.ok", "a.run.ok"]
+classifier selected B, observed one classifier and one B generation
+test route_by_decision ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+cargo test --locked -p ironweave --test policy -- --exact blocked_dispatch --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.32s
+     Running tests/policy.rs (target/task21-clean/debug/deps/policy-f06dd01431fef7c0)
+
+running 1 test
+rate limited then success: budget 2, actual model attempts ["A", "A"]
+fallback after retries: budget 3, actual model attempts ["A", "A", "B"]
+no fallback budget: budget 2, actual model attempts ["A", "A"]
+no retry budget: budget 1, actual model attempts ["A"]
+auth failure: budget 5, actual model attempts ["A"]
+invalid response: budget 5, actual model attempts ["A"]
+classification: tool permission denied: lookup, handler count=0
+revocation: tool permission denied: lookup, handler count=0
+cached: tool permission denied: lookup, handler count=0
+tool budget: tool call budget exhausted, handler count=0
+rejected Binary answer "yes"
+rejected Category({"known"}) answer "unknown"
+rejected Ordinal { min: 1, max: 5 } answer 6
+rejected Ordinal { min: 1, max: 5 } answer 1.5
+rejected BoundingBox answer [0.1,0.1,1.1,0.9]
+rejected BoundingBox answer [0.8,0.1,0.2,0.9]
+test blocked_dispatch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+cargo test --locked -p ironweave-sqlite --test memory -- --exact separate_history --nocapture
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized] target(s) in 0.58s
+     Running tests/memory.rs (target/task21-clean/debug/deps/memory-a90724fa771f82e2)
+
+running 1 test
+reopened SQLite per turn: A1=2 messages, B1=2 with recalled delivery, A2=4 with original history
+test separate_history ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.05s
+
+cargo test --locked -p ironweave-sqlite --test memory -- --exact isolated_memory --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.54s
+     Running tests/memory.rs (target/task21-clean/debug/deps/memory-a90724fa771f82e2)
+
+running 1 test
+subject and tenant misses, JSON null preserved, stale A rejected, A revisions and B intact, delivery retained
+test isolated_memory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s
+
+cargo test --locked -p ironweave-retrieval --test cited_answers -- --exact cited_answers --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.42s
+     Running tests/cited_answers.rs (target/task21-clean/debug/deps/cited_answers-61f25f959a00db27)
+
+running 1 test
+fixed searches=1, agent skip searches=0, agent policy searches=1; final [Text("Delivery note changes require approval before dispatch. [delivery / bytes-40-95]")]
+replacement search returned Supported { citation: Citation { source_id: SourceId("delivery"), chunk_id: ChunkId("bytes-40-95") }, quote: "Delivery note changes require approval before dispatch.", metadata: {"edition": "1"} }
+test cited_answers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+
+cargo test --locked -p ironweave-retrieval --test cited_answers -- --exact empty_evidence --nocapture
+    Finished `test` profile [unoptimized] target(s) in 1.27s
+     Running tests/cited_answers.rs (target/task21-clean/debug/deps/cited_answers-61f25f959a00db27)
+
+running 1 test
+unknown=EmptyEvidence, rewritten to unrelated policy=InvalidEvidence, model calls=0
+validated rewrite=Supported { citation: Citation { source_id: SourceId("delivery"), chunk_id: ChunkId("bytes-40-95") }, quote: "Delivery note changes require approval before dispatch.", metadata: {"edition": "1"} }
+unsupported generation=InvalidEvidence
+unsupported generation=InvalidEvidence
+revised and reranked passage=Chunk { citation: Citation { source_id: SourceId("delivery"), chunk_id: ChunkId("bytes-12-38") }, metadata: {"edition": "2"}, text: "Dépôt requires approval." }
+test empty_evidence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+cargo test --locked -p ironweave-mcp --test mcp_flow -- --exact elicited_result --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.69s
+     Running tests/mcp_flow.rs (target/task21-clean/debug/deps/mcp_flow-786f844a759b7101)
+
+running 1 test
+stdio: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"sent":{"id":1,"jsonrpc":"2.0","result":{"tools":[{"description":"Lookup by order","inputSchema":{"additionalProperties":false,"properties":{"order":{"minimum":1,"type":"integer"}},"required":["order"],"type":"object"},"name":"lookup"}]}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"sent":{"id":"form-81","jsonrpc":"2.0","method":"elicitation/create","params":{"message":"Which zone?","requestedSchema":{"properties":{"zone":{"enum":["west","east"],"type":"string"}},"required":["zone"],"type":"object"}}}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+streamable HTTP POST/SSE: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"sent":{"id":1,"jsonrpc":"2.0","result":{"tools":[{"description":"Lookup by order","inputSchema":{"additionalProperties":false,"properties":{"order":{"minimum":1,"type":"integer"}},"required":["order"],"type":"object"},"name":"lookup"}]}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"sent":{"id":"form-81","jsonrpc":"2.0","method":"elicitation/create","params":{"message":"Which zone?","requestedSchema":{"properties":{"zone":{"enum":["west","east"],"type":"string"}},"required":["zone"],"type":"object"}}}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+test elicited_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.36s
+
+cargo test --locked -p ironweave-mcp --test mcp_flow -- --exact untrusted_result --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.41s
+     Running tests/mcp_flow.rs (target/task21-clean/debug/deps/mcp_flow-786f844a759b7101)
+
+running 1 test
+schema: invalid tool or elicitation schema: "invalid" is not valid under any of the schemas listed in the 'anyOf' keyword, zero calls
+version: unsupported server negotiation: 1900-01-01 with capabilities {"tools":{}}, zero calls
+capabilities: unsupported server negotiation: 2025-06-18 with capabilities {}, zero calls
+correlation: MCP transport failed: conflict initialized response id: expected 0, got unknown, zero calls
+Invalid input, denied tool and provider-hosted mcp_call: zero local and zero MCP dispatches
+Unknown model call ID rejected, decline consumed once on the original wire request
+Invalid structuredContent rejected against the discovered outputSchema
+test untrusted_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.43s
+
+cargo test --locked -p ironweave --test delegation -- --exact specialist_handoff --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.78s
+     Running tests/delegation.rs (target/task21-clean/debug/deps/delegation-61e603667dc9aa1d)
+
+running 1 test
+parent order-42 retained child summaries [ChildSummary { specialist: "orders", identity: RunIdentity { thread: "support", run: "order-42/child-1", parent: Some("order-42") }, summary: "both found" }, ChildSummary { specialist: "returns", identity: RunIdentity { thread: "support", run: "order-42/child-2", parent: Some("order-42") }, summary: "eligible" }, ChildSummary { specialist: "returns", identity: RunIdentity { thread: "support", run: "order-42/child-3", parent: Some("order-42") }, summary: "both found" }]
+test specialist_handoff ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.01s
+
+cargo test --locked -p ironweave --test delegation -- --exact restricted_child --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.19s
+     Running tests/delegation.rs (target/task21-clean/debug/deps/delegation-61e603667dc9aa1d)
+
+running 1 test
+Cross-workspace read and refund denied. Zero refund dispatches and zero failed child records.
+Joined two graph runs after cancellation: [(RunIdentity { thread: "support", run: "order-42/child-1", parent: Some("order-42") }, Failed(Cancelled)), (RunIdentity { thread: "support", run: "order-42/child-2", parent: Some("order-42") }, Failed(Cancelled))]
+test restricted_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+
+cargo test --locked -p ironweave-observe --test trace_export -- --exact nested_trace --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.14s
+     Running tests/trace_export.rs (target/task21-clean/debug/deps/trace_export-c6e388a1c67c4a51)
+
+running 1 test
+model=orders-2026-01 usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=Some(7500) child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=unknown-price usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=orders-2026-01 usage=None cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+test nested_trace ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+cargo test --locked -p ironweave-observe --test trace_export -- --exact failed_export --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.15s
+     Running tests/trace_export.rs (target/task21-clean/debug/deps/trace_export-c6e388a1c67c4a51)
+
+running 1 test
+run result matches detached run; local spans=10 export status=ExportStatus { delivered: 0, failed: 2, dropped: 8, last_error: Some(Unavailable) }
+test failed_export ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+cargo test --locked -p ironweave --test model_cache -- --exact same_request --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.77s
+     Running tests/model_cache.rs (target/task21-clean/debug/deps/model_cache-5230aa80060fce2f)
+
+running 1 test
+provider requests = 1, observed [Miss, Hit, Hit, Hit, Hit]
+test same_request ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.02s
+
+cargo test --locked -p ironweave --test model_cache -- --exact changed_scope --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.23s
+     Running tests/model_cache.rs (target/task21-clean/debug/deps/model_cache-5230aa80060fce2f)
+
+running 1 test
+cancelled after delta, retried to completion, replayed: 2 HTTP requests
+tenant: miss, cumulative provider requests = 3
+context: miss, cumulative provider requests = 4
+tool schema: miss, cumulative provider requests = 5
+selected model: miss, cumulative provider requests = 6
+max tokens: miss, cumulative provider requests = 7
+provider config: miss, cumulative provider requests = 8
+output schema: miss, cumulative provider requests = 9
+role: miss, cumulative provider requests = 10
+ordered blocks: miss, cumulative provider requests = 11
+image bytes: miss, cumulative provider requests = 12
+message order: miss, cumulative provider requests = 13
+test changed_scope ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.01s
+
+cargo test --locked -p ironweave-postgres --test leased_runs -- --exact worker_takeover --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.37s
+     Running tests/leased_runs.rs (target/task21-clean/debug/deps/leased_runs-fd3797bd2727dd42)
+
+running 1 test
+spawned worker hold pid 92538
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 92540
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+recovered status Completed, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]")], notes: ["parcel desk"] }
+test worker_takeover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.35s
+
+cargo test --locked -p ironweave-postgres --test leased_runs -- --exact stale_fence --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.28s
+     Running tests/leased_runs.rs (target/task21-clean/debug/deps/leased_runs-fd3797bd2727dd42)
+
+running 1 test
+spawned worker stale pid 92572
+
+running 1 test
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.07s
+
+spawned worker hold pid 92576
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 92577
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.07s
+
+recovered status Paused, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [None], notes: ["parcel desk"] }
+test stale_fence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.65s
+
+cargo test --locked -p ironweave-eval --test experiment -- --exact regression_detected --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.20s
+     Running tests/experiment.rs (target/task21-clean/debug/deps/experiment-21e54ff0b474b9eb)
+
+running 1 test
+pinned revision=1 [{"example_id":"order-return","baseline":{"status":"scored","score":100},"candidate":{"status":"scored","score":100},"change":"unchanged"},{"example_id":"order-delivery","baseline":{"status":"scored","score":100},"candidate":{"status":"scored","score":0},"change":"regressed"}]
+sampled trace=a16e231c4dd19d6e794708b012a49b27 revision=2 examples=3 promoted=production-delivery score=Scored { score: Score(0) }
+test regression_detected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+
+cargo test --locked -p ironweave-eval --test experiment -- --exact evaluation_failure --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.23s
+     Running tests/experiment.rs (target/task21-clean/debug/deps/experiment-21e54ff0b474b9eb)
+
+running 1 test
+historic revision=1 examples=2 delivery score=Scored { score: Score(100) }; new revision=2 evaluator=Version { name: "reference-judge/fixture", version: "1" } results={"order-delivery":{"output":{"citation":{"chunk_id":"bytes-40-95","source_id":"delivery"},"quote":"Delivery note changes require approval before dispatch."},"assessment":{"status":"evaluator_error","reason":"provider rate limit reached"}},"order-return":{"output":{"citation":{"chunk_id":"bytes-60-98","source_id":"returns"},"quote":"Return labels expire after seven days."},"assessment":{"status":"scored","score":100}},"unreviewed":{"output":{"citation":{"chunk_id":"bytes-0-59","source_id":"returns"},"quote":"Unopened parcels qualify for a refund within fourteen days."},"assessment":{"status":"incomplete","reason":"missing reference"}}}
+test evaluation_failure ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+
+cargo test --locked -p ironweave-server --test remote_runs -- --exact lost_reply_and_resume --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.40s
+     Running tests/remote_runs.rs (target/task21-clean/debug/deps/remote_runs-4ca7d2c4cba8efed)
+
+running 1 test
+run=5d45c5da-d84b-4fd6-a81a-d6fc4bfb8c2c reply lost after commit, restart replayed 7 committed events, one reviewed mutation, final revision=10, snapshot cursor=16
+test lost_reply_and_resume ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.05s
+
+cargo test --locked -p ironweave-server --test remote_runs -- --exact cross_tenant_denied --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.29s
+     Running tests/remote_runs.rs (target/task21-clean/debug/deps/remote_runs-4ca7d2c4cba8efed)
+
+running 1 test
+
+running 1 test
+test parked::worker_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.23s
+
+foreign/absent replies matched across protected reads and writes; stale decision rejected; fenced worker dropped and joined its active child
+test cross_tenant_denied ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.93s
+
+cargo test --locked -p ironweave-cli --test remote_cli -- --exact sdk_then_cli --nocapture
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Finished `test` profile [unoptimized] target(s) in 2.20s
+     Running tests/remote_cli.rs (target/task21-clean/debug/deps/remote_cli-c265ee0496375fe6)
+
+running 1 test
+CLI status before approval: {"epoch":1,"interrupt":{"call":{"arguments":{"note":"leave at front desk","order":"A-104"},"id":"change-1","resource_version":1,"tool":"change_delivery_note"},"interrupt":"review-order","owner":{"tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"},"revision":5,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c"},"revision":5,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c","status":"paused","tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"}
+CLI approve: {"epoch":2,"revision":6,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c","status":"queued","tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"}
+CLI terminal status: {"epoch":3,"interrupt":null,"revision":10,"run":"d3b7e06a-40ae-4f39-a622-30d414c06c9c","status":"completed","tenant":"alpha","thread":"e8e4e0b9-87b4-42fc-a339-1ba0c4440d4c"}
+SDK and CLI agreed on run d3b7e06a-40ae-4f39-a622-30d414c06c9c, status completed, receiver mutations 1
+test sdk_then_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 11.68s
+
+cargo test --locked -p ironweave-cli --test remote_cli -- --exact invalid_decision --nocapture
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Finished `test` profile [unoptimized] target(s) in 5.18s
+     Running tests/remote_cli.rs (target/task21-clean/debug/deps/remote_cli-c265ee0496375fe6)
+
+running 1 test
+CLI invalid edit: {"error":"invalid_request"}
+CLI corrected edit: {"tenant":"alpha","thread":"cli-13fbb1c1c22c93b9f7480e96a213afde1c228e6de70ba21de610f5c4afdad0a6","run":"952aaef9-bef9-4976-9aff-0166a693a760","status":"queued","revision":6,"epoch":2}
+CLI replay: {"error":"conflict"}
+
+run=952aaef9-bef9-4976-9aff-0166a693a760 invalid edit exit=3, pending approval preserved, corrected edit exit=0, replay exit=6, receiver mutations=1; applied snapshot cursor=16, resumed without duplicates
+test invalid_decision ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 12.46s
+
+cargo test --locked -p ironweave-server --test studio_api -- --exact inspect_pending --nocapture
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling sqlx-core v0.8.6
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling sqlx-postgres v0.8.6
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized] target(s) in 10.08s
+     Running tests/studio_api.rs (target/task21-clean/debug/deps/studio_api-4f148c43c5b0748e)
+
+running 1 test
+run=28daf89b-249e-4575-9a2f-690bc26e8d6e graph lookup → review; revision 5 pending A-104; lookup span; delivery-note comparison improved to 100
+test inspect_pending ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.67s
+
+cargo test --locked -p ironweave-server --test studio_api -- --exact stale_view --nocapture
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized] target(s) in 0.30s
+     Running tests/studio_api.rs (target/task21-clean/debug/deps/studio_api-4f148c43c5b0748e)
+
+running 1 test
+authorized tenant B: /v1/runs/4d598dcc-c320-485d-9c2f-6b4162f9007e/graph => 404 {"error":"not_found"}; /v1/runs/449dc83b-4ca5-418f-a0a2-9042948cb24d/graph => 404 {"error":"not_found"}
+authorized tenant B: /v1/experiments/compare?baseline=baseline&candidate=candidate => 404 {"error":"not_found"}; /v1/experiments/compare?baseline=449dc83b-4ca5-418f-a0a2-9042948cb24d&candidate=4abb4c65-f573-474b-ac7b-7657746347cc => 404 {"error":"not_found"}
+stale approval = 409; independent receiver mutations = 1
+test stale_view ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.65s
+
+cargo test --locked -p order-support --test qualified_flow -- --exact complete_order --nocapture
+   Compiling ring v0.17.14
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.46
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized] target(s) in 4.23s
+     Running tests/qualified_flow.rs (target/task21-clean/debug/deps/qualified_flow-494014d7f24ebf1a)
+
+running 1 test
+Order "A-104": "processing"
+Policy "delivery" / "bytes-40-95": "Delivery note changes require approval before dispatch."
+Fixture approving change_delivery_note at revision 5: {"note":"leave at front desk","order":"A-104"}
+Receiver Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+Trace b0da384e68b0fb607ea061870e3787ed span 4b774a5b1a7d9f40
+Experiment qualified-order dataset revision 1: Scored { score: Score(100) }
+
+test complete_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.36s
+
+cargo test --locked -p order-support --test qualified_flow -- --exact release_boundaries --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.22s
+     Running tests/qualified_flow.rs (target/task21-clean/debug/deps/qualified_flow-494014d7f24ebf1a)
+
+running 1 test
+openai: Error: "missing OPENAI_API_KEY; live smoke was not run"
+
+anthropic: Error: "missing ANTHROPIC_API_KEY; live smoke was not run"
+
+
+running 1 test
+post-write child exit 73, foreign current and historic checkpoints missing, recovery ledger Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+model calls after original, repeated, changed tool schema: 1, 1, 2
+test release_boundaries ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.33s
+
+42 named scenarios passed (one execution each).

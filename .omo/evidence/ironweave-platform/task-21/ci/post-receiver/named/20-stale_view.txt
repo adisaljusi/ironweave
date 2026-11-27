@@ -1,0 +1,13 @@
+cargo test --locked -p ironweave-server --test studio_api -- --exact stale_view --nocapture
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized] target(s) in 0.30s
+     Running tests/studio_api.rs (target/task21-clean/debug/deps/studio_api-4f148c43c5b0748e)
+
+running 1 test
+authorized tenant B: /v1/runs/4d598dcc-c320-485d-9c2f-6b4162f9007e/graph => 404 {"error":"not_found"}; /v1/runs/449dc83b-4ca5-418f-a0a2-9042948cb24d/graph => 404 {"error":"not_found"}
+authorized tenant B: /v1/experiments/compare?baseline=baseline&candidate=candidate => 404 {"error":"not_found"}; /v1/experiments/compare?baseline=449dc83b-4ca5-418f-a0a2-9042948cb24d&candidate=4abb4c65-f573-474b-ac7b-7657746347cc => 404 {"error":"not_found"}
+stale approval = 409; independent receiver mutations = 1
+test stale_view ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.65s
+

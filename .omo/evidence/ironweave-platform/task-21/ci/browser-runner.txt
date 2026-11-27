@@ -1,0 +1,18 @@
++ /Users/adis.aljusi/go/bin/actionlint .github/workflows/ci.yml
++ rg -n -A1 '^  (workspace|browser):' .github/workflows/ci.yml
+22:  workspace:
+23-    runs-on: ubuntu-latest
+--
+74:  browser:
+75-    runs-on: ubuntu-24.04
++ rg -n 'playwright install --with-deps chromium|playwright test --project chromium|run.py --scenario cross-client' .github/workflows/ci.yml
+86:          (cd studio && npx playwright install --with-deps chromium)
+93:        run: npx playwright test --project chromium --output "$RUNNER_TEMP/studio/results"
+95:        run: python3 qa/order-support/run.py --scenario cross-client --evidence "$RUNNER_TEMP/cross-client"
++ rg -n 'ubuntu24.04-x64.*chrome-linux64.zip|ubuntu24.04-x64.*chrome-headless-shell-linux64.zip' studio/node_modules/playwright-core/lib/server/registry/index.js
+166:    "ubuntu24.04-x64": cftUrl("linux64/chrome-linux64.zip"),
+197:    "ubuntu24.04-x64": cftUrl("linux64/chrome-headless-shell-linux64.zip"),
+228:    "ubuntu24.04-x64": cftUrl("linux64/chrome-linux64.zip"),
+259:    "ubuntu24.04-x64": cftUrl("linux64/chrome-headless-shell-linux64.zip"),
++ rg -n -m1 ubuntu24.04-x64 studio/node_modules/playwright-core/lib/server/registry/nativeDeps.js
+458:  "ubuntu24.04-x64": {

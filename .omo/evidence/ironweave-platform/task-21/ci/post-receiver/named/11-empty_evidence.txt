@@ -1,0 +1,14 @@
+cargo test --locked -p ironweave-retrieval --test cited_answers -- --exact empty_evidence --nocapture
+    Finished `test` profile [unoptimized] target(s) in 1.27s
+     Running tests/cited_answers.rs (target/task21-clean/debug/deps/cited_answers-61f25f959a00db27)
+
+running 1 test
+unknown=EmptyEvidence, rewritten to unrelated policy=InvalidEvidence, model calls=0
+validated rewrite=Supported { citation: Citation { source_id: SourceId("delivery"), chunk_id: ChunkId("bytes-40-95") }, quote: "Delivery note changes require approval before dispatch.", metadata: {"edition": "1"} }
+unsupported generation=InvalidEvidence
+unsupported generation=InvalidEvidence
+revised and reranked passage=Chunk { citation: Citation { source_id: SourceId("delivery"), chunk_id: ChunkId("bytes-12-38") }, metadata: {"edition": "2"}, text: "Dépôt requires approval." }
+test empty_evidence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

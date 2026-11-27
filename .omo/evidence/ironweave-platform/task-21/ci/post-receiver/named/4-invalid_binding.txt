@@ -1,0 +1,12 @@
+cargo test --locked -p ironweave --test composition -- --exact invalid_binding --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.32s
+     Running tests/composition.rs (target/task21-clean/debug/deps/composition-2caf998ea15df030)
+
+running 1 test
+missing, unknown and wrong-kind bindings: zero model calls
+per-input results [Ok(11), Err(Parse(ParseIntError { kind: InvalidDigit })), Ok(33)], model calls=3
+incomplete stream returned a model error after the first delta
+test invalid_binding ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
