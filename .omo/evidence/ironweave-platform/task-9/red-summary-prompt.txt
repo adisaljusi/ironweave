@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.26s
+     Running tests/policy.rs (target/debug/deps/policy-44f751232222b0fa)
+
+running 1 test
+
+thread 'route_by_decision' (96637483) panicked at crates/ironweave/tests/policy/context.rs:92:9:
+assertion `left == right` failed
+  left: User
+ right: System
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test route_by_decision ... FAILED
+
+failures:
+
+failures:
+    route_by_decision
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave --test policy`

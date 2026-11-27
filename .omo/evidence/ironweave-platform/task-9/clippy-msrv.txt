@@ -1,0 +1,22 @@
+Isolated source copy excluding the concurrent Task 14 crate
+cargo +1.85.0 clippy --locked -p ironweave -p ironweave-runtime --all-features --all-targets -- -D warnings
+    Checking aho-corasick v1.1.5
+    Checking serde_core v1.0.229
+    Checking tokio v1.54.1
+    Checking regex-automata v0.4.19
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking ahash v0.8.14
+    Checking fluent-uri v0.3.2
+    Checking email_address v0.2.10
+    Checking ironweave-runtime v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-policy.UgGfaHtL/crates/ironweave-runtime)
+    Checking schemars v1.2.3
+    Checking referencing v0.33.0
+    Checking fancy-regex v0.16.2
+    Checking regex v1.13.2
+    Checking jsonschema v0.33.0
+    Checking ironweave-core v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-policy.UgGfaHtL/crates/ironweave-core)
+    Checking ironweave-testkit v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-policy.UgGfaHtL/crates/ironweave-testkit)
+    Checking ironweave v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-policy.UgGfaHtL/crates/ironweave)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.09s
+PASS

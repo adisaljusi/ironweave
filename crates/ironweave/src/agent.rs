@@ -1,13 +1,13 @@
 //! Model and tool nodes compiled into the embedded graph executor.
-mod model;
-use futures_util::{StreamExt, TryStreamExt, stream};
+pub(crate) mod model;
+mod tools;
+use crate::middleware::*;
 use ironweave_core::*;
 pub use ironweave_runtime::{EventKind, Observer, RunIdentity, RunLimits, RunStatus};
-use ironweave_runtime::{GraphBuilder, GraphError, NodeContext, NodeOutput, Run, RunError, State};
+use ironweave_runtime::{GraphBuilder, GraphError, Run, RunError, State};
 use serde_json::{Value, json};
 use std::{
     collections::BTreeMap,
-    num::NonZeroUsize,
     sync::{Arc, Mutex},
 };
 
@@ -15,7 +15,12 @@ pub struct AgentConfig {
     pub identity: RunIdentity,
     pub context: ToolContext,
     pub limits: RunLimits,
+    /// Shared across primary, retry, fallback, classification and summarization calls.
     pub model_call_budget: u64,
+    /// Maximum dispatched tool calls across all steps and concurrent branches of this invocation.
+    pub tool_call_budget: u64,
+    /// Additional policies applied after policies registered on the agent.
+    pub middleware: Vec<Arc<dyn Middleware>>,
 }
 impl AgentConfig {
     pub fn new(identity: RunIdentity, context: ToolContext) -> Self {
@@ -24,6 +29,8 @@ impl AgentConfig {
             context,
             limits: RunLimits::default(),
             model_call_budget: 32,
+            tool_call_budget: u64::MAX,
+            middleware: Vec::new(),
         }
     }
 }
@@ -40,6 +47,10 @@ pub enum AgentError {
     Run(#[from] RunError),
     #[error("model call budget exhausted")]
     ModelCallBudget,
+    #[error("tool call budget exhausted")]
+    ToolCallBudget,
+    #[error(transparent)]
+    Decision(#[from] crate::decisions::DecisionError),
     #[error("invalid agent state")]
     State,
     #[error("concurrent tool updates conflict on {0}")]
@@ -94,13 +105,20 @@ impl AgentRun {
 pub struct Agent {
     model: Arc<dyn ModelAdapter>,
     tools: Arc<ToolRegistry>,
+    middleware: Vec<Arc<dyn Middleware>>,
 }
 impl Agent {
     pub fn new(model: Arc<dyn ModelAdapter>, tools: ToolRegistry) -> Self {
         Self {
             model,
             tools: Arc::new(tools),
+            middleware: Vec::new(),
         }
+    }
+    #[must_use]
+    pub fn with_middleware(mut self, layer: Arc<dyn Middleware>) -> Self {
+        self.middleware.push(layer);
+        self
     }
     pub async fn invoke(
         &self,
@@ -130,17 +148,39 @@ impl Agent {
             ("model_calls".into(), json!(0)),
             ("updates".into(), json!({})),
         ]);
-        let model = self.model.clone();
+        let ctx = Arc::new(PolicyContext::new(&config, &request.options.tools));
+        let policies: Arc<[Arc<dyn Middleware>]> = self
+            .middleware
+            .iter()
+            .cloned()
+            .chain(config.middleware)
+            .collect();
+        let run_model = Arc::new(Mutex::new(ModelCall {
+            request,
+            adapter: self.model.clone(),
+        }));
         let registry = self.tools.clone();
         let failure = Failure::default();
         let model_failure = failure.clone();
         let mut plan = GraphBuilder::new("agent-v1", "conversation-v1");
+        if !policies.is_empty() {
+            let policies = policies.clone();
+            let ctx = ctx.clone();
+            plan.on_finish(move |status| {
+                for layer in policies.iter().rev() {
+                    layer.after_run(&ctx, status);
+                }
+            });
+        }
+        let model_ctx = ctx.clone();
+        let model_policies = policies.clone();
         plan.node("model", ["tools"], move |node| {
-            let model = model.clone();
-            let request = request.clone();
+            let run_model = run_model.clone();
+            let ctx = model_ctx.clone();
+            let policies = model_policies.clone();
             let failure = model_failure.clone();
             async move {
-                model::step(node, model, request, config.model_call_budget)
+                model::step(node, &run_model, &ctx, &policies)
                     .await
                     .map_err(|error| node_error(error, &failure))
             }
@@ -149,11 +189,20 @@ impl Agent {
         plan.node("tools", ["model"], move |node| {
             let tools = registry.clone();
             let context = config.context.clone();
+            let ctx = ctx.clone();
+            let policies = policies.clone();
             let failure = tool_failure.clone();
             async move {
-                tool_step(node, tools, context, config.limits.concurrency)
-                    .await
-                    .map_err(|error| node_error(error, &failure))
+                tools::step(
+                    node,
+                    tools,
+                    context,
+                    config.limits.concurrency,
+                    &ctx,
+                    &policies,
+                )
+                .await
+                .map_err(|error| node_error(error, &failure))
             }
         })?;
         let (run, observer) = plan
@@ -161,67 +210,4 @@ impl Agent {
             .start(config.identity, initial, config.limits);
         Ok((AgentRun { run, failure }, observer))
     }
-}
-
-async fn tool_step(
-    node: NodeContext<Value>,
-    tools: Arc<ToolRegistry>,
-    context: ToolContext,
-    concurrency: NonZeroUsize,
-) -> Result<NodeOutput<Value>, AgentError> {
-    let mut state = AgentOutcome::read(&node.state)?;
-    let assistant = state.messages.last().ok_or(AgentError::State)?;
-    let mut pending = Vec::new();
-    for block in &assistant.content {
-        if let ContentBlock::ToolCall {
-            call_id,
-            name,
-            arguments,
-        } = block
-        {
-            let progress = node.progress.clone();
-            let id = call_id.clone();
-            let ctx = context.with_progress(move |data| {
-                progress.emit(json!({"kind":"tool_progress","call_id":id,"data":data}))
-            });
-            let dispatch = tools.prepare(call_id, name, arguments.clone(), ctx)?;
-            let id = call_id.clone();
-            let progress = node.progress.clone();
-            let index = pending.len();
-            pending.push(async move {
-                progress.emit(json!({"kind":"tool_started","call_id":id}));
-                let result = dispatch().await?;
-                progress.emit(json!({"kind":"tool_result","call_id":id,"output":result.output}));
-                Ok::<_, ToolError>((index, id, result))
-            });
-        }
-    }
-    let mut results: Vec<_> = stream::iter(pending)
-        .buffer_unordered(concurrency.get())
-        .try_collect()
-        .await?;
-    results.sort_unstable_by_key(|(index, _, _)| *index);
-    let mut updates = BTreeMap::new();
-    for (_, call_id, result) in results {
-        for (key, value) in result.updates {
-            if updates.insert(key.clone(), value).is_some() {
-                return Err(AgentError::UpdateConflict(key));
-            }
-        }
-        state.messages.push(Message {
-            role: Role::Tool,
-            content: vec![ContentBlock::ToolResult {
-                call_id,
-                output: result.output,
-            }],
-        });
-    }
-    state.updates.extend(updates);
-    Ok(NodeOutput {
-        writes: State::from([
-            ("messages".into(), json!(state.messages)),
-            ("updates".into(), json!(state.updates)),
-        ]),
-        next: vec!["model".into()],
-    })
 }

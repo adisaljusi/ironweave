@@ -1,0 +1,29 @@
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.78s
+     Running tests/policy.rs (target/debug/deps/policy-44f751232222b0fa)
+
+running 1 test
+rate limited then success: budget 2, actual model attempts ["A", "A"]
+fallback after retries: budget 3, actual model attempts ["A", "A", "B"]
+no fallback budget: budget 2, actual model attempts ["A", "A"]
+no retry budget: budget 1, actual model attempts ["A"]
+auth failure: budget 5, actual model attempts ["A"]
+invalid response: budget 5, actual model attempts ["A"]
+classification: tool permission denied: lookup, handler count=0
+revocation: tool permission denied: lookup, handler count=0
+
+thread 'blocked_dispatch' (96625482) panicked at crates/ironweave/tests/policy.rs:69:13:
+step budget exhausted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test blocked_dispatch ... FAILED
+
+failures:
+
+failures:
+    blocked_dispatch
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p ironweave --test policy`

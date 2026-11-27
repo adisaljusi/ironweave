@@ -1,0 +1,40 @@
+recommendation APPROVE
+blockers []
+target/debug/deps/policy-44f751232222b0fa --exact route_by_decision --nocapture
+
+running 1 test
+one summary of redacted old context, two agent calls, one lookup; fresh run restored edit and lookup; hook order ["a.run.enter", "b.run.enter", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "a.tool.enter", "b.tool.enter", "b.tool.exit", "a.tool.exit", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "b.run.ok", "a.run.ok"]
+classifier selected B, observed one classifier and one B generation
+test route_by_decision ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s
+
+target/debug/deps/policy-44f751232222b0fa --exact blocked_dispatch --nocapture
+
+running 1 test
+rate limited then success: budget 2, actual model attempts ["A", "A"]
+fallback after retries: budget 3, actual model attempts ["A", "A", "B"]
+no fallback budget: budget 2, actual model attempts ["A", "A"]
+no retry budget: budget 1, actual model attempts ["A"]
+auth failure: budget 5, actual model attempts ["A"]
+invalid response: budget 5, actual model attempts ["A"]
+classification: tool permission denied: lookup, handler count=0
+revocation: tool permission denied: lookup, handler count=0
+cached: tool permission denied: lookup, handler count=0
+tool budget: tool call budget exhausted, handler count=0
+rejected Binary answer "yes"
+rejected Category({"known"}) answer "unknown"
+rejected Ordinal { min: 1, max: 5 } answer 6
+rejected Ordinal { min: 1, max: 5 } answer 1.5
+rejected BoundingBox answer [0.1,0.1,1.1,0.9]
+rejected BoundingBox answer [0.8,0.1,0.2,0.9]
+test blocked_dispatch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+originalIntent and desiredOutcome: apply ordered policies on a graph-backed agent and use checked decisions before routing or tool dispatch.
+userOutcomeReview: actual graph calls selected B, completed hook entry and reverse exit, redacted history before summarization, restricted tool access for one run, and charged actual retries/fallback. ModelNext reapplies selection on every continuation, including retries. ToolNext rechecks at dispatch. Cached denied calls reached zero handlers. Dropped-handle terminal hook test also passed.
+checked: crates/ironweave/src/{middleware.rs,middleware/policies.rs,decisions.rs,agent/model.rs,agent/tools.rs}, crates/ironweave/tests/policy{.rs,/context.rs,/retries.rs} and task-9 named QA logs.
+Programming and remove-ai-slops direct review: named assertions observe public outcomes, persisted data or actual dispatch as applicable. No deletion-only, tautological, implementation-mirroring tests or unnecessary production parsing found. No separate prior code-review report present in the task evidence directory. Independent checks cover the ticket criteria. Built and ran complete integration suites under cargo test --locked before concurrent workspace lockfile drift; repeated exact tests using those binaries.
+cargo test --locked -p ironweave --test policy -- --exact route_by_decision --nocapture passed (1 executed)
+cargo test --locked -p ironweave --test policy -- --exact blocked_dispatch --nocapture passed (1 executed)

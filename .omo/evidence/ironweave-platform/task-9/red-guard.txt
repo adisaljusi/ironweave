@@ -1,0 +1,10 @@
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0433]: cannot find type `GuardTool` in this scope
+  --> crates/ironweave/tests/policy.rs:56:84
+   |
+56 | ...   let layer:Arc<dyn Middleware>=if revoked {Arc::new(Revoke)} else {Arc::new(GuardTool::new("lookup","Allow this lookup?",Arc::n...
+   |                                                                                  ^^^^^^^^^ use of undeclared type `GuardTool`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `ironweave` (test "policy") due to 1 previous error

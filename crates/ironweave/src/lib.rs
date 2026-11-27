@@ -9,3 +9,8 @@ pub mod agent;
 
 #[cfg(feature = "structured")]
 pub mod structured;
+
+#[cfg(feature = "agent")]
+pub mod decisions;
+#[cfg(feature = "agent")]
+pub mod middleware;

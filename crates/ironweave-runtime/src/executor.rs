@@ -117,10 +117,17 @@ impl<V: StateValue> Graph<V> {
         };
         let task = tokio::spawn(async move {
             let outcome = execution.drive(position.1).await;
-            let status = match outcome {
+            let mut status = match outcome {
                 Ok(()) => RunStatus::Succeeded,
                 Err(e) => RunStatus::Failed(e),
             };
+            if let Some(finish) = &execution.plan.finish {
+                if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| finish(&status)))
+                    .is_err()
+                {
+                    status = RunStatus::Failed(RunError::Worker("terminal hook panicked".into()));
+                }
+            }
             let mut snap = execution.current.lock().expect("snapshot lock");
             snap.status = status.clone();
             Execution::publish(&execution.events, &mut snap, EventKind::Terminal(status));

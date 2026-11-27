@@ -8,9 +8,11 @@ Let an application wrap model and tool operations with ordered policies for prom
 
 ## Acceptance criteria
 
-- [ ] The classifier routes to model B. Wrappers enter in registration order and exit in reverse. The summarizer receives old context, budgets hold and a subsequent run starts with the original tools.
-- [ ] Invalid scores, boxes or categories fail validation. Both a denied tool and a tool disabled mid-run record zero invocations. Only documented transient errors retry within budget.
+- [x] The classifier routes to model B. Wrappers enter in registration order and exit in reverse. The summarizer receives old context, budgets hold and a subsequent run starts with the original tools.
+- [x] Invalid scores, boxes or categories fail validation. Both a denied tool and a tool disabled mid-run record zero invocations. Only documented transient errors retry within budget.
 
 [Spec](../spec.md) · [Plan task 9](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 9 evidence](../../../.omo/evidence/ironweave-platform/task-9/)

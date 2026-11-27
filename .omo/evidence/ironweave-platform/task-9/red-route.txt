@@ -1,0 +1,12 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0432]: unresolved imports `ironweave::decisions`, `ironweave::middleware`
+ --> crates/ironweave/tests/policy.rs:2:27
+  |
+2 | use ironweave::{agent::*, decisions::*, middleware::*, *};
+  |                           ^^^^^^^^^     ^^^^^^^^^^ could not find `middleware` in `ironweave`
+  |                           |
+  |                           could not find `decisions` in `ironweave`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "policy") due to 1 previous error

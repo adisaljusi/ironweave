@@ -1,0 +1,11 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+error[E0433]: cannot find type `RetryModel` in this scope
+  --> crates/ironweave/tests/policy/retries.rs:28:94
+   |
+28 | ...try::default()).with_middleware(Arc::new(RetryModel::new(1).with_fallback(id("B"),model.clone())));
+   |                                             ^^^^^^^^^^ use of undeclared type `RetryModel`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `ironweave` (test "policy") due to 1 previous error

@@ -1,0 +1,17 @@
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0433]: cannot find type `RedactText` in this scope
+  --> crates/ironweave/tests/policy/context.rs:73:37
+   |
+73 |         Arc::new(ReadOnly),Arc::new(RedactText::new("abc","***").unwrap()),
+   |                                     ^^^^^^^^^^ use of undeclared type `RedactText`
+
+error[E0433]: cannot find type `SummarizeHistory` in this scope
+  --> crates/ironweave/tests/policy/context.rs:74:18
+   |
+74 |         Arc::new(SummarizeHistory::new(1,id("summary"),summarizer.clone())),
+   |                  ^^^^^^^^^^^^^^^^ use of undeclared type `SummarizeHistory`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `ironweave` (test "policy") due to 2 previous errors

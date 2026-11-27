@@ -1,65 +1,102 @@
 use super::{AgentError, AgentOutcome};
+use crate::middleware::*;
 use futures_util::StreamExt;
 use ironweave_core::*;
 use ironweave_runtime::{NodeContext, NodeOutput, Progress, State};
 use serde_json::{Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
-    sync::Arc,
+    sync::{Arc, Mutex},
 };
 
 pub(super) async fn step(
     node: NodeContext<Value>,
-    model: Arc<dyn ModelAdapter>,
-    mut request: ModelRequest,
-    budget: u64,
+    run_model: &Mutex<ModelCall>,
+    ctx: &PolicyContext,
+    policies: &[Arc<dyn Middleware>],
 ) -> Result<NodeOutput<Value>, AgentError> {
-    let state = AgentOutcome::read(&node.state)?;
-    if state.model_calls >= budget {
-        return Err(AgentError::ModelCallBudget);
+    let mut state = AgentOutcome::read(&node.state)?;
+    let mut call = run_model.lock().expect("run model").clone();
+    call.request.messages = state.messages.clone();
+    if node.step == 1 {
+        for layer in policies {
+            ctx.apply_selection(&mut call.request);
+            layer.before_run(ctx, &mut call).await?;
+        }
+        state.messages = call.request.messages.clone();
+        let mut template = call.clone();
+        template.request.messages.clear();
+        *run_model.lock().expect("run model") = template;
     }
-    request.messages = state.messages;
-    let mut fragments = BTreeMap::new();
-    let response = if model.capabilities(&request.model)?.streaming {
-        finish_stream(model.as_ref(), &request, &node.progress, &mut fragments).await?
-    } else {
-        invoke(model.as_ref(), &request).await?
-    };
+    for layer in policies {
+        ctx.apply_selection(&mut call.request);
+        layer.before_model(ctx, &mut call).await?;
+    }
+    let mut result = ModelNext {
+        ctx,
+        rest: policies,
+        node: &node,
+    }
+    .run(call)
+    .await;
+    for layer in policies.iter().rev() {
+        layer.after_model(ctx, &mut result);
+    }
+    let response = result?;
     let mut ids = BTreeSet::new();
     for block in &response.content {
-        if let ContentBlock::ToolCall {
-            call_id, arguments, ..
-        } = block
-        {
+        if let ContentBlock::ToolCall { call_id, .. } = block {
             if call_id.is_empty() || !ids.insert(call_id) {
                 return Err(invalid("duplicate or empty tool call ID").into());
             }
-            if let Some(fragment) = fragments.remove(call_id) {
-                if serde_json::from_str::<Value>(&fragment).ok().as_ref() != Some(arguments) {
-                    return Err(invalid("incomplete or inconsistent tool arguments").into());
-                }
-            }
         }
-    }
-    if !fragments.is_empty() {
-        return Err(invalid("tool fragments without a completed call").into());
     }
     let next = if ids.is_empty() {
         vec![]
     } else {
         vec!["tools".into()]
     };
-    request.messages.push(Message {
+    state.messages.push(Message {
         role: Role::Assistant,
         content: response.content,
     });
     Ok(NodeOutput {
         writes: State::from([
-            ("messages".into(), json!(request.messages)),
-            ("model_calls".into(), json!(state.model_calls + 1)),
+            ("messages".into(), json!(state.messages)),
+            ("model_calls".into(), json!(ctx.model_calls())),
         ]),
         next,
     })
+}
+
+pub(crate) async fn invoke_once(
+    node: &NodeContext<Value>,
+    call: &ModelCall,
+) -> Result<ModelResponse, ModelError> {
+    let model = call.adapter.as_ref();
+    let request = &call.request;
+    let mut fragments = BTreeMap::new();
+    let response = if model.capabilities(&request.model)?.streaming {
+        finish_stream(model, request, &node.progress, &mut fragments).await?
+    } else {
+        invoke(model, request).await?
+    };
+    for block in &response.content {
+        if let ContentBlock::ToolCall {
+            call_id, arguments, ..
+        } = block
+        {
+            if let Some(fragment) = fragments.remove(call_id) {
+                if serde_json::from_str::<Value>(&fragment).ok().as_ref() != Some(arguments) {
+                    return Err(invalid("incomplete or inconsistent tool arguments"));
+                }
+            }
+        }
+    }
+    if !fragments.is_empty() {
+        return Err(invalid("tool fragments without a completed call"));
+    }
+    Ok(response)
 }
 
 fn invalid(reason: &'static str) -> ModelError {

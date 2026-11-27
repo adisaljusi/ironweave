@@ -1,0 +1,15 @@
+Isolated source copy excluding the concurrent Task 14 crate
+cargo +stable test --locked -p ironweave --doc --all-features
+    Blocking waiting for file lock on artifact directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.55s
+   Doc-tests ironweave
+
+running 3 tests
+test crates/ironweave/src/middleware.rs - middleware::Middleware (line 141) ... ok
+test crates/ironweave/src/structured.rs - structured::StructuredOutput (line 51) ... ok
+test crates/ironweave/src/decisions.rs - decisions::DecisionModel (line 48) ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 1.17s; merged doctests compilation took 1.00s
+PASS

@@ -1,0 +1,22 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.07s
+     Running tests/policy.rs (target/debug/deps/policy-44f751232222b0fa)
+
+running 1 test
+rate limited then success: budget 2, actual model attempts ["A", "A"]
+fallback after retries: budget 3, actual model attempts ["A", "A", "B"]
+no fallback budget: budget 2, actual model attempts ["A", "A"]
+no retry budget: budget 1, actual model attempts ["A"]
+auth failure: budget 5, actual model attempts ["A"]
+invalid response: budget 5, actual model attempts ["A"]
+mid-dispatch revocation=false, handler count=0
+mid-dispatch revocation=true, handler count=0
+rejected Binary answer "yes"
+rejected Category({"known"}) answer "unknown"
+rejected Ordinal { min: 1, max: 5 } answer 6
+rejected Ordinal { min: 1, max: 5 } answer 1.5
+rejected BoundingBox answer [0.1,0.1,1.1,0.9]
+rejected BoundingBox answer [0.8,0.1,0.2,0.9]
+test blocked_dispatch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s

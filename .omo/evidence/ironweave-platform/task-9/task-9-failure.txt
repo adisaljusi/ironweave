@@ -1,0 +1,28 @@
+cargo test --locked -p ironweave --test policy -- --exact blocked_dispatch --nocapture
+    Blocking waiting for file lock on build directory
+    Blocking waiting for file lock on artifact directory
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.14s
+     Running tests/policy.rs (target/debug/deps/policy-44f751232222b0fa)
+
+running 1 test
+rate limited then success: budget 2, actual model attempts ["A", "A"]
+fallback after retries: budget 3, actual model attempts ["A", "A", "B"]
+no fallback budget: budget 2, actual model attempts ["A", "A"]
+no retry budget: budget 1, actual model attempts ["A"]
+auth failure: budget 5, actual model attempts ["A"]
+invalid response: budget 5, actual model attempts ["A"]
+classification: tool permission denied: lookup, handler count=0
+revocation: tool permission denied: lookup, handler count=0
+cached: tool permission denied: lookup, handler count=0
+tool budget: tool call budget exhausted, handler count=0
+rejected Binary answer "yes"
+rejected Category({"known"}) answer "unknown"
+rejected Ordinal { min: 1, max: 5 } answer 6
+rejected Ordinal { min: 1, max: 5 } answer 1.5
+rejected BoundingBox answer [0.1,0.1,1.1,0.9]
+rejected BoundingBox answer [0.8,0.1,0.2,0.9]
+test blocked_dispatch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s

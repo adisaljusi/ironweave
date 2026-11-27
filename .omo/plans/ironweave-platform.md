@@ -193,7 +193,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - In the same `uncertain_effect` test, hold the reply after the receiver commits the write, cancel through the public run handle, then reopen the database in a fresh process. For the keyed receiver, resolve the accepted effect using its original key and verify a durable receipt. For the unkeyed receiver, verify a durable reconciliation state across two recovery attempts. In both cases inspect the receiver's independent ledger for exactly one mutation and the queued follow-up tool's invocation count for zero. Include both observations in `E/task-8-failure.txt`.
   - Commit: Y | `feat(recovery): approve an order change and recover its outcome after a process crash`
 
-- [ ] 9. Apply per-run middleware and typed decision policies
+- [x] 9. Apply per-run middleware and typed decision policies
   - Recommended task executor category: unspecified-high — Tests application policy across model and tool calls.
   - Closes: GAP-4. Wave 5. Blocked by: 7, 6. Blocks: 13, 21.
   - References: L rows 5–7; A § Agent and middleware. Write paths: `crates/ironweave/src/{middleware,decisions}.rs`, `crates/ironweave/tests/policy.rs`.
