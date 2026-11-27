@@ -1,8 +1,6 @@
 [workspace]
 members = [
-    "crates/ironweave",
-    "crates/ironweave-core",
-    "crates/ironweave-testkit",
+    "crates/*",
     "examples/order-support",
 ]
 resolver = "3"
@@ -13,6 +11,7 @@ edition = "2024"
 rust-version = "1.85"
 
 [workspace.dependencies]
+serde_json = "1"
 ironweave = { path = "crates/ironweave" }
 ironweave-core = { path = "crates/ironweave-core" }
 ironweave-testkit = { path = "crates/ironweave-testkit" }

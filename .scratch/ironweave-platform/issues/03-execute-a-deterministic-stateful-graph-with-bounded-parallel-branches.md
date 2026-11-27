@@ -8,9 +8,11 @@ Let a workflow author route committed state through sequential or parallel nodes
 
 ## Acceptance criteria
 
-- [ ] Releasing B before A or A before B yields the same reduced state and route. At most two of three branches run concurrently at a limit of two.
-- [ ] Conflicting updates to a field without a reducer preserve the previous committed state. On cancellation or deadline, children terminate and the run emits one terminal event. A stalled subscriber receives a lag indication and can read the current snapshot.
+- [x] Releasing B before A or A before B yields the same reduced state and route. At most two of three branches run concurrently at a limit of two.
+- [x] Conflicting updates to a field without a reducer preserve the previous committed state. On cancellation or deadline, children terminate and the run emits one terminal event. A stalled subscriber receives a lag indication and can read the current snapshot.
 
 [Spec](../spec.md) · [Plan task 3](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 3 evidence](../../../.omo/evidence/ironweave-platform/task-3/)

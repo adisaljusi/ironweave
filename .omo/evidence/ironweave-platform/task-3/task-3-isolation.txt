@@ -1,0 +1,19 @@
++zsh:38> cargo test --locked -p ironweave-runtime --test state_isolation -- --nocapture
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.95s
+     Running tests/state_isolation.rs (target/debug/deps/state_isolation-8ffeaff603dbeeb2)
+
+running 1 test
+Initial {"order": Object {"lines": Array [Object {"quantity": Number(1)}], "status": String("draft")}}, terminal {"order": Object {"lines": Array [Object {"quantity": Number(1)}], "status": String("approved")}}, host quantity 77, observer status "observer edit"
+test failed_structured_edit_preserves_committed_and_retained_revisions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++zsh:38> cargo test --locked -p ironweave-runtime --doc
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+   Doc-tests ironweave_runtime
+
+running 1 test
+test crates/ironweave-runtime/src/value.rs - value::StateValue (line 16) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s

@@ -1,0 +1,9 @@
+recommendation: APPROVE
+blockers: []
+originalIntent: Execute deterministic, bounded graphs against committed snapshots.
+desiredOutcome: Nodes and observers cannot modify published revisions. Failed steps preserve committed state.
+userOutcomeReview: Independently compiled three external clients against the rebuilt library. GraphBuilder::<Arc<AtomicUsize>>::new and GraphBuilder::<Vec<Option<Arc<AtomicUsize>>>>::new each fail at construction with the StateValue constraint. GraphBuilder::<BTreeMap<String,Vec<Option<String>>>>::new compiles. The sealed trait admits immutable scalars, owned JSON and recursively bounded owned collections. This closes the demonstrated path for host-owned initial values, nodes, Run::snapshot and observer event/resync snapshots.
+checkedArtifacts: crates/ironweave-runtime/src/{value,graph,executor,state,events,lib}.rs; tests/graph_execution.rs and tests/graph_execution/cancellation.rs; .omo/plans/ironweave-platform.md Task 3; preceding task-3/gate.txt.
+Verification: cargo test --locked -p ironweave-runtime --test graph_execution -- --exact parallel_join --nocapture ran and passed one named test. Both orders produced >ABC, pass and peak 2. The corresponding --exact conflict_and_cancel invocation ran and passed one named test. Prior state persisted on conflict, both cancellation and deadline drained a and b, lag was 3 and resync sequence was 4. cargo test --locked -p ironweave-runtime --doc passed the compile-fail example.
+Programming and remove-ai-slops review: The new constraint applies at graph construction and execution. Each recursive implementation restricts its element type. The compile-fail example guards a previously accepted type that demonstrably broke isolation. No implementation-mirroring assertions, removal-only tests, unnecessary extraction or normalization identified.
+Evidence gaps: None against Task 3 acceptance criteria.

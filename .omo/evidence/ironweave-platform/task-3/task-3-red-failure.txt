@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running tests/graph_execution.rs (target/debug/deps/graph_execution-230a3ef15704d5c3)
+
+running 1 test
+
+thread 'conflict_and_cancel' (96369005) panicked at crates/ironweave-runtime/tests/graph_execution.rs:149:5:
+assertion `left == right` failed
+  left: Succeeded
+ right: Failed(Conflict("same"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conflict_and_cancel ... FAILED
+
+failures:
+
+failures:
+    conflict_and_cancel
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave-runtime --test graph_execution`

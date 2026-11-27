@@ -1,0 +1,47 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+error[E0277]: the trait bound `Arc<Atomic<usize>>: StateValue` is not satisfied
+  --> crates/ironweave-runtime/tests/state_isolation.rs:6:21
+   |
+ 6 |     let mut graph = GraphBuilder::new("graph","state");
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `ironweave_runtime::value::sealed::Sealed` is not implemented for `Arc<Atomic<usize>>`
+   |
+   = help: the following other types implement trait `ironweave_runtime::value::sealed::Sealed`:
+             ()
+             BTreeMap<String, V>
+             Option<V>
+             String
+             Vec<V>
+             bool
+             char
+             f32
+           and 14 others
+   = note: required for `Arc<Atomic<usize>>` to implement `StateValue`
+note: required by a bound in `GraphBuilder::<V>::new`
+  --> crates/ironweave-runtime/src/graph.rs:56:9
+   |
+56 | impl<V: crate::StateValue> GraphBuilder<V> {
+   |         ^^^^^^^^^^^^^^^^^ required by this bound in `GraphBuilder::<V>::new`
+57 |     pub fn new(graph_revision: impl Into<String>, schema_revision: impl Into<String>) -> Self {
+   |            --- required by a bound in this associated function
+
+error[E0599]: the method `compile` exists for struct `GraphBuilder<Arc<Atomic<usize>>>`, but its trait bounds were not satisfied
+   --> crates/ironweave-runtime/tests/state_isolation.rs:14:23
+    |
+ 14 |       let (run,_)=graph.compile("fail").unwrap().start(RunIdentity { thread:"t".into(), run:"r".into(), parent:None },initial,Defau...
+    |                         ^^^^^^^ method cannot be called on `GraphBuilder<Arc<Atomic<usize>>>` due to unsatisfied trait bounds
+    |
+   ::: /Users/adis.aljusi/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/sync.rs:269:1
+    |
+269 | / pub struct Arc<
+270 | |     T: ?Sized,
+271 | |     #[unstable(feature = "allocator_api", issue = "32838")] A: Allocator = Global,
+272 | | > {
+    | |_- doesn't satisfy `Arc<Atomic<usize>>: StateValue` or `_: Sealed`
+    |
+    = note: the following trait bounds were not satisfied:
+            `Arc<Atomic<usize>>: ironweave_runtime::value::sealed::Sealed`
+            which is required by `Arc<Atomic<usize>>: StateValue`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `ironweave-runtime` (test "state_isolation") due to 2 previous errors

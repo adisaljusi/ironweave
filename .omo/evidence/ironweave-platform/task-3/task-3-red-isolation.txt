@@ -1,0 +1,23 @@
++zsh:22> cargo test --locked -p ironweave-runtime --test state_isolation -- --nocapture
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running tests/state_isolation.rs (target/debug/deps/state_isolation-66426704c4eadc27)
+
+running 1 test
+Failed node at step 0, original 99, terminal 99
+
+thread 'failed_node_cannot_change_its_input' (96383245) panicked at crates/ironweave-runtime/tests/state_isolation.rs:17:5:
+assertion `left == right` failed
+  left: 99
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test failed_node_cannot_change_its_input ... FAILED
+
+failures:
+
+failures:
+    failed_node_cannot_change_its_input
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave-runtime --test state_isolation`

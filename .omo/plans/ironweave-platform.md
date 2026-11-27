@@ -138,7 +138,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Disconnect after one valid delta before completion. Consumer sees a terminal stream error, never a completed tool call. Distinct refusal, invalid response, 429 and transport fixtures retain distinct outcomes without leaking credentials. Run `cargo test --locked -p ironweave-openai --test responses_wire -- --exact broken_stream --nocapture`. Evidence `E/task-2-failure.txt`.
   - Commit: Y | `feat(openai): stream an OpenAI response through the public model interface`
 
-- [ ] 3. Execute a deterministic stateful graph with bounded parallel branches
+- [x] 3. Execute a deterministic stateful graph with bounded parallel branches
   - Recommended task executor category: deep-high — State merging, cancellation and events share scheduler invariants.
   - Closes: GAP-2. Wave 2. Blocked by: 1. Blocks: 4, 6.
   - References: A §§ One execution engine, Contracts; G §§ Proposed responsibilities; S § Public interfaces. Write paths: `crates/ironweave-runtime/src/{graph,state,executor,events}.rs and crates/ironweave-runtime/tests`.
