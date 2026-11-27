@@ -1,0 +1,92 @@
+   Compiling tokio v1.54.1
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0425]: cannot find type `ModelPrice` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:42:20
+   |
+42 | fn prices() -> Vec<ModelPrice> {
+   |                    ^^^^^^^^^^ not found in this scope
+   |
+help: you might be missing a type parameter
+   |
+42 | fn prices<ModelPrice>() -> Vec<ModelPrice> {
+   |          ++++++++++++
+
+error[E0425]: cannot find type `Collector` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:45:70
+   |
+45 | async fn observed(model: &str, usage: Option<Usage>, collector: &mut Collector) -> String {
+   |                                                                      ^^^^^^^^^ not found in this scope
+
+warning: unused import: `ironweave_observe::*`
+ --> crates/ironweave-observe/tests/trace_export.rs:2:5
+  |
+2 | use ironweave_observe::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0609]: no field `diagnostics` on type `ironweave::agent::AgentConfig`
+  --> crates/ironweave-observe/tests/trace_export.rs:48:9
+   |
+48 |     cfg.diagnostics=Some(sink);
+   |         ^^^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `identity`, `context`, `limits`, `model_call_budget`
+
+error[E0433]: cannot find type `Collector` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:58:27
+   |
+58 |         let mut collector=Collector::new("tenant-a",limit(32),prices());
+   |                           ^^^^^^^^^ use of undeclared type `Collector`
+
+error[E0433]: cannot find type `Kind` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:62:22
+   |
+62 |         let run=span(Kind::Run);
+   |                      ^^^^ use of undeclared type `Kind`
+
+error[E0433]: cannot find type `Kind` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:63:29
+   |
+63 |         let model_span=span(Kind::Model);
+   |                             ^^^^ use of undeclared type `Kind`
+
+error[E0433]: cannot find type `Kind` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:64:23
+   |
+64 |         let tool=span(Kind::Tool);
+   |                       ^^^^ use of undeclared type `Kind`
+
+error[E0433]: cannot find type `Kind` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:69:71
+   |
+69 |             assert_eq!((parent.kind,parent.name.as_str(),child.step),(Kind::Node,node,step));
+   |                                                                       ^^^^ use of undeclared type `Kind`
+
+error[E0433]: cannot find type `Outcome` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:74:48
+   |
+74 |         assert_eq!((tool.outcome,run.outcome),(Outcome::Failed,Outcome::Failed));
+   |                                                ^^^^^^^ use of undeclared type `Outcome`
+
+error[E0433]: cannot find type `Outcome` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:74:64
+   |
+74 |         assert_eq!((tool.outcome,run.outcome),(Outcome::Failed,Outcome::Failed));
+   |                                                                ^^^^^^^ use of undeclared type `Outcome`
+
+error[E0433]: cannot find type `Kind` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:83:45
+   |
+83 |         assert!(spans.iter().any(|s|s.kind==Kind::Progress));
+   |                                             ^^^^ use of undeclared type `Kind`
+
+Some errors have detailed explanations: E0425, E0433, E0609.
+For more information about an error, try `rustc --explain E0425`.
+warning: `ironweave-observe` (test "trace_export") generated 1 warning
+error: could not compile `ironweave-observe` (test "trace_export") due to 11 previous errors; 1 warning emitted

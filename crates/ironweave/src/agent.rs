@@ -13,6 +13,7 @@ use std::{
 
 pub struct AgentConfig {
     pub identity: RunIdentity,
+    pub diagnostics: Option<ironweave_runtime::DiagnosticSink>,
     pub context: ToolContext,
     pub limits: RunLimits,
     /// Shared across primary, retry, fallback, classification and summarization calls.
@@ -28,6 +29,7 @@ impl AgentConfig {
             identity,
             context,
             limits: RunLimits::default(),
+            diagnostics: None,
             model_call_budget: 32,
             tool_call_budget: u64::MAX,
             middleware: Vec::new(),
@@ -163,6 +165,9 @@ impl Agent {
         let failure = Failure::default();
         let model_failure = failure.clone();
         let mut plan = GraphBuilder::new("agent-v1", "conversation-v1");
+        if let Some(sink) = config.diagnostics {
+            plan.diagnostics(sink);
+        }
         if !policies.is_empty() {
             let policies = policies.clone();
             let ctx = ctx.clone();

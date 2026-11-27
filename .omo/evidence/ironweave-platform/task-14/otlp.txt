@@ -1,0 +1,55 @@
+cargo test --locked -p ironweave-observe --no-default-features --features otlp -- --nocapture
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.99s
+     Running unittests src/lib.rs (target/debug/deps/ironweave_observe-4b481ae451862f6b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/child_run.rs (target/debug/deps/child_run-34156ddb7d291d0d)
+
+running 1 test
+test detached_child_threads_keep_the_parent_trace_and_select_only_allowed_payloads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/otlp_receiver.rs (target/debug/deps/otlp_receiver-410adb96fc597842)
+
+running 2 tests
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant"}},{"key":"ironweave.thread.id","value":{"stringValue":"t"}},{"key":"ironweave.run.id","value":{"stringValue":"r"}},{"key":"ironweave.step","value":{"intValue":"1"}},{"key":"ironweave.operation","value":{"stringValue":"progress"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}}],"endTimeUnixNano":"1795804928109752250","kind":1,"name":"progress","parentSpanId":"fe234b2449d71c1d","spanId":"0399e9535909f53c","startTimeUnixNano":"1795804928109751833","status":{"code":1},"traceId":"5101c7222a4c799ca9f6afa8b6e8f96c"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant"}},{"key":"ironweave.thread.id","value":{"stringValue":"t"}},{"key":"ironweave.run.id","value":{"stringValue":"r"}},{"key":"ironweave.step","value":{"intValue":"1"}},{"key":"ironweave.operation","value":{"stringValue":"node"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}}],"endTimeUnixNano":"1795804928109756875","kind":1,"name":"lookup","parentSpanId":"be2361a58d74e00c","spanId":"fe234b2449d71c1d","startTimeUnixNano":"1795804928109707833","status":{"code":1},"traceId":"5101c7222a4c799ca9f6afa8b6e8f96c"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant"}},{"key":"ironweave.thread.id","value":{"stringValue":"t"}},{"key":"ironweave.run.id","value":{"stringValue":"r"}},{"key":"ironweave.step","value":{"intValue":"0"}},{"key":"ironweave.operation","value":{"stringValue":"run"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}}],"endTimeUnixNano":"1795804928109773625","kind":1,"name":"run","spanId":"be2361a58d74e00c","startTimeUnixNano":"1795804928109657000","status":{"code":1},"traceId":"5101c7222a4c799ca9f6afa8b6e8f96c"}]}]}]}
+test rejected_exports_hide_credentials_and_receiver_messages ... ok
+test otlp_collector_receives_local_span_ids ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/trace_export.rs (target/debug/deps/trace_export-476ada6224f9a5f2)
+
+running 2 tests
+run result matches detached run; local spans=10 export status=ExportStatus { delivered: 0, failed: 2, dropped: 8, last_error: Some(Unavailable) }
+test failed_export ... ok
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"1"}},{"key":"ironweave.operation","value":{"stringValue":"model"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}},{"key":"gen_ai.usage.input_tokens","value":{"intValue":"12"}},{"key":"gen_ai.usage.output_tokens","value":{"intValue":"3"}},{"key":"ironweave.cost.nanos","value":{"intValue":"7500"}},{"key":"ironweave.cost.currency","value":{"stringValue":"USD"}},{"key":"ironweave.price.version","value":{"stringValue":"fixture-2026-01"}},{"key":"ironweave.price.source","value":{"stringValue":"ironweave fixture pricing"}}],"endTimeUnixNano":"1795804928638244000","kind":1,"name":"orders-2026-01","parentSpanId":"6f3b42ab934ca674","spanId":"d5b7df7a8bcfd404","startTimeUnixNano":"1795804928633244000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"1"}},{"key":"ironweave.operation","value":{"stringValue":"node"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795804928638244000","kind":1,"name":"model","parentSpanId":"f4fd0d0baa1e5cf1","spanId":"6f3b42ab934ca674","startTimeUnixNano":"1795804928633244000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"progress"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795804928638244000","kind":1,"name":"progress","parentSpanId":"a0ec73638fa28b0e","spanId":"67b821ea9602efa1","startTimeUnixNano":"1795804928638244000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"progress"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795804928638244000","kind":1,"name":"progress","parentSpanId":"a0ec73638fa28b0e","spanId":"56072e0fcbd9155f","startTimeUnixNano":"1795804928638244000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"tool"}},{"key":"ironweave.outcome","value":{"stringValue":"failed"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}},{"key":"gen_ai.tool.call.id","value":{"stringValue":"call-23"}}],"endTimeUnixNano":"1795804928647244000","kind":1,"name":"lookup","parentSpanId":"a0ec73638fa28b0e","spanId":"9808ff314a49223d","startTimeUnixNano":"1795804928638244000","status":{"code":2},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"node"}},{"key":"ironweave.outcome","value":{"stringValue":"failed"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795804928647244000","kind":1,"name":"tools","parentSpanId":"f4fd0d0baa1e5cf1","spanId":"a0ec73638fa28b0e","startTimeUnixNano":"1795804928638244000","status":{"code":2},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"0"}},{"key":"ironweave.operation","value":{"stringValue":"run"}},{"key":"ironweave.outcome","value":{"stringValue":"failed"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795804928647244000","kind":1,"name":"run","parentSpanId":"1e836a8856aa8bd9","spanId":"f4fd0d0baa1e5cf1","startTimeUnixNano":"1795804928633244000","status":{"code":2},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+model=orders-2026-01 usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=Some(7500) child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=unknown-price usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=orders-2026-01 usage=None cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+test nested_trace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests ironweave_observe
+
+running 1 test
+test crates/ironweave-observe/src/lib.rs - (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.55s; merged doctests compilation took 0.39s
+exit_code=0

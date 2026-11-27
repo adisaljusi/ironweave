@@ -1,0 +1,21 @@
+Base 4ec2effa712da154e5ea3c10cad672ec4e8e098b
+Snapshot /private/tmp/ironweave-task14-gates-pwz5ncvo
+Staged paths
+Cargo.lock
+crates/ironweave-observe/Cargo.toml
+crates/ironweave-observe/src/export.rs
+crates/ironweave-observe/src/lib.rs
+crates/ironweave-observe/src/otlp.rs
+crates/ironweave-observe/src/span.rs
+crates/ironweave-observe/tests/child_run.rs
+crates/ironweave-observe/tests/otlp_receiver.rs
+crates/ironweave-observe/tests/trace_export.rs
+crates/ironweave-runtime/src/diagnostics.rs
+crates/ironweave-runtime/src/executor.rs
+crates/ironweave-runtime/src/graph.rs
+crates/ironweave-runtime/src/lib.rs
+crates/ironweave/src/agent.rs
+crates/ironweave/src/agent/model.rs
+crates/ironweave/src/middleware.rs
+fixtures/telemetry/README.md
+fixtures/telemetry/prices.json

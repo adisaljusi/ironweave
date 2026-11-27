@@ -1,0 +1,19 @@
+   Compiling hyper v1.13.0
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling ironweave-core v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave)
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-observe v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave-observe)
+error[E0433]: cannot find type `OtlpHttp` in this scope
+  --> crates/ironweave-observe/tests/otlp_receiver.rs:12:18
+   |
+12 |     let exporter=OtlpHttp::new(&endpoint,None).unwrap();
+   |                  ^^^^^^^^ use of undeclared type `OtlpHttp`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `ironweave-observe` (test "otlp_receiver") due to 1 previous error

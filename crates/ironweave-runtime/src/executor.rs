@@ -70,6 +70,7 @@ pub(crate) type CommitHook<V> = Box<
 >;
 
 struct Execution<V> {
+    diagnostics: DiagnosticScope,
     commit: Option<(ThreadKey, CommitHook<V>)>,
     plan: Arc<GraphBuilder<V>>,
     current: Current<V>,
@@ -98,6 +99,7 @@ impl<V: StateValue> Graph<V> {
     ) -> (Run<V>, Observer<V>) {
         let (tx, rx) = broadcast::channel(limits.event_capacity.get());
         let (stop, stop_rx) = watch::channel(false);
+        let run_timer = OperationTimer::run(self.plan.diagnostics.as_ref(), &identity);
         let current = Arc::new(Mutex::new(Snapshot {
             identity,
             graph_revision: self.plan.graph_revision.clone(),
@@ -108,6 +110,7 @@ impl<V: StateValue> Graph<V> {
             status: RunStatus::Running,
         }));
         let execution = Execution {
+            diagnostics: run_timer.scope(),
             commit,
             plan: self.plan.clone(),
             current: current.clone(),
@@ -129,6 +132,13 @@ impl<V: StateValue> Graph<V> {
                 }
             }
             let mut snap = execution.current.lock().expect("snapshot lock");
+            run_timer.finish(match &status {
+                RunStatus::Succeeded => OperationOutcome::Succeeded,
+                RunStatus::Failed(RunError::Cancelled | RunError::Deadline) => {
+                    OperationOutcome::Cancelled
+                }
+                RunStatus::Failed(_) | RunStatus::Running => OperationOutcome::Failed,
+            });
             snap.status = status.clone();
             Execution::publish(&execution.events, &mut snap, EventKind::Terminal(status));
         });
@@ -229,7 +239,13 @@ impl<V: StateValue> Execution<V> {
                     let current = self.current.clone();
                     let events = self.events.clone();
                     let node = name.clone();
+                    let timer = self
+                        .diagnostics
+                        .start_at(snap.step + 1, || Operation::Node { name: name.clone() });
+                    let diagnostics = timer.scope();
+                    let progress_scope = diagnostics.clone();
                     let (scope, progress) = ProgressScope::new(Box::new(move |payload| {
+                        progress_scope.progress(&payload);
                         let mut snap = current.lock().expect("snapshot lock");
                         Self::publish(
                             &events,
@@ -243,6 +259,7 @@ impl<V: StateValue> Execution<V> {
                     let ctx = NodeContext {
                         checkpoint: self.commit.as_ref().map(|(key, _)| key.clone()),
                         progress,
+                        diagnostics,
                         state: snap.state.clone(),
                         identity: snap.identity.clone(),
                         step: snap.step + 1,
@@ -254,7 +271,13 @@ impl<V: StateValue> Execution<V> {
                         if *ctx.cancellation.borrow() {
                             return Err(RunError::Cancelled);
                         }
-                        let out = (plan.nodes[&name].call)(ctx).await?;
+                        let result = (plan.nodes[&name].call)(ctx).await;
+                        timer.finish(if result.is_ok() {
+                            OperationOutcome::Succeeded
+                        } else {
+                            OperationOutcome::Failed
+                        });
+                        let out = result?;
                         Ok::<_, RunError>((i, name, out))
                     });
                 }

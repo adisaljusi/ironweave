@@ -1,0 +1,269 @@
+warning: field `capture_payload` is never read
+  --> crates/ironweave-runtime/src/diagnostics.rs:51:5
+   |
+49 | pub struct DiagnosticSink {
+   |            -------------- field in this struct
+50 |     tx: mpsc::Sender<Diagnostic>,
+51 |     capture_payload: bool,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `DiagnosticSink` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ironweave-runtime` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running tests/trace_export.rs (target/debug/deps/trace_export-50d906c1f0dbfc72)
+
+running 1 test
+
+thread 'nested_trace' (96767217) panicked at crates/ironweave-observe/tests/trace_export.rs:178:9:
+assertion failed: !serde_json::to_string(spans).unwrap().contains(SECRET)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test nested_trace ... FAILED
+
+failures:
+
+failures:
+    nested_trace
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p ironweave-observe --test trace_export`
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling stable_deref_trait v1.2.1
+   Compiling serde_core v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling memchr v2.8.3
+   Compiling serde v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling serde_json v1.0.154
+   Compiling smallvec v1.16.6
+   Compiling itoa v1.0.19
+   Compiling ref-cast v1.0.27
+   Compiling icu_properties_data v2.1.2
+   Compiling icu_normalizer_data v2.1.1
+   Compiling once_cell v1.21.4
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.4.3
+   Compiling pin-project-lite v0.2.18
+   Compiling num-traits v0.2.19
+   Compiling parking_lot_core v0.9.12
+   Compiling ahash v0.8.14
+   Compiling generic-array v0.14.7
+   Compiling aho-corasick v1.1.5
+   Compiling thiserror v2.0.21
+   Compiling scopeguard v1.2.0
+   Compiling regex-syntax v0.8.12
+   Compiling borrow-or-share v0.2.4
+   Compiling lock_api v0.4.14
+   Compiling bit-vec v0.8.0
+   Compiling typenum v1.20.1
+   Compiling utf_types v1.0.0
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling utf8_iter v1.1.0
+   Compiling bit-set v0.8.0
+   Compiling syn v3.0.10
+   Compiling parking_lot v0.12.5
+   Compiling uuid v1.26.1
+   Compiling bytes v1.12.2
+   Compiling lazy_static v1.5.1
+   Compiling vsimd v0.8.0
+   Compiling regex-automata v0.4.19
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling outref v0.5.2
+   Compiling futures-core v0.3.34
+   Compiling num-bigint v0.4.8
+   Compiling num-iter v0.1.46
+   Compiling percent-encoding v2.3.2
+   Compiling bytecount v0.6.9
+   Compiling dyn-clone v1.0.20
+   Compiling base64 v0.22.1
+   Compiling uuid-simd v0.8.0
+   Compiling num-cmp v0.1.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling syn v2.0.119
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling cpufeatures v0.2.17
+   Compiling tracing-core v0.1.36
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling tracing v0.1.44
+   Compiling num-rational v0.4.2
+   Compiling num v0.4.3
+   Compiling fraction v0.15.4
+   Compiling synstructure v0.14.0
+   Compiling serde_derive_internals v0.30.0
+   Compiling fancy-regex v0.16.2
+   Compiling regex v1.13.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling schemars_derive v1.2.3
+   Compiling futures-macro v0.3.34
+   Compiling tokio v1.54.1
+   Compiling async-stream-impl v0.3.6
+   Compiling futures-util v0.3.34
+   Compiling zerofrom v0.1.8
+   Compiling async-stream v0.3.6
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling fluent-uri v0.3.2
+   Compiling email_address v0.2.10
+   Compiling schemars v1.2.3
+   Compiling icu_collections v2.1.1
+   Compiling icu_locale_core v2.1.1
+   Compiling referencing v0.33.0
+   Compiling icu_provider v2.1.1
+   Compiling icu_properties v2.1.2
+   Compiling icu_normalizer v2.1.1
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling jsonschema v0.33.0
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.42s
+     Running tests/trace_export.rs (/private/tmp/ironweave-gate-independent/debug/deps/trace_export-50d906c1f0dbfc72)
+
+running 2 tests
+model=orders-2026-01 usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=Some(7500) child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=unknown-price usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+run result matches detached run; local spans=10 export status=ExportStatus { delivered: 0, failed: 2, dropped: 8, last_error: Some(Unavailable) }
+test failed_export ... ok
+model=orders-2026-01 usage=None cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+test nested_trace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling smallvec v1.16.6
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling http v1.5.0
+   Compiling zeroize v1.9.2
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling httparse v1.10.1
+   Compiling tower-service v0.3.3
+   Compiling rustls v0.23.46
+   Compiling try-lock v0.2.5
+   Compiling form_urlencoded v1.2.3
+   Compiling atomic-waker v1.1.2
+   Compiling subtle v2.6.1
+   Compiling futures-channel v0.3.34
+   Compiling sync_wrapper v1.0.2
+   Compiling tower-layer v0.3.3
+   Compiling base64 v0.23.1
+   Compiling cc v1.12.0
+   Compiling icu_normalizer v2.1.1
+   Compiling rustls-pki-types v1.16.0
+   Compiling parking_lot_core v0.9.12
+   Compiling want v0.3.2
+   Compiling ipnet v2.12.2
+   Compiling tower v0.5.3
+   Compiling ryu v1.0.23
+   Compiling bitflags v2.13.2
+   Compiling log v0.4.35
+   Compiling idna_adapter v1.2.1
+   Compiling serde_urlencoded v0.7.1
+   Compiling parking_lot v0.12.5
+   Compiling idna v1.1.0
+   Compiling webpki-roots v1.0.12
+   Compiling http-body v1.1.0
+   Compiling referencing v0.33.0
+   Compiling http-body-util v0.1.5
+   Compiling hyper v1.13.0
+   Compiling url v2.5.9
+   Compiling tower-http v0.6.11
+   Compiling jsonschema v0.33.0
+   Compiling hyper-util v0.1.21
+   Compiling ring v0.17.14
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.49s
+     Running tests/trace_export.rs (/private/tmp/ironweave-gate-independent/debug/deps/trace_export-2861e91ae01eb3a5)
+
+running 1 test
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"1"}},{"key":"ironweave.operation","value":{"stringValue":"model"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}},{"key":"gen_ai.usage.input_tokens","value":{"intValue":"12"}},{"key":"gen_ai.usage.output_tokens","value":{"intValue":"3"}},{"key":"ironweave.cost.nanos","value":{"intValue":"7500"}},{"key":"ironweave.cost.currency","value":{"stringValue":"USD"}},{"key":"ironweave.price.version","value":{"stringValue":"fixture-2026-01"}},{"key":"ironweave.price.source","value":{"stringValue":"ironweave fixture pricing"}}],"endTimeUnixNano":"1795805186199973000","kind":1,"name":"orders-2026-01","parentSpanId":"6f3b42ab934ca674","spanId":"d5b7df7a8bcfd404","startTimeUnixNano":"1795805186194973000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"1"}},{"key":"ironweave.operation","value":{"stringValue":"node"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795805186199973000","kind":1,"name":"model","parentSpanId":"f4fd0d0baa1e5cf1","spanId":"6f3b42ab934ca674","startTimeUnixNano":"1795805186194973000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"progress"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795805186199973000","kind":1,"name":"progress","parentSpanId":"a0ec73638fa28b0e","spanId":"67b821ea9602efa1","startTimeUnixNano":"1795805186199973000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"progress"}},{"key":"ironweave.outcome","value":{"stringValue":"succeeded"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795805186199973000","kind":1,"name":"progress","parentSpanId":"a0ec73638fa28b0e","spanId":"56072e0fcbd9155f","startTimeUnixNano":"1795805186199973000","status":{"code":1},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"tool"}},{"key":"ironweave.outcome","value":{"stringValue":"failed"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}},{"key":"gen_ai.tool.call.id","value":{"stringValue":"call-23"}}],"endTimeUnixNano":"1795805186208973000","kind":1,"name":"lookup","parentSpanId":"a0ec73638fa28b0e","spanId":"9808ff314a49223d","startTimeUnixNano":"1795805186199973000","status":{"code":2},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"2"}},{"key":"ironweave.operation","value":{"stringValue":"node"}},{"key":"ironweave.outcome","value":{"stringValue":"failed"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795805186208973000","kind":1,"name":"tools","parentSpanId":"f4fd0d0baa1e5cf1","spanId":"a0ec73638fa28b0e","startTimeUnixNano":"1795805186199973000","status":{"code":2},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+OTLP {"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"ironweave"}}]},"scopeSpans":[{"scope":{"name":"ironweave-observe"},"spans":[{"attributes":[{"key":"ironweave.tenant","value":{"stringValue":"tenant-a"}},{"key":"ironweave.thread.id","value":{"stringValue":"orders"}},{"key":"ironweave.run.id","value":{"stringValue":"child"}},{"key":"ironweave.step","value":{"intValue":"0"}},{"key":"ironweave.operation","value":{"stringValue":"run"}},{"key":"ironweave.outcome","value":{"stringValue":"failed"}},{"key":"ironweave.parent_run.id","value":{"stringValue":"parent"}}],"endTimeUnixNano":"1795805186208973000","kind":1,"name":"run","parentSpanId":"1e836a8856aa8bd9","spanId":"f4fd0d0baa1e5cf1","startTimeUnixNano":"1795805186194973000","status":{"code":2},"traceId":"deda3ae0deee843bb1be9c6acf85a3c3"}]}]}]}
+model=orders-2026-01 usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=Some(7500) child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=unknown-price usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=orders-2026-01 usage=None cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+test nested_trace ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.23s
+     Running tests/otlp_receiver.rs (/private/tmp/ironweave-gate-independent/debug/deps/otlp_receiver-7e897e722a696f02)
+
+running 2 tests
+test rejected_exports_hide_credentials_and_receiver_messages ... ok
+test otlp_collector_receives_local_span_ids ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+decoded span=d5b7df7a8bcfd404 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=6f3b42ab934ca674 name=orders-2026-01 status=Ok
+decoded span=6f3b42ab934ca674 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=f4fd0d0baa1e5cf1 name=model status=Ok
+decoded span=67b821ea9602efa1 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=a0ec73638fa28b0e name=progress status=Ok
+decoded span=56072e0fcbd9155f trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=a0ec73638fa28b0e name=progress status=Ok
+decoded span=9808ff314a49223d trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=a0ec73638fa28b0e name=lookup status=Error
+decoded span=a0ec73638fa28b0e trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=f4fd0d0baa1e5cf1 name=tools status=Error
+decoded span=f4fd0d0baa1e5cf1 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=1e836a8856aa8bd9 name=run status=Error
+OpenTelemetry collector pdata decoded 7 spans including 3 failed and 1 priced model
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.57s
+     Running tests/trace_export.rs (/private/tmp/ironweave-gate-independent/debug/deps/trace_export-50d906c1f0dbfc72)
+
+running 1 test
+run result matches detached run; local spans=10 export status=ExportStatus { delivered: 0, failed: 2, dropped: 8, last_error: Some(Unavailable) }
+test failed_export ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running tests/trace_export.rs (/private/tmp/ironweave-gate-independent/debug/deps/trace_export-50d906c1f0dbfc72)
+
+running 1 test
+model=orders-2026-01 usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=Some(7500) child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=unknown-price usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=orders-2026-01 usage=None cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+test nested_trace ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+APPROVE. The initial shared-target result was superseded by a clean build. Exact happy and failure cases, both wire receiver cases, and upstream decoding passed. Seven distinct spans share one trace. Source checks found checked integer price arithmetic, bounded queues, typed export errors and host-controlled payload retention. Behavior tests compare actual results and receiver data. No criterion-blocking programming or overfit findings.

@@ -1,0 +1,8 @@
+[{
+  "model": "orders-2026-01",
+  "version": "fixture-2026-01",
+  "source": "ironweave fixture pricing",
+  "currency": "USD",
+  "input_nanos_per_token": 250,
+  "output_nanos_per_token": 1500
+}]

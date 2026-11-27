@@ -1,0 +1,2 @@
+cargo fmt -p ironweave-observe -p ironweave-runtime -p ironweave -- --check
+exit_code=0

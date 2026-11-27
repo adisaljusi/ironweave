@@ -1,0 +1,27 @@
+[package]
+name = "ironweave-observe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+otlp = ["dep:reqwest"]
+
+[dependencies]
+ironweave-runtime.workspace = true
+reqwest = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "time"] }
+
+[dev-dependencies]
+ironweave.workspace = true
+ironweave-testkit = { workspace = true, features = ["http"] }
+tokio = { workspace = true, features = ["net", "io-util", "test-util"] }
+
+[lints]
+workspace = true

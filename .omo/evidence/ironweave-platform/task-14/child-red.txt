@@ -1,0 +1,18 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-observe v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave-observe)
+   Compiling ironweave-testkit v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave)
+error[E0599]: no method named `with_parent` found for struct `Collector` in the current scope
+  --> crates/ironweave-observe/tests/child_run.rs:15:65
+   |
+15 |         if let Some(parent)=parent.take() { collector=collector.with_parent(parent); }
+   |                                                                 ^^^^^^^^^^^ method not found in `Collector`
+
+error[E0599]: no method named `run_context` found for struct `Collector` in the current scope
+  --> crates/ironweave-observe/tests/child_run.rs:16:31
+   |
+16 |         parent=Some(collector.run_context(&id));
+   |                               ^^^^^^^^^^^ method not found in `Collector`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `ironweave-observe` (test "child_run") due to 2 previous errors

@@ -1,0 +1,11 @@
+cargo test --locked -p ironweave-observe --test trace_export -- --exact failed_export --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running tests/trace_export.rs (target/debug/deps/trace_export-50d906c1f0dbfc72)
+
+running 1 test
+run result matches detached run; local spans=10 export status=ExportStatus { delivered: 0, failed: 2, dropped: 8, last_error: Some(Unavailable) }
+test failed_export ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+exit_code=0

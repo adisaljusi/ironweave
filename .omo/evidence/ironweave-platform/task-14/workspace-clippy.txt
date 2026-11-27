@@ -1,0 +1,28 @@
+cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+    Checking ironweave-runtime v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-runtime)
+    Checking futures-channel v0.3.34
+    Checking referencing v0.33.0
+    Checking hyper v1.13.0
+    Checking tower v0.5.3
+    Checking futures-intrusive v0.5.0
+    Checking tokio-rustls v0.26.6
+    Checking sqlx-core v0.8.6
+    Checking tower-http v0.6.11
+    Checking jsonschema v0.33.0
+    Checking hyper-util v0.1.21
+    Checking ironweave-core v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-core)
+    Checking hyper-rustls v0.27.10
+    Checking ironweave-testkit v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-testkit)
+    Checking ironweave v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave)
+    Checking ironweave-sse v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-sse)
+    Checking reqwest v0.12.28
+    Checking sqlx-sqlite v0.8.6
+    Checking ironweave-retrieval v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-retrieval)
+    Checking ironweave-observe v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-observe)
+    Checking ironweave-openai v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-openai)
+    Checking ironweave-anthropic v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-anthropic)
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/crates/ironweave-sqlite)
+    Checking order-support v0.1.0 (/private/tmp/ironweave-task14-gates-pwz5ncvo/examples/order-support)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.38s
+exit_code=0

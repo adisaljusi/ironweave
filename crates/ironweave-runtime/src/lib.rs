@@ -1,4 +1,6 @@
 //! Bounded, step-based execution of host-defined asynchronous graphs.
+mod diagnostics;
+pub use diagnostics::*;
 mod events;
 mod executor;
 mod graph;

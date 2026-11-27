@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on artifact directory
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.39s
+     Running tests/trace_export.rs (target/debug/deps/trace_export-50d906c1f0dbfc72)
+
+running 1 test
+
+thread 'nested_trace' (96705420) panicked at crates/ironweave-observe/tests/trace_export.rs:158:9:
+assertion `left == right` failed
+  left: 61042
+ right: 5000000
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test nested_trace ... FAILED
+
+failures:
+
+failures:
+    nested_trace
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave-observe --test trace_export`

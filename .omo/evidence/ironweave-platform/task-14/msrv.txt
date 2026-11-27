@@ -1,0 +1,42 @@
+cargo +1.85.0 test --locked -p ironweave-observe --all-features
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.78s
+     Running unittests src/lib.rs (target/debug/deps/ironweave_observe-2f71b7096286e98d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/child_run.rs (target/debug/deps/child_run-5774788dd3dd3f40)
+
+running 1 test
+test detached_child_threads_keep_the_parent_trace_and_select_only_allowed_payloads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/otlp_receiver.rs (target/debug/deps/otlp_receiver-56e07e4cf31a83f4)
+
+running 2 tests
+test rejected_exports_hide_credentials_and_receiver_messages ... ok
+test otlp_collector_receives_local_span_ids ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/trace_export.rs (target/debug/deps/trace_export-31af38f5875d34f3)
+
+running 2 tests
+test failed_export ... ok
+test nested_trace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests ironweave_observe
+
+running 1 test
+test crates/ironweave-observe/src/lib.rs - (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+exit_code=0

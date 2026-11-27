@@ -238,7 +238,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: A child cannot read outside its assigned workspace or call an undelegated tool. Parent cancellation reaches both children; the parent result excludes their internal transcript. Run `cargo test --locked -p ironweave --test delegation -- --exact restricted_child --nocapture`. Evidence `E/task-13-failure.txt`.
   - Commit: Y | `feat(harness): delegate to two specialists, then hand off the next turn`
 
-- [ ] 14. Inspect a run and its cost without exposing payloads
+- [x] 14. Inspect a run and its cost without exposing payloads
   - Recommended task executor category: unspecified-high — Turns the scheduler event stream into independently inspectable traces.
   - Closes: GAP-5. Wave 4. Blocked by: 6. Blocks: 17, 18.
   - References: G § LangSmith Observability; A §§ Runs and streams, Operations and privacy; S § Diagnostics. Write paths: `crates/ironweave-observe`, `fixtures/telemetry`.

@@ -1,0 +1,27 @@
+Task 14 verification
+
+The filenames below are relative to .omo/evidence/ironweave-platform/task-14/.
+
+Public acceptance scenarios
+
+task-14-happy.txt captures cargo test --locked -p ironweave-observe --test trace_export -- --exact nested_trace --nocapture. One named test passed with zero ignored and exit code 0. The real agent model ran for 5 ms and the failed lookup ran for 9 ms under the controlled executor clock. Each child points to its graph node and that node points to the run. The adapter reported 12 input and 3 output tokens. The fixture gave 7,500 nano-USD with the expected source and version. Both absent-usage and unmatched-price cases gave unknown cost.
+
+task-14-failure.txt captures cargo test --locked -p ironweave-observe --test trace_export -- --exact failed_export --nocapture. One named test passed with zero ignored and exit code 0. A real model/tool/model run reached the final answer while the exporter waited. The same run with no observation returned the identical conversation, updates and model-call count. All ten local spans survived. The one-slot export queue dropped eight spans and the held exporter eventually failed twice. Trace data and errors omitted the fixture secret.
+
+Transport and scope
+
+nested-otlp.txt captures cargo test --locked -p ironweave-observe --features otlp --test trace_export -- --exact nested_trace --nocapture with a real loopback HTTP receiver. otlp-requests.jsonl contains its seven actual request bodies. Each received span matches the local trace ID, span ID, parent span ID and outcome. upstream-decode.txt verifies these captures using OpenTelemetry Collector pdata v1.39.0. Its independent OTLP/HTTP JSON unmarshaler decoded seven spans in one trace, including three failed spans and one priced model. Reproduce the decoder in a fresh temporary Go module with upstream-decoder.go copied to main.go. Run go mod init ironweave.local/otlp-qa, go get go.opentelemetry.io/collector/pdata/ptrace/ptraceotlp@v1.39.0, then go run . < /path/to/nested-otlp.txt.
+
+otlp.txt captures cargo test --locked -p ironweave-observe --no-default-features --features otlp -- --nocapture. The explicit workflow receiver validated headers, timestamps, hexadecimal identifiers and OTLP attribute types. Unavailable, partial rejection and malformed receiver responses returned typed errors without receiver-controlled text. Cross-thread child and grandchild runs retained their parent IDs. The host progress policy kept a count and discarded the accompanying private field.
+
+Diagnostics, checked prices, version/currency/source, host-selected payload capture, graph and agent instrumentation, and the bounded exporter worker are usable on stable and Rust 1.85. The optional HTTP client is enabled only by the otlp feature. features-minimal.txt and features-otlp.txt capture cargo tree --locked -e features,no-dev -p ironweave-observe --no-default-features, with --features otlp added for the latter. Only the OTLP tree includes reqwest.
+
+Behavior-first evidence
+
+nested-red.txt, export-red.txt, otlp-red.txt and child-red.txt capture the missing public behavior before its implementation. clock-red.txt shows the real-time clock failed the controlled-clock latency expectation. mutation-price.txt shows that a one-nano-unit pricing error failed the named happy case. mutation-lag.txt shows a suppressed dropped-span counter failed the named failure case. mutation-privacy.txt shows that passing raw progress through both default privacy guards failed the named redaction assertion. Mutation checks ran in a temporary copy.
+
+Gates
+
+stable.txt captures the minimal stable test suite. msrv.txt captures cargo +1.85.0 test --locked -p ironweave-observe --all-features. runtime-agent.txt captures the affected runtime and SDK suites. clippy.txt and fmt-scoped.txt capture the affected-package lint and format checks. All have exit code 0.
+
+index-snapshot.txt identifies the exact staged product snapshot used to isolate workspace gates from concurrent packages in development. fmt.txt, workspace-clippy.txt, workspace-default.txt and workspace-features.txt capture cargo fmt --all -- --check, cargo clippy --locked --workspace --all-targets --all-features -- -D warnings, cargo test --locked --workspace and cargo test --locked --workspace --all-features. All exited 0.

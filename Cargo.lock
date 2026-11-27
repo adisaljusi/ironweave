@@ -797,6 +797,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "ironweave-observe"
+version = "0.1.0"
+dependencies = [
+ "ironweave",
+ "ironweave-runtime",
+ "ironweave-testkit",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "ironweave-openai"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,24 @@
+Mutated owner crates/ironweave-observe/src/export.rs
+Command cargo test --offline --locked -p ironweave-observe --test trace_export -- --exact failed_export --nocapture
+
+running 1 test
+test failed_export ... FAILED
+
+failures:
+
+failures:
+    failed_export
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-observe v0.1.0 (/private/tmp/ironweave-task14-mutation-v8ad6pm_/crates/ironweave-observe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.70s
+     Running tests/trace_export.rs (/Users/adis.aljusi/repos/personal/ironweave/target/debug/deps/trace_export-50d906c1f0dbfc72)
+
+thread 'failed_export' (96746160) panicked at crates/ironweave-observe/tests/trace_export.rs:222:5:
+assertion failed: waiting.dropped > 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p ironweave-observe --test trace_export`
+
+exit_code=101

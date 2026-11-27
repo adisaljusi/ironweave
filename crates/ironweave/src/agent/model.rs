@@ -73,6 +73,30 @@ pub(crate) async fn invoke_once(
     node: &NodeContext<Value>,
     call: &ModelCall,
 ) -> Result<ModelResponse, ModelError> {
+    let mut timer = node
+        .diagnostics
+        .start(|| ironweave_runtime::Operation::Model {
+            model: call.request.model.as_str().into(),
+            usage: None,
+        });
+    let result = provider_response(node, call).await;
+    if let Ok(response) = &result {
+        timer.model_response(
+            response.model.as_str(),
+            response.usage.map(|u| (u.input_tokens, u.output_tokens)),
+        );
+    }
+    timer.finish(if result.is_ok() {
+        ironweave_runtime::OperationOutcome::Succeeded
+    } else {
+        ironweave_runtime::OperationOutcome::Failed
+    });
+    result
+}
+async fn provider_response(
+    node: &NodeContext<Value>,
+    call: &ModelCall,
+) -> Result<ModelResponse, ModelError> {
     let model = call.adapter.as_ref();
     let request = &call.request;
     let mut fragments = BTreeMap::new();

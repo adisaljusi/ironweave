@@ -1,0 +1,39 @@
+Mutation in temporary copy. Runtime diagnostic scope copies raw progress unconditionally, span applies it without consulting the host capture policy. Both gates restored after running.
+cargo test --offline --locked -p ironweave-observe --test trace_export -- --exact nested_trace --nocapture
+
+running 1 test
+test nested_trace ... FAILED
+
+failures:
+
+failures:
+    nested_trace
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-runtime v0.1.0 (/private/tmp/ironweave-task14-mutation-v8ad6pm_/crates/ironweave-runtime)
+warning: field `capture_payload` is never read
+  --> crates/ironweave-runtime/src/diagnostics.rs:51:5
+   |
+49 | pub struct DiagnosticSink {
+   |            -------------- field in this struct
+50 |     tx: mpsc::Sender<Diagnostic>,
+51 |     capture_payload: bool,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `DiagnosticSink` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling ironweave v0.1.0 (/private/tmp/ironweave-task14-mutation-v8ad6pm_/crates/ironweave)
+   Compiling ironweave-observe v0.1.0 (/private/tmp/ironweave-task14-mutation-v8ad6pm_/crates/ironweave-observe)
+warning: `ironweave-runtime` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.96s
+     Running tests/trace_export.rs (/Users/adis.aljusi/repos/personal/ironweave/target/debug/deps/trace_export-50d906c1f0dbfc72)
+
+thread 'nested_trace' (96753983) panicked at crates/ironweave-observe/tests/trace_export.rs:178:9:
+assertion failed: !serde_json::to_string(spans).unwrap().contains(SECRET)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p ironweave-observe --test trace_export`
+
+exit_code=101

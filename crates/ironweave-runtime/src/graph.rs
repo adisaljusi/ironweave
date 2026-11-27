@@ -16,6 +16,7 @@ pub struct NodeContext<V> {
     pub identity: RunIdentity,
     pub step: u64,
     pub progress: crate::Progress,
+    pub diagnostics: crate::DiagnosticScope,
     pub cancellation: watch::Receiver<bool>,
 }
 
@@ -53,6 +54,7 @@ type FinishHook = Box<dyn Fn(&crate::RunStatus) + Send + Sync>;
 
 /// Registers the nodes, allowed edges, and field reducers of one graph revision.
 pub struct GraphBuilder<V> {
+    pub(crate) diagnostics: Option<crate::DiagnosticSink>,
     pub(crate) finish: Option<FinishHook>,
     pub(crate) graph_revision: String,
     pub(crate) schema_revision: String,
@@ -66,6 +68,7 @@ impl<V: crate::StateValue> GraphBuilder<V> {
             schema_revision: schema_revision.into(),
             finish: None,
             nodes: BTreeMap::new(),
+            diagnostics: None,
             reducers: BTreeMap::new(),
         }
     }
@@ -73,6 +76,11 @@ impl<V: crate::StateValue> GraphBuilder<V> {
     /// Observe terminal status after all node work has finished, including cancellation.
     pub fn on_finish(&mut self, hook: impl Fn(&crate::RunStatus) + Send + Sync + 'static) {
         self.finish = Some(Box::new(hook));
+    }
+
+    /// Publish completed operations without blocking graph execution on the consumer.
+    pub fn diagnostics(&mut self, sink: crate::DiagnosticSink) {
+        self.diagnostics = Some(sink);
     }
 
     /// Register a host operation and the set of nodes it may schedule for the next step.

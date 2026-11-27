@@ -1,0 +1,14 @@
+cargo test --locked -p ironweave-observe --test trace_export -- --exact nested_trace --nocapture
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.67s
+     Running tests/trace_export.rs (target/debug/deps/trace_export-50d906c1f0dbfc72)
+
+running 1 test
+model=orders-2026-01 usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=Some(7500) child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=unknown-price usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=orders-2026-01 usage=None cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+test nested_trace ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+exit_code=0

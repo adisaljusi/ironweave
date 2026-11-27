@@ -1,0 +1,8 @@
+decoded span=d5b7df7a8bcfd404 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=6f3b42ab934ca674 name=orders-2026-01 status=Ok
+decoded span=6f3b42ab934ca674 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=f4fd0d0baa1e5cf1 name=model status=Ok
+decoded span=67b821ea9602efa1 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=a0ec73638fa28b0e name=progress status=Ok
+decoded span=56072e0fcbd9155f trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=a0ec73638fa28b0e name=progress status=Ok
+decoded span=9808ff314a49223d trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=a0ec73638fa28b0e name=lookup status=Error
+decoded span=a0ec73638fa28b0e trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=f4fd0d0baa1e5cf1 name=tools status=Error
+decoded span=f4fd0d0baa1e5cf1 trace=deda3ae0deee843bb1be9c6acf85a3c3 parent=1e836a8856aa8bd9 name=run status=Error
+OpenTelemetry collector pdata decoded 7 spans including 3 failed and 1 priced model

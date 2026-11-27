@@ -1,0 +1,28 @@
+   Compiling ironweave-observe v0.1.0 (/private/tmp/ironweave-task14-qa/crates/ironweave-observe)
+error[E0433]: cannot find type `ExportQueue` in this scope
+  --> crates/ironweave-observe/tests/trace_export.rs:95:15
+   |
+95 |     let queue=ExportQueue::spawn(limit(1),Duration::from_secs(8),move |span| {
+   |               ^^^^^^^^^^^ use of undeclared type `ExportQueue`
+
+error[E0433]: cannot find type `ExportError` in this scope
+   --> crates/ironweave-observe/tests/trace_export.rs:101:17
+    |
+101 |             Err(ExportError::Unavailable)
+    |                 ^^^^^^^^^^^ use of undeclared type `ExportError`
+
+error[E0599]: no method named `with_exporter` found for struct `ironweave_observe::Collector` in the current scope
+   --> crates/ironweave-observe/tests/trace_export.rs:104:69
+    |
+104 |     let mut collector=Collector::new("tenant-a",limit(32),prices()).with_exporter(queue);
+    |                                                                     ^^^^^^^^^^^^^ method not found in `ironweave_observe::Collector`
+
+error[E0433]: cannot find type `ExportError` in this scope
+   --> crates/ironweave-observe/tests/trace_export.rs:115:36
+    |
+115 |     assert_eq!(end.last_error,Some(ExportError::Unavailable));
+    |                                    ^^^^^^^^^^^ use of undeclared type `ExportError`
+
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `ironweave-observe` (test "trace_export") due to 4 previous errors

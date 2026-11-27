@@ -221,7 +221,20 @@ impl<'a> ToolNext<'a> {
             self.node
                 .progress
                 .emit(serde_json::json!({"kind":"tool_started","call_id":self.call.call_id}));
-            let result = (self.dispatch)().await?;
+            let timer = self
+                .node
+                .diagnostics
+                .start(|| ironweave_runtime::Operation::Tool {
+                    name: self.call.name.to_owned(),
+                    call_id: self.call.call_id.to_owned(),
+                });
+            let result = (self.dispatch)().await;
+            timer.finish(if result.is_ok() {
+                ironweave_runtime::OperationOutcome::Succeeded
+            } else {
+                ironweave_runtime::OperationOutcome::Failed
+            });
+            let result = result?;
             self.node.progress.emit(serde_json::json!({"kind":"tool_result","call_id":self.call.call_id,"output":result.output}));
             Ok(result)
         })
