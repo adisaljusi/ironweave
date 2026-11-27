@@ -1,0 +1,9 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.79s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 2 tests
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s

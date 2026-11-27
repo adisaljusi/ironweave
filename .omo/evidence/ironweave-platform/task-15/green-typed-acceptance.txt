@@ -1,0 +1,19 @@
+   Compiling ring v0.17.14
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.01s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 2 tests
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... ok
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.03s

@@ -1,0 +1,14 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+error[E0432]: unresolved import `ironweave::cache`
+ --> crates/ironweave/tests/model_cache.rs:5:46
+  |
+5 | use ironweave::{ModelEvent, TenantId, Usage, cache::{CacheEvent, ModelCache}, invoke, stream};
+  |                                              ^^^^^ could not find `cache` in `ironweave`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "model_cache") due to 1 previous error

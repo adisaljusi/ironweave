@@ -1,0 +1,20 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.17s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 1 test
+cancelled after delta, retried to completion, replayed: 2 HTTP requests
+tenant: miss, cumulative provider requests = 3
+context: miss, cumulative provider requests = 4
+tool schema: miss, cumulative provider requests = 5
+selected model: miss, cumulative provider requests = 6
+max tokens: miss, cumulative provider requests = 7
+provider config: miss, cumulative provider requests = 8
+output schema: miss, cumulative provider requests = 9
+role: miss, cumulative provider requests = 10
+ordered blocks: miss, cumulative provider requests = 11
+image bytes: miss, cumulative provider requests = 12
+message order: miss, cumulative provider requests = 13
+test changed_scope ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s

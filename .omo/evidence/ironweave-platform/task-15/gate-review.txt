@@ -1,0 +1,8 @@
+recommendation: APPROVE
+blockers: []
+originalIntent: Reuse eligible model responses within deployment, tenant and context.
+desiredOutcome: Equivalent successful calls reuse responses. Changed scope, invalid outputs and cancelled partial streams trigger fresh provider calls.
+userOutcomeReview: Independently ran all seven model_cache tests using the real loopback provider. Same request produced one HTTP call plus four hits. Partial cancellation, retry and replay took two HTTP calls. Isolated single-field changes increased provider calls successively to 13. Native, tool fallback, stricter Deserialize, refusal, truncation, clear, eviction and concurrent misses passed. Core invoke, invoke_with_admission and stream perform capability validation before delegation. CachedModel compares the whole request, checks caller admission on cached answers and checks end of stream before storage.
+checkedArtifacts: crates/ironweave/src/cache.rs, crates/ironweave-core/src/{lib,streaming}.rs, crates/ironweave/tests/model_cache.rs, crates/ironweave/tests/model_cache/{fixture,lifecycle,structured}.rs, task-15/{task-15-happy.txt,task-15-failure.txt,green-typed-acceptance.txt,mutation-proof.txt}
+qualityReview: Direct programming and remove-ai-slops pass found behavioral assertions against independent protocol responses, persistent effects, or provider counts. No deletion-only, source-grep, tautological, implementation-mirroring tests or unnecessary production normalization affecting the criteria.
+evidenceGaps: No standalone reviewer report covering those skills was supplied. This independent pass covers them. Verification used local fixtures.

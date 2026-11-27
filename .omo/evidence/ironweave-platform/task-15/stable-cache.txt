@@ -1,0 +1,35 @@
+    Blocking waiting for file lock on build directory
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 41.83s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 7 tests
+cancelled after delta, retried to completion, replayed: 2 HTTP requests
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+tenant: miss, cumulative provider requests = 3
+context: miss, cumulative provider requests = 4
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+tool schema: miss, cumulative provider requests = 5
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+selected model: miss, cumulative provider requests = 6
+max tokens: miss, cumulative provider requests = 7
+provider config: miss, cumulative provider requests = 8
+output schema: miss, cumulative provider requests = 9
+role: miss, cumulative provider requests = 10
+ordered blocks: miss, cumulative provider requests = 11
+image bytes: miss, cumulative provider requests = 12
+message order: miss, cumulative provider requests = 13
+test changed_scope ... ok
+provider requests = 1, observed [Miss, Hit, Hit, Hit, Hit]
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... ok
+test same_request ... ok
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s

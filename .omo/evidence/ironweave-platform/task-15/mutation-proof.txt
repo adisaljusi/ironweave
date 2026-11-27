@@ -1,0 +1,146 @@
+Isolated workspace /private/tmp/ironweave-15-mutation-XZG9iC, isolated build target /private/tmp/ironweave-15-mutation-XZG9iC/target
+cross-tenant 09b8b9f4214a6ca647aa1308424c009451ac2c52082e2531ae1ca40881c79fb1
+cargo +stable test --offline --locked -p ironweave --test model_cache -- --exact changed_scope --nocapture
+running 1 test
+cancelled after delta, retried to completion, replayed: 2 HTTP requests
+
+thread 'changed_scope' (97056485) panicked at crates/ironweave/tests/model_cache.rs:239:9:
+assertion `left == right` failed: tenant
+  left: 2
+ right: 3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test changed_scope ... FAILED
+
+failures:
+
+failures:
+    changed_scope
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`
+
+refusal-admission 11912480f9ae1ebd379476dd321c8051def78bb40a8a82145325f5886de093c8
+cargo +stable test --offline --locked -p ironweave --test model_cache -- --exact lifecycle::refused_failed_and_truncated_responses_are_retried --nocapture
+running 1 test
+
+thread 'lifecycle::refused_failed_and_truncated_responses_are_retried' (97057543) panicked at crates/ironweave/tests/model_cache/lifecycle.rs:34:5:
+assertion failed: matches!(broken.try_next().await.unwrap(), Some(ModelEvent::TextDelta { .. }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... FAILED
+
+failures:
+
+failures:
+    lifecycle::refused_failed_and_truncated_responses_are_retried
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`
+
+stale-completion de6a46792bac36e69bfb88e51ae27e1eaf763a86274589e72e9cb67c7a5ba4c2
+cargo +stable test --offline --locked -p ironweave --test model_cache -- --exact lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls --nocapture
+running 1 test
+
+thread 'lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls' (97058361) panicked at crates/ironweave/tests/model_cache/lifecycle.rs:65:5:
+assertion `left == right` failed
+  left: String("response-1")
+ right: "response-2"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... FAILED
+
+failures:
+
+failures:
+    lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`
+
+overwrite-concurrent 5136eff8fe951be2c0ada015ccec469c503fe3e6ce346bb974620d0a9ae2c3c8
+cargo +stable test --offline --locked -p ironweave --test model_cache -- --exact lifecycle::concurrent_misses_keep_the_first_completed_response --nocapture
+running 1 test
+
+thread 'lifecycle::concurrent_misses_keep_the_first_completed_response' (97059056) panicked at crates/ironweave/tests/model_cache/lifecycle.rs:106:5:
+assertion `left == right` failed
+  left: Completed(ModelResponse { model: ModelId("fixture-model"), content: [Text("{\"order\":\"A-104\"}")], usage: Some(Usage { input_tokens: 17, output_tokens: 8 }), provider_metadata: {"openai": Object {"id": String("response-1"), "item_ids": Array [String("message-1")], "metadata": Null, "status": String("completed"), "usage_details": Object {}}} })
+ right: Completed(ModelResponse { model: ModelId("fixture-model"), content: [Text("{\"order\":\"A-104\"}")], usage: Some(Usage { input_tokens: 17, output_tokens: 8 }), provider_metadata: {"openai": Object {"id": String("response-2"), "item_ids": Array [String("message-1")], "metadata": Null, "status": String("completed"), "usage_details": Object {}}} })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... FAILED
+
+failures:
+
+failures:
+    lifecycle::concurrent_misses_keep_the_first_completed_response
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`
+
+raw-hit-bypasses-caller 1259166897bf1eb8ac10e8bd6e43ae5adbe24960c66b16779ee4128559031bea
+cargo +stable test --offline --locked -p ironweave --test model_cache -- --exact structured::stricter_typed_caller_rejects_a_previously_cached_raw_response --nocapture
+running 1 test
+
+thread 'structured::stricter_typed_caller_rejects_a_previously_cached_raw_response' (97059734) panicked at crates/ironweave/tests/model_cache/structured.rs:120:14:
+called `Result::unwrap()` on an `Err` value: Invalid(Decode(Error("unrecognized order ID", line: 0, column: 0)))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... FAILED
+
+failures:
+
+failures:
+    structured::stricter_typed_caller_rejects_a_previously_cached_raw_response
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`
+
+reject-every-response 8a21b0b2db978cffdf933a672ad2b67577863eea7139db85e15d1c524d965c4f
+cargo +stable test --offline --locked -p ironweave --test model_cache -- --exact same_request --nocapture
+running 1 test
+
+thread 'same_request' (97061385) panicked at crates/ironweave/tests/model_cache.rs:60:5:
+assertion `left == right` failed
+  left: ModelResponse { model: ModelId("fixture-model"), content: [Text("{\"order\":\"A-104\"}")], usage: Some(Usage { input_tokens: 17, output_tokens: 8 }), provider_metadata: {"openai": Object {"id": String("response-3"), "item_ids": Array [String("message-1")], "metadata": Null, "status": String("completed"), "usage_details": Object {}}} }
+ right: ModelResponse { model: ModelId("fixture-model"), content: [Text("{\"order\":\"A-104\"}")], usage: Some(Usage { input_tokens: 17, output_tokens: 8 }), provider_metadata: {"openai": Object {"id": String("response-4"), "item_ids": Array [String("message-1")], "metadata": Null, "status": String("completed"), "usage_details": Object {}}} }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test same_request ... FAILED
+
+failures:
+
+failures:
+    same_request
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`
+
+Restored source bfde1edb4abd49e0492c59ef0e565bf408d07833fe7387279a96171fb6c233c1
+   Compiling ironweave v0.1.0 (/private/tmp/ironweave-15-mutation-XZG9iC/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.59s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 7 tests
+cancelled after delta, retried to completion, replayed: 2 HTTP requests
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+tenant: miss, cumulative provider requests = 3
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+context: miss, cumulative provider requests = 4
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+tool schema: miss, cumulative provider requests = 5
+selected model: miss, cumulative provider requests = 6
+max tokens: miss, cumulative provider requests = 7
+provider config: miss, cumulative provider requests = 8
+output schema: miss, cumulative provider requests = 9
+role: miss, cumulative provider requests = 10
+ordered blocks: miss, cumulative provider requests = 11
+image bytes: miss, cumulative provider requests = 12
+message order: miss, cumulative provider requests = 13
+test changed_scope ... ok
+provider requests = 1, observed [Miss, Hit, Hit, Hit, Hit]
+test same_request ... ok
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... ok
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s

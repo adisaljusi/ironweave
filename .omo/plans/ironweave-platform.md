@@ -247,7 +247,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Inject a stalled or unavailable exporter and a distinctive secret. The run still finishes, bounded lag is visible, exported errors/traces exclude the secret, and running with observation disabled returns the same result. Run `cargo test --locked -p ironweave-observe --test trace_export -- --exact failed_export --nocapture`. Evidence `E/task-14/task-14-failure.txt`.
   - Commit: Y | `feat(observe): inspect a run and its cost without exposing payloads`
 
-- [ ] 15. Cache equivalent model requests without sharing private results
+- [x] 15. Cache equivalent model requests without sharing private results
   - Recommended task executor category: unspecified-high — The cache key must encode effective request semantics and scope.
   - Closes: GAP-1, GAP-4. Wave 5. Blocked by: 5, 7. Blocks: 21.
   - References: L row 15; A §§ Model capabilities, Operations and privacy. Write paths: `crates/ironweave/src/cache.rs`, `crates/ironweave/tests/model_cache.rs`.

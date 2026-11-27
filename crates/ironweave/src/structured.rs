@@ -116,27 +116,18 @@ impl<T: JsonSchema + DeserializeOwned> StructuredOutput<T> {
                 });
             }
         }
+        let admit =
+            |response: &crate::ModelResponse| self.parse(&response.content, strategy).is_ok();
         let mut last = None;
         for calls in 1..=model_call_budget {
-            let response = crate::invoke(adapter, &request).await?;
-            for block in &response.content {
-                if let ContentBlock::Refusal(reason) = block {
-                    return Err(StructuredError::Refusal(reason.clone()));
-                }
-            }
-            match strategy {
-                StructuredStrategy::RequireNative => {
-                    return Ok(self.decode(native_value(&response.content)?)?);
-                }
-                StructuredStrategy::Tool => {
+            let response = crate::invoke_with_admission(adapter, &request, &admit).await?;
+            match self.parse(&response.content, strategy) {
+                Ok(value) => return Ok(value),
+                Err(StructuredError::Invalid(error))
+                    if matches!(strategy, StructuredStrategy::Tool) =>
+                {
+                    // Invalid call identities cannot be correlated with correction messages.
                     let reply = ToolReply::read(&response.content)?;
-                    let candidate = reply
-                        .arguments(&self.name)
-                        .and_then(|value| self.decode(value.clone()));
-                    let error = match candidate {
-                        Ok(value) => return Ok(value),
-                        Err(error) => error,
-                    };
                     if calls < model_call_budget {
                         let correction =
                             reply.correction(format!("Call {} again. {}", self.name, error));
@@ -150,12 +141,30 @@ impl<T: JsonSchema + DeserializeOwned> StructuredOutput<T> {
                     }
                     last = Some(error);
                 }
+                Err(error) => return Err(error),
             }
         }
         Err(StructuredError::Exhausted {
             calls: model_call_budget,
             last,
         })
+    }
+
+    fn parse(
+        &self,
+        blocks: &[ContentBlock],
+        strategy: StructuredStrategy,
+    ) -> Result<T, StructuredError> {
+        for block in blocks {
+            if let ContentBlock::Refusal(reason) = block {
+                return Err(StructuredError::Refusal(reason.clone()));
+            }
+        }
+        let value = match strategy {
+            StructuredStrategy::RequireNative => native_value(blocks)?,
+            StructuredStrategy::Tool => ToolReply::read(blocks)?.arguments(&self.name)?.clone(),
+        };
+        Ok(self.decode(value)?)
     }
 
     fn decode(&self, value: Value) -> Result<T, InvalidOutput> {
@@ -166,7 +175,7 @@ impl<T: JsonSchema + DeserializeOwned> StructuredOutput<T> {
     }
 }
 
-fn native_value(blocks: &[ContentBlock]) -> Result<Value, InvalidOutput> {
+pub(crate) fn native_value(blocks: &[ContentBlock]) -> Result<Value, InvalidOutput> {
     let mut text = String::new();
     for block in blocks {
         match block {

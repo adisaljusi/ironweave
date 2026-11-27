@@ -1,0 +1,19 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.52s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 1 test
+
+thread 'structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls' (96967773) panicked at crates/ironweave/tests/model_cache/structured.rs:55:78:
+called `Result::unwrap()` on an `Err` value: Invalid(Validation(SchemaError("at '/order', 123 is not of type \"string\" (schema /properties/order/type)")))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... FAILED
+
+failures:
+
+failures:
+    structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`

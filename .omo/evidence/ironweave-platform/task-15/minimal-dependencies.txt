@@ -1,0 +1,47 @@
+ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+├── async-stream v0.3.6
+│   ├── async-stream-impl v0.3.6 (proc-macro)
+│   │   ├── proc-macro2 v1.0.107
+│   │   │   └── unicode-ident v1.0.27
+│   │   ├── quote v1.0.47
+│   │   │   └── proc-macro2 v1.0.107 (*)
+│   │   └── syn v2.0.119
+│   │       ├── proc-macro2 v1.0.107 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── unicode-ident v1.0.27
+│   ├── futures-core v0.3.34
+│   └── pin-project-lite v0.2.18
+├── futures-util v0.3.34
+│   ├── futures-core v0.3.34
+│   ├── futures-macro v0.3.34 (proc-macro)
+│   │   ├── proc-macro2 v1.0.107 (*)
+│   │   ├── quote v1.0.47 (*)
+│   │   └── syn v3.0.10
+│   │       ├── proc-macro2 v1.0.107 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── unicode-ident v1.0.27
+│   ├── futures-task v0.3.34
+│   ├── pin-project-lite v0.2.18
+│   └── slab v0.4.12
+├── ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+│   ├── futures-core v0.3.34
+│   ├── serde v1.0.229
+│   │   ├── serde_core v1.0.229
+│   │   └── serde_derive v1.0.229 (proc-macro)
+│   │       ├── proc-macro2 v1.0.107 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── syn v3.0.10 (*)
+│   ├── serde_json v1.0.154
+│   │   ├── itoa v1.0.19
+│   │   ├── memchr v2.8.3
+│   │   ├── serde_core v1.0.229
+│   │   └── zmij v1.0.23
+│   └── thiserror v2.0.21
+│       └── thiserror-impl v2.0.21 (proc-macro)
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── syn v3.0.10 (*)
+├── serde_json v1.0.154 (*)
+└── thiserror v2.0.21 (*)
+
+Default features disabled. No normal dependency on reqwest, sqlx, jsonschema, ironweave-openai, or ironweave-runtime.

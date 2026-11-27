@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on build directory
+   Compiling reqwest v0.12.28
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.13s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-f9d33b2a52466906)
+
+running 5 tests
+test same_request ... ok
+test lifecycle::concurrent_misses_keep_the_first_completed_response ... ok
+test lifecycle::refused_failed_and_truncated_responses_are_retried ... ok
+test lifecycle::clearing_during_a_stream_and_eviction_force_fresh_calls ... ok
+test changed_scope ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

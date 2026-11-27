@@ -22,7 +22,9 @@ thiserror.workspace = true
 schemars.workspace = true
 serde.workspace = true
 ironweave-runtime = { path = "../ironweave-runtime" }
-ironweave-testkit.workspace = true
+ironweave-testkit = { workspace = true, features = ["http"] }
+ironweave-openai = { path = "../ironweave-openai" }
+reqwest.workspace = true
 tokio = { workspace = true, features = ["test-util"] }
 
 [features]

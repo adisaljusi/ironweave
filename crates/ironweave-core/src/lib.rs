@@ -115,6 +115,10 @@ pub enum ModelError {
 pub type ModelFuture<'a> =
     Pin<Box<dyn Future<Output = Result<ModelResponse, ModelError>> + Send + 'a>>;
 
+/// A caller's complete acceptance check for reusing a model response. The check is pure
+/// and may be applied to either a prior response or a fresh result.
+pub type ResponseAdmission<'a> = dyn Fn(&ModelResponse) -> bool + Sync + 'a;
+
 /// An adapter reports what the selected model accepts and executes one model request.
 ///
 /// ```
@@ -127,6 +131,17 @@ pub type ModelFuture<'a> =
 pub trait ModelAdapter: Send + Sync {
     fn capabilities(&self, model: &ModelId) -> Result<&ModelCapabilities, ModelError>;
     fn generate<'a>(&'a self, request: &'a ModelRequest) -> ModelFuture<'a>;
+
+    /// Generates with a caller-supplied condition for response reuse. A fresh response is
+    /// still returned when rejected so the caller can report or correct it. Adapters that
+    /// always generate fresh responses can use the default.
+    fn generate_with_admission<'a>(
+        &'a self,
+        request: &'a ModelRequest,
+        _admit: &'a ResponseAdmission<'a>,
+    ) -> ModelFuture<'a> {
+        self.generate(request)
+    }
 
     /// Opens a pull-based stream. Dropping it releases the consumer's request.
     /// Yield a single terminal completion or error, then end the stream.
@@ -145,6 +160,17 @@ pub async fn invoke(
 ) -> Result<ModelResponse, ModelError> {
     validate(adapter.capabilities(&request.model)?, request)?;
     adapter.generate(request).await
+}
+
+/// Invokes after capability checks, supplying the caller's full validation criteria to
+/// adapters that reuse results. The caller still validates the returned response.
+pub async fn invoke_with_admission(
+    adapter: &dyn ModelAdapter,
+    request: &ModelRequest,
+    admit: &ResponseAdmission<'_>,
+) -> Result<ModelResponse, ModelError> {
+    validate(adapter.capabilities(&request.model)?, request)?;
+    adapter.generate_with_admission(request, admit).await
 }
 
 fn validate(capabilities: &ModelCapabilities, request: &ModelRequest) -> Result<(), ModelError> {

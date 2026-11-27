@@ -1,0 +1,32 @@
+    Blocking waiting for file lock on build directory
+   Compiling ring v0.17.14
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.46
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.27s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 2 tests
+
+thread 'structured::stricter_typed_caller_rejects_a_previously_cached_raw_response' (97007553) panicked at crates/ironweave/tests/model_cache/structured.rs:120:14:
+called `Result::unwrap()` on an `Err` value: Invalid(Decode(Error("unrecognized order ID", line: 0, column: 0)))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test structured::stricter_typed_caller_rejects_a_previously_cached_raw_response ... FAILED
+
+thread 'structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls' (97007552) panicked at crates/ironweave/tests/model_cache/structured.rs:87:78:
+called `Result::unwrap()` on an `Err` value: Invalid(Decode(Error("unrecognized order ID", line: 0, column: 0)))
+test structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls ... FAILED
+
+failures:
+
+failures:
+    structured::failed_schema_validation_and_strategy_changes_trigger_fresh_calls
+    structured::stricter_typed_caller_rejects_a_previously_cached_raw_response
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`

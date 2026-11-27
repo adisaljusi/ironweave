@@ -8,9 +8,11 @@ Let a caller opt into caching of equivalent, complete successful model responses
 
 ## Acceptance criteria
 
-- [ ] Two identical requests produce one request at the counting loopback provider, the same typed response and an observable cache hit.
-- [ ] Changing the tenant, tool schema or model configuration independently causes a cache miss. Cancelling a partial stream and retrying sends a fresh request.
+- [x] Two identical requests produce one request at the counting loopback provider, the same typed response and an observable cache hit.
+- [x] Changing the tenant, tool schema or model configuration independently causes a cache miss. Cancelling a partial stream and retrying sends a fresh request.
 
 [Spec](../spec.md) · [Plan task 15](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 15 evidence](../../../.omo/evidence/ironweave-platform/task-15/)

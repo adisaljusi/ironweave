@@ -1,0 +1,21 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.79s
+     Running tests/model_cache.rs (target/debug/deps/model_cache-e905fb6fda38881e)
+
+running 1 test
+
+thread 'changed_scope' (96953206) panicked at crates/ironweave/tests/model_cache.rs:116:5:
+assertion `left == right` failed
+  left: Some(Completed(ModelResponse { model: ModelId("fixture-model"), content: [Text("{\"order\":\"A-104\"}")], usage: Some(Usage { input_tokens: 17, output_tokens: 8 }), provider_metadata: {"openai": Object {"id": String("response-2"), "item_ids": Array [String("message-1")], "metadata": Null, "status": String("completed"), "usage_details": Object {}}} }))
+ right: Some(Completed(ModelResponse { model: ModelId("fixture-model"), content: [Text("{\"order\":\"A-104\"}")], usage: Some(Usage { input_tokens: 17, output_tokens: 8 }), provider_metadata: {"openai": Object {"id": String("response-3"), "item_ids": Array [String("message-1")], "metadata": Null, "status": String("completed"), "usage_details": Object {}}} }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test changed_scope ... FAILED
+
+failures:
+
+failures:
+    changed_scope
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave --test model_cache`

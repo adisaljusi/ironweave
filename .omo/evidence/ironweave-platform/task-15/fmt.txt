@@ -1,0 +1,1 @@
+cargo fmt -p ironweave -p ironweave-core -- --check exited 0

@@ -1,0 +1,12 @@
+::error file=crates/ironweave-core/src/lib.rs,line=112::[box-dyn-error] Box<dyn Error> in non-test code - use anyhow::Error (apps) or thiserror enum (libs)
+
+rust-programmer: 1 violation(s). Fix before declaring work done.
+
+Then run the full toolchain gate:
+  cargo fmt --all -- --check
+  cargo clippy --all-targets --all-features -- -D warnings
+  cargo nextest run --all-targets --all-features && cargo test --doc
+  cargo +nightly miri nextest run --all-features    # if unsafe touched
+  cargo machete
+  cargo deny check
+check-test-junk: no findings
