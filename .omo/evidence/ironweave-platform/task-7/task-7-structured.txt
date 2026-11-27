@@ -1,0 +1,18 @@
+$ cargo test --locked -p ironweave --test structured -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running tests/structured.rs (target/debug/deps/structured-9e88070ac8ea65a9)
+
+running 4 tests
+test registration_rejects_invalid_and_external_schemas ... ok
+native schema → Order { order_id: "A-3", quantity: 2 }
+tool correction for bad-identity: Call order again. validation failed: at '/quantity', 0 is less than the minimum of 1 (schema /properties/quantity/minimum); returned Order { order_id: "A-3", quantity: 2 }
+both strategies preserved refusal; structured output exhausted the budget after 2 model calls
+unsupported native schema and zero budget: 0 provider calls
+test both_strategies ... ok
+test refusal_or_exhaustion ... ok
+test invalid_native_data_and_malformed_tool_calls ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+exit_code=0

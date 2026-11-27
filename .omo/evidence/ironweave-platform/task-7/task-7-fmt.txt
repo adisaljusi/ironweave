@@ -1,0 +1,3 @@
+$ cargo fmt -p ironweave -p ironweave-core -- --check
+
+exit_code=0

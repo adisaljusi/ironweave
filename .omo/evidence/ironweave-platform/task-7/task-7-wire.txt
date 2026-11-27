@@ -1,0 +1,8 @@
+$ cargo run --locked --offline --manifest-path .omo/evidence/ironweave-platform/task-7/wire/Cargo.toml --target-dir target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running `target/debug/structured-wire-example`
+POST /v1/responses HTTP/1.1 strict native order schema
+POST /v1/messages HTTP/1.1 correction: {"content":"Call order again. validation failed: at '/quantity', 0 is less than the minimum of 1 (schema /properties/quantity/minimum)","tool_use_id":"first","type":"tool_result"}
+both typed records = Order { id: "A-3", quantity: 2 }
+
+exit_code=0

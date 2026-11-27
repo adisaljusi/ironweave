@@ -6,7 +6,11 @@ use thiserror::Error;
 
 mod message;
 mod options;
+#[cfg(feature = "schema")]
+mod schema;
 mod streaming;
+#[cfg(feature = "schema")]
+pub use schema::{SchemaError, SchemaValidator};
 #[cfg(feature = "tools")]
 mod tool;
 #[cfg(feature = "tools")]

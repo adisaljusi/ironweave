@@ -1,0 +1,8 @@
+$ cargo clippy --locked -p ironweave -p ironweave-core --all-targets --all-features -- -D warnings
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.93s
+
+exit_code=0

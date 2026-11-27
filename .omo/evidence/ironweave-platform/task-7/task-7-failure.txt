@@ -1,0 +1,13 @@
+$ cargo test --locked -p ironweave --test structured -- --exact refusal_or_exhaustion --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/structured.rs (target/debug/deps/structured-9e88070ac8ea65a9)
+
+running 1 test
+both strategies preserved refusal; structured output exhausted the budget after 2 model calls
+unsupported native schema and zero budget: 0 provider calls
+test refusal_or_exhaustion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.02s
+
+
+exit_code=0

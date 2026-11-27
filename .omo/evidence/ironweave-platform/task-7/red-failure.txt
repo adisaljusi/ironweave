@@ -1,0 +1,9 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0599]: no variant, associated function, or constant named `Refusal` found for enum `StructuredError` in the current scope
+   --> crates/ironweave/tests/structured.rs:132:55
+    |
+132 |         assert!(matches!(result, Err(StructuredError::Refusal(ref text)) if text == "declined"));
+    |                                                       ^^^^^^^ variant, associated function, or constant not found in `StructuredError`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `ironweave` (test "structured") due to 1 previous error

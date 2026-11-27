@@ -1,0 +1,18 @@
+[package]
+name = "structured-wire-example"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+ironweave = { path = "../../../../../crates/ironweave", default-features = false, features = ["structured"] }
+ironweave-openai = { path = "../../../../../crates/ironweave-openai" }
+ironweave-anthropic = { path = "../../../../../crates/ironweave-anthropic" }
+ironweave-testkit = { path = "../../../../../crates/ironweave-testkit", features = ["http"] }
+reqwest = { version = "0.12", default-features = false }
+serde = { version = "1", features = ["derive"] }
+schemars = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }

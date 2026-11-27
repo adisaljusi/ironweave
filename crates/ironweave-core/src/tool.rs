@@ -1,5 +1,5 @@
 //! Host-owned tool declarations, private permissions and dispatch.
-use crate::ToolDefinition;
+use crate::{SchemaValidator, ToolDefinition};
 use schemars::JsonSchema;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
@@ -108,7 +108,7 @@ type Prepare =
     Box<dyn Fn(&str, Value, ToolContext) -> Result<PreparedTool, ToolError> + Send + Sync>;
 struct Entry {
     definition: ToolDefinition,
-    validator: jsonschema::Validator,
+    validator: SchemaValidator,
     prepare: Prepare,
 }
 
@@ -168,10 +168,8 @@ impl ToolRegistry {
             return Err(ToolError::Duplicate(name.into()));
         }
         let parameters = schemars::schema_for!(I).to_value();
-        let validator = jsonschema::options()
-            .with_retriever(Offline)
-            .build(&parameters)
-            .map_err(|e| ToolError::Schema(e.to_string()))?;
+        let validator =
+            SchemaValidator::new(&parameters).map_err(|e| ToolError::Schema(e.to_string()))?;
         let definition = ToolDefinition {
             name: name.into(),
             description: description.into(),
@@ -209,19 +207,9 @@ impl ToolRegistry {
         if !context.allowed.contains(name) {
             return Err(ToolError::Denied(name.into()));
         }
-        if !entry.validator.is_valid(&arguments) {
+        if entry.validator.validate(&arguments).is_err() {
             return Err(ToolError::Arguments(name.into()));
         }
         (entry.prepare)(id, arguments, context)
-    }
-}
-
-struct Offline;
-impl jsonschema::Retrieve for Offline {
-    fn retrieve(
-        &self,
-        _: &jsonschema::Uri<String>,
-    ) -> Result<Value, Box<dyn std::error::Error + Send + Sync>> {
-        Err("tool schemas must bundle their references".into())
     }
 }

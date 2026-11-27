@@ -1,0 +1,16 @@
+$ cargo test --locked -p ironweave --test structured -- --exact both_strategies --nocapture
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.66s
+     Running tests/structured.rs (target/debug/deps/structured-9e88070ac8ea65a9)
+
+running 1 test
+native schema → Order { order_id: "A-3", quantity: 2 }
+tool correction for bad-identity: Call order again. validation failed: at '/quantity', 0 is less than the minimum of 1 (schema /properties/quantity/minimum); returned Order { order_id: "A-3", quantity: 2 }
+test both_strategies ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.02s
+
+
+exit_code=0

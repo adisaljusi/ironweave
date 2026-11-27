@@ -1,0 +1,5 @@
+recommendation APPROVE
+blockers []
+originalIntent / desiredOutcome: return the same locally validated typed order through native output and an explicit tool strategy.
+userOutcomeReview: independently reran both_strategies and refusal_or_exhaustion using the exact plan commands. Each executed one passing named test. Replayed wire/Cargo.toml with loopback permission, observed native POST /v1/responses, tool correction for call first on /v1/messages and equal decoded A-3 quantity 2.
+Checked crates/ironweave/src/structured.rs, crates/ironweave-core/src/schema.rs, crates/ironweave/tests/structured.rs, task-7/verification.md and task-7/wire. Offline retriever rejects external lookup, validation precedes Rust decoding. Tests use observable typed values, feedback and provider-call counts. No blocking maintenance/overfit finding. Separate code-review skill coverage unverified. Live providers outside scope.

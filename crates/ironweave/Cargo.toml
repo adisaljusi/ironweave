@@ -10,6 +10,8 @@ workspace = true
 
 [dependencies]
 ironweave-runtime = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
 serde_json.workspace = true
 async-stream.workspace = true
 futures-util.workspace = true
@@ -24,9 +26,14 @@ ironweave-testkit.workspace = true
 tokio = { workspace = true, features = ["test-util"] }
 
 [features]
-default = ["agent"]
+default = ["agent", "structured"]
+structured = ["dep:schemars", "dep:serde", "ironweave-core/schema"]
 agent = ["dep:ironweave-runtime", "ironweave-core/tools"]
 
 [[test]]
 name = "order_agent"
 required-features = ["agent"]
+
+[[test]]
+name = "structured"
+required-features = ["structured"]

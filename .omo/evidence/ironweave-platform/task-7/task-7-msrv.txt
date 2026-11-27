@@ -1,0 +1,49 @@
+$ cargo +1.85.0 test --locked -p ironweave --no-default-features --features structured
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.38s
+     Running unittests src/lib.rs (target/debug/deps/ironweave-b4e0191a99322277)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composition.rs (target/debug/deps/composition-fdaa434336e278b0)
+
+running 2 tests
+test invalid_binding ... ok
+test ordered_batch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/consumer.rs (target/debug/deps/consumer-9050ec5cf20fd5c0)
+
+running 4 tests
+test streaming_requires_a_capable_model ... ok
+test unsupported_input ... ok
+test customer_invokes_model ... ok
+test unsupported_declarations_fail_before_model_dispatch ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/structured.rs (target/debug/deps/structured-699228077e3187ec)
+
+running 4 tests
+test registration_rejects_invalid_and_external_schemas ... ok
+test refusal_or_exhaustion ... ok
+test invalid_native_data_and_malformed_tool_calls ... ok
+test both_strategies ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests ironweave
+
+running 1 test
+test crates/ironweave/src/structured.rs - structured::StructuredOutput (line 51) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+
+exit_code=0

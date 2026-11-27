@@ -174,7 +174,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Invalid arguments, a fabricated tool, an unauthorized tool and truncated streamed arguments call zero handlers. A scripted infinite sequence ends at its configured model-call budget. Run `cargo test --locked -p ironweave --test order_agent -- --exact invalid_or_incomplete --nocapture`. Evidence `E/task-6-failure.txt`.
   - Commit: Y | `feat(agent): run the order lookup agent on the graph executor`
 
-- [ ] 7. Return validated structured responses across both model strategies
+- [x] 7. Return validated structured responses across both model strategies
   - Recommended task executor category: unspecified-high — Tests the typed result on both adapter paths.
   - Closes: GAP-1, GAP-4. Wave 4. Blocked by: 5, 6. Blocks: 9, 15, 21.
   - References: L rows 2, 4; A § Model capabilities; S § Tool and output schemas. Write paths: `crates/ironweave/src/structured.rs`, `crates/ironweave/tests/structured.rs`.

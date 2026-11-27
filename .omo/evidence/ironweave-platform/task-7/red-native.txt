@@ -1,0 +1,10 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0432]: unresolved import `ironweave::structured`
+ --> crates/ironweave/tests/structured.rs:1:16
+  |
+1 | use ironweave::structured::{StructuredOutput, StructuredStrategy};
+  |                ^^^^^^^^^^ could not find `structured` in `ironweave`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "structured") due to 1 previous error

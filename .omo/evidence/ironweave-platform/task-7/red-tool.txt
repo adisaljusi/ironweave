@@ -1,0 +1,9 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0599]: no variant, associated function, or constant named `Tool` found for enum `StructuredStrategy` in the current scope
+   --> crates/ironweave/tests/structured.rs:101:73
+    |
+101 |     let corrected = schema.invoke(&tool, request(), StructuredStrategy::Tool, 2).await.unwrap();
+    |                                                                         ^^^^ variant, associated function, or constant not found in `StructuredStrategy`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `ironweave` (test "structured") due to 1 previous error

@@ -8,9 +8,11 @@ Let a caller require provider-native structured output or choose a tool-based fa
 
 ## Acceptance criteria
 
-- [ ] The native and tool strategies produce the same typed order record. If the first response is invalid, the tool strategy sends one validation feedback message and returns only the corrected record.
-- [ ] Refusal yields its own outcome. Repeated invalid output exhausts the budget. Requiring an unsupported native schema fails before a provider call.
+- [x] The native and tool strategies produce the same typed order record. If the first response is invalid, the tool strategy sends one validation feedback message and returns only the corrected record.
+- [x] Refusal yields its own outcome. Repeated invalid output exhausts the budget. Requiring an unsupported native schema fails before a provider call.
 
 [Spec](../spec.md) · [Plan task 7](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 7 evidence](../../../.omo/evidence/ironweave-platform/task-7/)

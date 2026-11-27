@@ -1,0 +1,19 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running tests/structured.rs (target/debug/deps/structured-9e88070ac8ea65a9)
+
+running 1 test
+
+thread 'both_strategies' (96491446) panicked at crates/ironweave/tests/structured.rs:91:95:
+called `Result::unwrap()` on an `Err` value: Invalid(Shape("expected a single JSON value in one text block"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test both_strategies ... FAILED
+
+failures:
+
+failures:
+    both_strategies
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p ironweave --test structured`

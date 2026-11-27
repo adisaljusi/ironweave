@@ -17,4 +17,5 @@ serde_json.workspace = true
 thiserror.workspace = true
 
 [features]
-tools = ["dep:schemars", "dep:jsonschema"]
+schema = ["dep:jsonschema"]
+tools = ["dep:schemars", "schema"]

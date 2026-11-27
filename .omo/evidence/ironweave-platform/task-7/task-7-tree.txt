@@ -1,0 +1,152 @@
+$ cargo tree --locked -p ironweave --no-default-features --target all -e normal,build,features --prefix none
+ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+async-stream feature "default"
+async-stream v0.3.6
+async-stream-impl feature "default"
+async-stream-impl v0.3.6 (proc-macro)
+proc-macro2 feature "default"
+proc-macro2 v1.0.107
+unicode-ident feature "default"
+unicode-ident v1.0.27
+proc-macro2 feature "proc-macro"
+proc-macro2 v1.0.107 (*)
+quote feature "default"
+quote v1.0.47
+proc-macro2 v1.0.107 (*)
+quote feature "proc-macro"
+quote v1.0.47 (*)
+proc-macro2 feature "proc-macro" (*)
+syn feature "default"
+syn v2.0.119
+proc-macro2 v1.0.107 (*)
+quote v1.0.47 (*)
+unicode-ident feature "default" (*)
+syn feature "clone-impls"
+syn v2.0.119 (*)
+syn feature "derive"
+syn v2.0.119 (*)
+syn feature "parsing"
+syn v2.0.119 (*)
+syn feature "printing"
+syn v2.0.119 (*)
+syn feature "proc-macro"
+syn v2.0.119 (*)
+proc-macro2 feature "proc-macro" (*)
+quote feature "proc-macro" (*)
+syn feature "full"
+syn v2.0.119 (*)
+syn feature "visit-mut"
+syn v2.0.119 (*)
+futures-core feature "default"
+futures-core v0.3.34
+futures-core feature "std"
+futures-core v0.3.34
+futures-core feature "alloc"
+futures-core v0.3.34
+pin-project-lite feature "default"
+pin-project-lite v0.2.18
+futures-util feature "default"
+futures-util v0.3.34
+futures-core v0.3.34
+futures-macro v0.3.34 (proc-macro)
+proc-macro2 feature "default" (*)
+quote feature "default" (*)
+syn feature "default"
+syn v3.0.10
+proc-macro2 v1.0.107 (*)
+quote v1.0.47 (*)
+unicode-ident feature "default" (*)
+syn feature "clone-impls"
+syn v3.0.10 (*)
+syn feature "derive"
+syn v3.0.10 (*)
+syn feature "parsing"
+syn v3.0.10 (*)
+syn feature "printing"
+syn v3.0.10 (*)
+syn feature "proc-macro"
+syn v3.0.10 (*)
+proc-macro2 feature "proc-macro" (*)
+quote feature "proc-macro" (*)
+syn feature "full"
+syn v3.0.10 (*)
+futures-task v0.3.34
+slab v0.4.12
+pin-project-lite feature "default" (*)
+futures-util feature "async-await"
+futures-util v0.3.34 (*)
+futures-util feature "async-await-macro"
+futures-util v0.3.34 (*)
+futures-util feature "async-await" (*)
+futures-util feature "futures-macro"
+futures-util v0.3.34 (*)
+futures-util feature "std"
+futures-util v0.3.34 (*)
+futures-core feature "std" (*)
+futures-util feature "alloc"
+futures-util v0.3.34 (*)
+futures-core feature "alloc" (*)
+futures-util feature "slab"
+futures-util v0.3.34 (*)
+futures-task feature "alloc"
+futures-task v0.3.34
+futures-util feature "slab" (*)
+futures-task feature "std"
+futures-task v0.3.34
+futures-task feature "alloc" (*)
+slab feature "std"
+slab v0.4.12
+ironweave-core feature "default"
+ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+futures-core feature "default" (*)
+serde feature "default"
+serde v1.0.229
+serde_core feature "result"
+serde_core v1.0.229
+serde_derive feature "default"
+serde_derive v1.0.229 (proc-macro)
+proc-macro2 feature "proc-macro" (*)
+quote feature "proc-macro" (*)
+syn feature "clone-impls" (*)
+syn feature "derive" (*)
+syn feature "parsing" (*)
+syn feature "printing" (*)
+syn feature "proc-macro" (*)
+serde_derive feature "default" (*)
+serde feature "std"
+serde v1.0.229 (*)
+serde_core feature "std"
+serde_core v1.0.229 (*)
+serde feature "derive"
+serde v1.0.229 (*)
+serde feature "serde_derive"
+serde v1.0.229 (*)
+serde_json feature "default"
+serde_json v1.0.154
+memchr v2.8.3
+serde v1.0.229 (*)
+serde_core v1.0.229 (*)
+itoa feature "default"
+itoa v1.0.19
+zmij feature "default"
+zmij v1.0.23
+serde_json feature "std"
+serde_json v1.0.154 (*)
+serde_core feature "std" (*)
+memchr feature "std"
+memchr v2.8.3
+memchr feature "alloc"
+memchr v2.8.3
+thiserror feature "default"
+thiserror v2.0.21
+thiserror-impl feature "default"
+thiserror-impl v2.0.21 (proc-macro)
+proc-macro2 feature "default" (*)
+quote feature "default" (*)
+syn feature "default" (*)
+thiserror feature "std"
+thiserror v2.0.21 (*)
+serde_json feature "default" (*)
+thiserror feature "default" (*)
+
+exit_code=0

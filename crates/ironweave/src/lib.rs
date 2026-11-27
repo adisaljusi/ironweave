@@ -6,3 +6,6 @@ pub use ironweave_core::*;
 
 #[cfg(feature = "agent")]
 pub mod agent;
+
+#[cfg(feature = "structured")]
+pub mod structured;
