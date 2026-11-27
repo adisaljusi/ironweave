@@ -1,0 +1,28 @@
+{
+  "chromium": "147.0.7727.15",
+  "run": "1d1d2c87-6579-4b74-a3ef-2a00dd55e7d0",
+  "status": "completed",
+  "pendingArguments": {
+    "note": "leave at front desk",
+    "order": "A-104"
+  },
+  "policy": {
+    "citation": {
+      "chunk_id": "bytes-40-95",
+      "source_id": "delivery"
+    },
+    "metadata": {
+      "edition": "1"
+    },
+    "text": "Delivery note changes require approval before dispatch."
+  },
+  "cliFinal": {
+    "epoch": 3,
+    "interrupt": null,
+    "revision": 10,
+    "run": "1d1d2c87-6579-4b74-a3ef-2a00dd55e7d0",
+    "status": "completed",
+    "tenant": "alpha",
+    "thread": "f032ec03-79b2-4139-824a-328160b10560"
+  }
+}

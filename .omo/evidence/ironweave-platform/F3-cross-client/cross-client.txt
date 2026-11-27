@@ -1,0 +1,123 @@
+$ python3 qa/order-support/run.py --scenario cross-client --evidence /Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/ironweave-platform/F3-cross-client
+    Blocking waiting for file lock on package cache
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling getrandom v0.2.17
+   Compiling tokio v1.54.1
+   Compiling digest v0.10.7
+   Compiling uuid v1.26.1
+   Compiling webpki-roots v0.26.11
+   Compiling num-traits v0.2.19
+   Compiling ppv-lite86 v0.2.21
+   Compiling futures-util v0.3.34
+   Compiling ring v0.17.14
+   Compiling rand_core v0.6.4
+   Compiling httpdate v1.0.3
+   Compiling tinyvec v1.13.3
+   Compiling unicode-properties v0.1.5
+   Compiling sha2 v0.10.9
+   Compiling uuid-simd v0.8.0
+   Compiling unicode-normalization v0.1.26
+   Compiling rand_chacha v0.3.1
+   Compiling hmac v0.12.1
+   Compiling base64 v0.22.1
+   Compiling unicode-bidi v0.3.18
+   Compiling rand v0.8.8
+   Compiling hkdf v0.12.4
+   Compiling md-5 v0.10.6
+   Compiling futures-channel v0.3.34
+   Compiling hex v0.4.3
+   Compiling stringprep v0.1.5
+   Compiling home v0.5.11
+   Compiling atoi v2.0.0
+   Compiling whoami v1.6.1
+   Compiling rustls-webpki v0.103.17
+   Compiling serde v1.0.229
+   Compiling byteorder v1.5.0
+   Compiling smallvec v1.16.6
+   Compiling either v1.19.0
+   Compiling dotenvy v0.15.7
+   Compiling serde_urlencoded v0.7.1
+   Compiling futures-executor v0.3.34
+   Compiling bitflags v2.13.2
+   Compiling rustls v0.23.46
+   Compiling fluent-uri v0.3.2
+   Compiling ahash v0.8.14
+   Compiling email_address v0.2.10
+   Compiling schemars v1.2.3
+   Compiling icu_normalizer v2.1.1
+   Compiling parking_lot_core v0.9.12
+   Compiling parking_lot v0.12.5
+   Compiling hyper v1.13.0
+   Compiling tokio-stream v0.1.19
+   Compiling tower v0.5.3
+   Compiling idna_adapter v1.2.1
+   Compiling referencing v0.33.0
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling heck v0.5.0
+   Compiling url v2.5.9
+   Compiling mime v0.3.18
+   Compiling jsonschema v0.33.0
+   Compiling hyper-util v0.1.21
+   Compiling tower-http v0.6.11
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling axum-core v0.5.6
+   Compiling serde_path_to_error v0.1.20
+   Compiling matchit v0.8.4
+   Compiling sqlx-core v0.8.6
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling axum v0.8.9
+   Compiling reqwest v0.12.28
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.05s
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling memchr v2.8.3
+   Compiling futures-channel v0.3.34
+   Compiling tracing v0.1.44
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling syn v2.0.119
+   Compiling bitflags v2.13.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling async-stream-impl v0.3.6
+   Compiling serde_urlencoded v0.7.1
+   Compiling hyper v1.13.0
+   Compiling tokio-rustls v0.26.6
+   Compiling tower v0.5.3
+   Compiling async-stream v0.3.6
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.84s
+CREATE SCHEMA
+{"scenario": "cross-client", "invocation": "python3 qa/order-support/run.py --scenario cross-client --evidence .omo/evidence/ironweave-platform/F3-cross-client", "run": "1d1d2c87-6579-4b74-a3ef-2a00dd55e7d0", "status": "completed", "mutations": 1, "postgres": "compose postgres:16-alpine", "sdk": "ironweave-client/example/submit_watch", "server": "ironweave-server serve", "worker": "ironweave-server worker", "cli": "ironweave run approve", "browser": "Chromium 147.0.7727.15"}
+exit_code=0

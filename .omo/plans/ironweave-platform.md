@@ -315,13 +315,13 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
 
 ## Final verification wave
 > Runs in parallel after ALL todos. ALL must APPROVE. Surface results and wait for the user's explicit okay before declaring complete.
-- [ ] F1. Plan compliance audit
+- [x] F1. Plan compliance audit
   - Independently map all 21 tickets to their commits, expected outputs, red/green evidence, both named integration tests and the 16-row support table. Read the underlying outputs. Check actual test counts and source dates; an absent case or unsupported claim fails. Record the commit and verdict in `E/F1-compliance.md`.
-- [ ] F2. Code quality review
+- [x] F2. Code quality review
   - Review all workspace dependency directions and public privacy, ordering and failure contracts. Run the formatter, Clippy and tests from S on stable and the declared minimum where applicable, default/all features, plus `cargo test --locked -p PACKAGE --no-default-features` and each advertised optional feature separately. Replace PACKAGE by each real member identified with `cargo metadata --locked --no-deps --format-version 1`. Verify downstream examples and old-format migration fixtures. Retain commands and counts in `E/F2-quality.txt`.
-- [ ] F3. Real manual QA
+- [x] F3. Real manual QA
   - The verifier operates the normal surfaces itself. Run `cargo run --locked -p order-support -- --scripted` from the root. Start the disposable database and run `python3 qa/order-support/run.py --scenario cross-client --evidence E/F3-cross-client`. Inspect Studio with keyboard and narrow viewport, reconnect it, verify the CLI decision and the SDK result. Re-run the task 8 and 16 failure cases on fresh databases and compare their independent receiver ledgers. Save terminal output, screenshots and ledger excerpts in `E/F3-cross-client/`.
-- [ ] F4. Ideal-state fidelity
+- [x] F4. Ideal-state fidelity
   - Verify each of the six success rows below through an installed/downstream SDK consumer or deployed service interface. Compare before/after user-visible outcomes, including explicit cost unknowns, one-shot approvals and tenant isolation. Check the LangChain support matrix for all 16 classifications. Record any failed row with the exact reproducer and reopen the delivering ticket. Save `E/F4-fidelity.md`.
 
 ## Commit strategy

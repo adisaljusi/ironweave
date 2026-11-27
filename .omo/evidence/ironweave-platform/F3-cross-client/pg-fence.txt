@@ -1,0 +1,70 @@
+$ cargo test --locked -p ironweave-postgres --test leased_runs -- --exact stale_fence --nocapture
+    Blocking waiting for file lock on package cache
+   Compiling serde_json v1.0.154
+   Compiling smallvec v1.16.6
+   Compiling tokio-rustls v0.26.6
+   Compiling icu_normalizer v2.1.1
+   Compiling parking_lot_core v0.9.12
+   Compiling hyper v1.13.0
+   Compiling parking_lot v0.12.5
+   Compiling idna_adapter v1.2.1
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+   Compiling referencing v0.33.0
+   Compiling schemars v1.2.3
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling hyper-util v0.1.21
+   Compiling url v2.5.9
+   Compiling jsonschema v0.33.0
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling sqlx-core v0.8.6
+   Compiling tower-http v0.6.11
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.68s
+     Running tests/leased_runs.rs (/private/tmp/ironweave-f3-qualification-ndbl8ptd/debug/build/ironweave-postgres/708ce98d7e81db79/out/leased_runs-708ce98d7e81db79)
+
+running 1 test
+spawned worker stale pid 91376
+
+running 1 test
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.18s
+
+spawned worker hold pid 91384
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 91385
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.14s
+
+recovered status Paused, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [None], notes: ["parcel desk"] }
+test stale_fence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.46s
+
+exit_code=0

@@ -1,5 +1,5 @@
 {
-  "active_work_id": "ironweave-platform",
+  "active_work_id": null,
   "works": {
     "ironweave-platform": {
       "work_id": "ironweave-platform",
@@ -8,8 +8,9 @@
       "session_ids": [
         "codex:01a21df0-7716-70b1-9270-451bb0db05ed"
       ],
-      "status": "active",
-      "worktree_path": null
+      "status": "completed",
+      "worktree_path": null,
+      "completed_at": "2026-11-27T23:29:50.643846+00:00"
     }
   },
   "schema_version": 2

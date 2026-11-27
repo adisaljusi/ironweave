@@ -1,0 +1,70 @@
+$ cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact uncertain_effect --nocapture
+    Blocking waiting for file lock on package cache
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.36s
+     Running tests/order_recovery.rs (/private/tmp/ironweave-f3-qualification-ndbl8ptd/debug/build/ironweave-sqlite/59849ecf8136303d/out/order_recovery-59849ecf8136303d)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+kill, keyed=false, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+kill, keyed=false, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=true, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }, outcome Receipt { intent: Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: true }, result: Object {"version": Number(2)} }
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=true, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }, outcome Receipt { intent: Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: true }, result: Object {"version": Number(2)} }
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=false, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=false, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+test uncertain_effect ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.27s
+
+exit_code=0

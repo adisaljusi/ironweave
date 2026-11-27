@@ -1,0 +1,47 @@
+F2 release code-quality review
+Qualified revision b49eccf7746ffdf5dd553a867c01569263e075e5, master
+codeQualityStatus CLEAR
+recommendation APPROVE
+blockers None
+
+Findings
+CRITICAL   None.
+HIGH       None open.
+MEDIUM     None.
+LOW        None.
+
+Hosted evidence
+https://github.com/adisaljusi/ironweave/actions/runs/46081686222
+GitHub reports completed/success on the qualified revision. Every step in all three jobs succeeded. The Rust sources, QA harness, Studio and manifests are identical to 61339a11201b13e8d6328df461807ca7a85a5319, the revision used for the independent local source audit.
+https://github.com/adisaljusi/ironweave/actions/runs/46081686222/job/140781881805
+https://github.com/adisaljusi/ironweave/actions/runs/46081686222/job/140781882097
+Hosted stable (1.100.1) and MSRV (1.85.0) both passed formatter, strict Clippy, PostgreSQL-backed default and all-feature builds/tests, documentation, isolated member/features and the minimal SDK boundary check. Each job log recorded all 24 individual member/feature commands and 42 named scenarios executed once each.
+https://github.com/adisaljusi/ironweave/actions/runs/46081686222/job/140781882074
+The previously failing browser preparation succeeded on the pinned ubuntu-24.04 runner (.github/workflows/ci.yml:75). Chromium 147.0.7727.15 downloaded and the three Studio cases passed in 9.5 seconds. The SDK submitted run 3e94bc0e-ef95-4f83-82a5-3547b171cd53, Studio inspected it, the CLI approved it, and the shared run completed with one receiver mutation. The hosted browser compatibility finding from run 46080924827 is closed.
+
+Independent checks
+cargo fmt --all -- --check                                              exit 0
+cargo +1.100.0 clippy --locked --workspace --all-targets --all-features -- -D warnings     exit 0
+cargo metadata --locked --no-deps --format-version 1                    17 workspace members
+cargo tree --locked -p ironweave --no-default-features --target all -e normal,build,features --prefix none
+149 tree lines. No HTTP client, SQL driver or telemetry exporter from the CI forbidden set.
+target/task21-clean/debug/deps/migration-af6f30df681f8c8d --nocapture
+2 passed, including preserved future-format bytes and v3 checkpoints after memory initialization.
+target/task21-clean/debug/deps/follow_up_retry-d457d56d1da56d7f --exact follow_up_survives_receiver_commit_before_graph_acknowledgment --nocapture
+1 passed. A fresh process resumed from a worker exit immediately after receiver commit. Its retry did not add a follow-up. Independent run, tenant and thread deliveries succeeded. Ambiguous legacy rows required reconciliation.
+
+Qualification evidence
+Paths below are relative to this report. I inspected task-21/ci/{stable,1.85.0,1.100.0}/workspace.txt, member-matrix.tsv and sdk-tree.txt. The local stable alias ran 1.98.0. A separate clean workspace run covered 1.100.0. The declared minimum is 1.85.0.
+For each version, the logs include cargo fmt --all -- --check, strict workspace/all-target/all-feature Clippy, cargo build and cargo test --locked --workspace with defaults and --all-features, and cargo doc --locked --workspace --all-features --no-deps. All these stages completed.
+Per version, Cargo's top-level test harnesses including doctests reported 91 default passes and 93 all-feature passes. Six helper processes were marked ignored in each mode. The parent scenarios and Studio fixture invoke those helpers explicitly. Counting the final report for each harness avoids double-counting successful child processes.
+bash qa/ci/member-features.sh executed all 24 commands generated from Cargo metadata on each version. Seventeen packages ran cargo test --locked -p PACKAGE --no-default-features. Seven additional commands ran --features FEATURE individually. Each toolchain reported 125 passes, 0 failures and 6 helper entrypoints ignored across these commands. All three minimal SDK trees had 149 lines.
+bash qa/ci/named-cases.sh selected 42 distinct public acceptance cases. Each task-21/ci/named/*.txt contains the exact requested passing test, with the aggregate in task-21/ci/named-cases.txt. Local Chromium reported 3 passes and zero retries, flaky results or skips in task-21/ci/studio/report.json. The cross-client SDK/CLI/browser result and independently read order mutation are in task-21-cross-client/{result,studio,ledger}.json.
+No live provider qualification is claimed.
+
+Source review
+The package manifests direct HTTP, SQL, OTLP and service concerns into adapters and applications. Core types and the graph runtime have no dependency on another workspace member. The server explicitly hosts the order-support workload, and the CLI uses the HTTP client. The minimal SDK tree is independent of either service. Tests in crates/ironweave/tests and examples/order-support exercise downstream interfaces.
+crates/ironweave-runtime/src/executor.rs:210 collects node outputs by dispatch index, merges before publishing and waits for the persistence hook. Its step supervision aborts and joins remaining work on cancellation and failure. The conflict_and_cancel case proves rollback of the conflicting step and drainage of both active children.
+crates/ironweave-postgres/src/lease.rs:35 guards the live worker, epoch and expected revision in a transaction. Checkpoints, run changes and cursor events commit together. Tenant identity scopes remote reads, writes and event cursors. The stale_fence and cross_tenant_denied logs exercise expired workers, foreign reads and writes, and teardown of parked work.
+crates/ironweave-observe/src/lib.rs constructs diagnostics without payload capture by default. The collector applies the host-selected policy before local storage or export. The export queue is bounded, tracks drops/failures and provides worker shutdown. nested_trace and failed_export exercise missing pricing, queue saturation and unaffected run outcomes.
+examples/order-support/src/recovery/receiver.rs migrates the receiver transactionally and uniquely keys follow-ups. The retry test reads actual receiver state across process death. qa/order-support/run.py requires an existing database and registers cleanup for its schema, processes and temporary files. task-21/ci/shared-service.txt records the same running PostgreSQL container before and after qualification. Both F2-preflight findings are closed.
+Reviewed release production paths and tests using the programming and remove-ai-slops skills, including their regression-test criteria. The release tests exercise CLI subprocesses, actual receiver state, migration bytes, graph outcomes and independently parsed artifacts. No deletion-only, tautological or constant-inventory test, untyped escape hatch or unnecessary production extraction was identified in the inspected release changes. The corrected hosted workflow verifies browser compatibility.
