@@ -1,0 +1,8 @@
+Independent gate recommendation REJECT
+violatedCriterion: Task 8 binds the decision to its original interrupt and call.
+evidencePointer: crates/ironweave-runtime/src/interrupt.rs Review and Checkpoint::decide. Review equality has no tenant or thread. Two pending calls in separate threads with equal remaining fields accept each other’s approvals.
+originalIntent / desiredOutcome: preserve approved work and distinguish receipts from uncertain external mutations across crashes, cancellation and replay.
+userOutcomeReview: independently reran both named plan commands plus the migration and checkpoint_races test targets. All six named cases passed. Replayed observations match the outcomes above, including receiver key reuse and zero queued follow-ups for cancelled runs.
+Checked crates/ironweave-runtime/src/{checkpoint/run,interrupt}.rs, crates/ironweave-sqlite/src/lib.rs, tests/order_recovery.rs, tests/migration.rs, crates/ironweave-runtime/tests/checkpoint_races.rs. Single-statement revision-guarded inserts retain history. Decision compares full pending review before validation and receipt transitions. Regression tests observe persisted state and receiver outcomes through public APIs. No blocking maintenance or overfit finding. Separate code-review skill coverage unverified.
+
+Delivery note validation enforces A-104, exactly two fields and trimmed 1–160 character notes at approval and dispatch. Effect keys include tenant, thread, run, call and revision. Forks require new approval.

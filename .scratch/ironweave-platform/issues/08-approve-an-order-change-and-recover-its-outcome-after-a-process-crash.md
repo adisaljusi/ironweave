@@ -8,11 +8,13 @@ Let a reviewer approve, edit, reject or answer an interrupt and resume the same 
 
 ## Acceptance criteria
 
-- [ ] After an edited approval and a kill between receiver commit and checkpoint acknowledgment, a fresh process reuses the operation key and sees exactly one mutation. Completed reads survive. Rejection, human answers and external completions retain their call IDs.
-- [ ] Repeated restarts against an unkeyed receiver preserve one dispatch attempt and a durable reconciliation state. Stale decisions, duplicate decisions, invalid edits and incompatible revisions cannot dispatch. A changed order revision requires fresh review.
-- [ ] Cancel through the run handle after receiver commit but before its reply. Reopen in another process. The keyed receiver yields a durable receipt under the original key. The unkeyed case stays in reconciliation through two recovery attempts. Both independent ledgers show exactly one mutation and the queued follow-up tool records zero invocations.
-- [ ] Opening a supported older checkpoint applies its explicit migration. An unknown future format fails without modifying its contents.
+- [x] After an edited approval and a kill between receiver commit and checkpoint acknowledgment, a fresh process reuses the operation key and sees exactly one mutation. Completed reads survive. Rejection, human answers and external completions retain their call IDs.
+- [x] Repeated restarts against an unkeyed receiver preserve one dispatch attempt and a durable reconciliation state. Stale decisions, duplicate decisions, invalid edits and incompatible revisions cannot dispatch. A changed order revision requires fresh review.
+- [x] Cancel through the run handle after receiver commit but before its reply. Reopen in another process. The keyed receiver yields a durable receipt under the original key. The unkeyed case stays in reconciliation through two recovery attempts. Both independent ledgers show exactly one mutation and the queued follow-up tool records zero invocations.
+- [x] Opening a supported older checkpoint applies its explicit migration. An unknown future format fails without modifying its contents.
 
 [Spec](../spec.md) · [Plan task 8](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 8 evidence](../../../.omo/evidence/ironweave-platform/task-8/)

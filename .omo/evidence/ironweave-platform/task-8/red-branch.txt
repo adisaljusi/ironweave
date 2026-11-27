@@ -1,0 +1,30 @@
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running tests/order_recovery.rs (target/debug/deps/order_recovery-ac94a053aedf1d6e)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+keyed crash and restart ledger Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }
+
+thread 'resume_after_kill' (96517404) panicked at crates/ironweave-sqlite/tests/order_recovery.rs:69:5:
+assertion `left == right` failed
+  left: Failed(Node("thread or revision not found"))
+ right: Succeeded
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test resume_after_kill ... FAILED
+
+failures:
+
+failures:
+    resume_after_kill
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p ironweave-sqlite --test order_recovery`

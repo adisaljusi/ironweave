@@ -10,6 +10,8 @@ use tokio::sync::watch;
 
 /// All siblings receive the same immutable state and one-based step number.
 pub struct NodeContext<V> {
+    /// Tenant and thread selected by the host for durable execution.
+    pub checkpoint: Option<crate::ThreadKey>,
     pub state: Arc<State<V>>,
     pub identity: RunIdentity,
     pub step: u64,

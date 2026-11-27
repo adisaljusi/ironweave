@@ -15,3 +15,6 @@ serde_json.workspace = true
 ironweave.workspace = true
 ironweave-testkit.workspace = true
 tokio.workspace = true
+ironweave-runtime.workspace = true
+ironweave-sqlite.workspace = true
+sqlx = { workspace = true, features = ["sqlite"] }

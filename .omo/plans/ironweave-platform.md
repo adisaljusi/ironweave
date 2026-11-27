@@ -183,7 +183,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: A refusal returns its typed outcome. Repeated invalid outputs stop at budget and requiring unsupported native validation fails before a provider call. Run `cargo test --locked -p ironweave --test structured -- --exact refusal_or_exhaustion --nocapture`. Evidence `E/task-7-failure.txt`.
   - Commit: Y | `feat(structured): return validated structured responses across both model strategies`
 
-- [ ] 8. Approve an order change and recover its outcome after a process crash
+- [x] 8. Approve an order change and recover its outcome after a process crash
   - Recommended task executor category: deep-high — Atomic checkpoint revisions and uncertain external effects must agree.
   - Closes: GAP-2, GAP-4. Wave 4. Blocked by: 6. Blocks: 10, 12, 16.
   - References: A §§ Checkpoints and effects, Approval and recovery; G § What survives an interruption; L rows 9–10. Write paths: `crates/ironweave-runtime/src/{checkpoint,interrupt,effect}.rs`, `crates/ironweave-sqlite`, `examples/order-support/src/recovery.rs`.

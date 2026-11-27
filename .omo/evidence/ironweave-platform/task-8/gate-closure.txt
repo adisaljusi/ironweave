@@ -1,0 +1,6 @@
+recommendation APPROVE
+blockers []
+originalIntent and desiredOutcome: a decision authorizes only the pending call in its original thread; previously recorded approvals recover correctly.
+userOutcomeReview: reviewed the ownership fix in crates/ironweave-runtime/src/{interrupt,checkpoint}.rs, crates/ironweave-sqlite/src/lib.rs and migrations/0003_review_owner.sql. Reviews inherit checkpoint ownership, decisions compare it and both stores reject mismatched ownership. Migration derives the owner from the historical row key for checkpoint and pending review.
+Independent replays: cargo test --locked -p ironweave-runtime --test checkpoint_races passed all four tests, including equal-ID cross-thread and cross-tenant rejection. cargo test --locked -p ironweave-sqlite --test migration passed. Both exact order_recovery plan commands passed, including successful same-owner approved edit, keyed crash/retry, keyed cancellation receipt and unkeyed reconciliation, with independent mutation and follow-up counts intact.
+Checked crates/ironweave-runtime/tests/checkpoint_races.rs, crates/ironweave-sqlite/tests/{migration,order_recovery}.rs. The ownership test exercises real public transitions; it can fail for the original defect. No further blocker or acceptance evidence gap.

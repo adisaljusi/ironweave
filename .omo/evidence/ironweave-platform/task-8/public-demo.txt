@@ -1,0 +1,4 @@
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s
+     Running `target/debug/order-support --recovery /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmp.1kTU8Xx8KH`
+Order A-104 after edited approval: Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }

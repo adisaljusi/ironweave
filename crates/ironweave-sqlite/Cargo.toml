@@ -1,0 +1,20 @@
+[package]
+name = "ironweave-sqlite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ironweave-runtime.workspace = true
+serde_json.workspace = true
+sqlx = { workspace = true, features = ["sqlite"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["time"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies.order-support]
+path = "../../examples/order-support"

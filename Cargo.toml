@@ -11,6 +11,9 @@ edition = "2024"
 rust-version = "1.85"
 
 [workspace.dependencies]
+tempfile = "3"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio"] }
+ironweave-sqlite = { path = "crates/ironweave-sqlite" }
 ironweave-runtime = { path = "crates/ironweave-runtime" }
 jsonschema = { version = "0.33", default-features = false }
 schemars = "1"

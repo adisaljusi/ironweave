@@ -1,0 +1,39 @@
+Task 8, durable approval and recovery. All paths below are relative to this evidence directory.
+
+task-8-happy.txt
+cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact resume_after_kill --nocapture
+One named test passed. Parent observed independent receiver commit and local dispatch intent, killed the child, restarted in a fresh process, and found one mutation, two identical operation keys, one read and one completed follow-up. The edited note was canonicalized. Historical fork required a new review. Rejection, answer and headless completion retained the original call IDs. A new turn preserved committed graph state and historical receipts.
+
+task-8-failure.txt
+cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact uncertain_effect --nocapture
+One named test passed. Unkeyed kill, keyed handle cancellation and unkeyed handle cancellation each ran two fresh recovery processes. Receiver ledgers contained one mutation, one dispatch attempt, one read and zero follow-ups. The keyed cancellation receipt matched the original operation key. Unkeyed effects remained in reconciliation. A stale or duplicate approval, mismatched graph/schema and invalid edit did not dispatch. A changed order required review of its new version before mutation.
+
+migration.txt
+cargo test --locked -p ironweave-sqlite --test migration
+One test passed. The checked-in v1 SQL fixture produced an actual SQLite file. Reopening migrated it to v3 while preserving the completed read and next node. The pending v1 approval and checkpoint gained the original tenant/thread from their row key. SQLite rejected foreign checkpoint and interrupt owners. Opening a future v99 database returned Format(99) and preserved every byte.
+
+red-races.txt, red-late-reply.txt, green-races.txt
+cargo test --locked -p ironweave-runtime --test checkpoint_races
+The original stale-handle and stale-step assertions failed, as did the original late-receiver-reply assertion when tested with --exact late_receiver_reply_resolves_concurrent_uncertainty. All three passed after the fixes. A stale handle cannot cancel another run, an older graph step cannot overwrite a concurrent loop iteration, and a live receiver's eventual receipt resolves a concurrently recorded uncertain outcome.
+
+red-owner.txt, green-races.txt
+cargo test --locked -p ironweave-runtime --test checkpoint_races -- --exact review_cannot_authorize_another_thread_or_tenant
+The assertion rejected the original implementation, which accepted another thread's review. With owner binding, an otherwise identical review cannot authorize another thread in the same tenant or a matching thread in another tenant. The same-owner decision successfully persisted its effect. The full race suite ran all four named tests successfully.
+
+red-branch.txt, task-8-happy.txt
+cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact resume_after_kill --nocapture
+The replay assertion failed with a hard-coded tenant. Passing the durable ThreadKey to the node through the real supervisor made the branch pause for its own review.
+
+stable.txt, msrv.txt
+cargo +stable test --locked -p ironweave-runtime -p ironweave-sqlite -p order-support
+cargo +1.85.0 test --locked -p ironweave-runtime -p ironweave-sqlite -p order-support
+Default-feature unit, integration and doc tests passed for all three packages on both compilers. The ignored process_worker entry point is explicitly invoked in child processes by the named recovery tests.
+
+clippy.txt, fmt.txt
+cargo clippy --locked -p ironweave-runtime -p ironweave-sqlite -p order-support --all-targets -- -D warnings
+cargo fmt -p ironweave-runtime -p ironweave-sqlite -p order-support -- --check
+Both exited zero.
+
+public-demo.txt
+cargo +stable run --locked -p order-support -- --recovery "$(mktemp -d)"
+The public executable printed one changed note, one read, one follow-up, and the operation key. All fixtures used a synthetic order and a local receiver. No live provider was invoked.

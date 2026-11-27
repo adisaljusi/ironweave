@@ -1,0 +1,30 @@
+   Compiling serde v1.0.229
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.13s
+     Running tests/checkpoint_races.rs (target/debug/deps/checkpoint_races-0f157b359d93389b)
+
+running 2 tests
+test stale_loop_snapshot_cannot_replace_committed_state ... FAILED
+test obsolete_handle_cannot_cancel_another_run ... FAILED
+
+failures:
+
+---- stale_loop_snapshot_cannot_replace_committed_state stdout ----
+
+thread 'stale_loop_snapshot_cannot_replace_committed_state' (96492484) panicked at crates/ironweave-runtime/tests/checkpoint_races.rs:44:5:
+assertion failed: matches!(stale.wait().await.status,RunStatus::Failed(_))
+
+---- obsolete_handle_cannot_cancel_another_run stdout ----
+
+thread 'obsolete_handle_cannot_cancel_another_run' (96492483) panicked at crates/ironweave-runtime/tests/checkpoint_races.rs:20:5:
+assertion failed: matches!(obsolete.cancel().await,Err(RecoveryError::Conflict))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    obsolete_handle_cannot_cancel_another_run
+    stale_loop_snapshot_cannot_replace_committed_state
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave-runtime --test checkpoint_races`

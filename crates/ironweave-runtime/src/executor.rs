@@ -1,8 +1,9 @@
 use crate::{events::Current, *};
 use std::{
     collections::BTreeMap,
-    future::pending,
+    future::{Future, pending},
     num::NonZeroUsize,
+    pin::Pin,
     sync::{Arc, Mutex},
 };
 use tokio::{
@@ -55,7 +56,21 @@ impl<V> Drop for Run<V> {
     }
 }
 
+pub(crate) struct StepCommit<V> {
+    pub step: u64,
+    pub previous: Arc<State<V>>,
+    pub nodes: Vec<String>,
+    pub state: State<V>,
+    pub targets: Vec<String>,
+}
+pub(crate) type CommitHook<V> = Box<
+    dyn Fn(StepCommit<V>) -> Pin<Box<dyn Future<Output = Result<bool, RunError>> + Send>>
+        + Send
+        + Sync,
+>;
+
 struct Execution<V> {
+    commit: Option<(ThreadKey, CommitHook<V>)>,
     plan: Arc<GraphBuilder<V>>,
     current: Current<V>,
     events: broadcast::Sender<Event<V>>,
@@ -70,6 +85,17 @@ impl<V: StateValue> Graph<V> {
         state: State<V>,
         limits: RunLimits,
     ) -> (Run<V>, Observer<V>) {
+        self.start_at(identity, state, limits, (0, vec![self.entry.clone()]), None)
+    }
+
+    pub(crate) fn start_at(
+        &self,
+        identity: RunIdentity,
+        state: State<V>,
+        limits: RunLimits,
+        position: (u64, Vec<String>),
+        commit: Option<(ThreadKey, CommitHook<V>)>,
+    ) -> (Run<V>, Observer<V>) {
         let (tx, rx) = broadcast::channel(limits.event_capacity.get());
         let (stop, stop_rx) = watch::channel(false);
         let current = Arc::new(Mutex::new(Snapshot {
@@ -77,20 +103,20 @@ impl<V: StateValue> Graph<V> {
             graph_revision: self.plan.graph_revision.clone(),
             schema_revision: self.plan.schema_revision.clone(),
             state: Arc::new(state),
-            step: 0,
+            step: position.0,
             sequence: 0,
             status: RunStatus::Running,
         }));
         let execution = Execution {
+            commit,
             plan: self.plan.clone(),
             current: current.clone(),
             events: tx,
             limits,
             stop: stop_rx,
         };
-        let entry = self.entry.clone();
         let task = tokio::spawn(async move {
-            let outcome = execution.drive(entry).await;
+            let outcome = execution.drive(position.1).await;
             let status = match outcome {
                 Ok(()) => RunStatus::Succeeded,
                 Err(e) => RunStatus::Failed(e),
@@ -135,21 +161,37 @@ impl<V: StateValue> Execution<V> {
         Ok(())
     }
 
-    async fn drive(&self, entry: String) -> Result<(), RunError> {
-        let mut next = vec![entry];
+    async fn drive(&self, mut next: Vec<String>) -> Result<(), RunError> {
         while !next.is_empty() {
             self.check()?;
             let snap = self.current.lock().expect("snapshot lock").clone();
             if snap.step >= self.limits.steps {
                 return Err(RunError::StepLimit);
             }
+            let committed_nodes = self.commit.as_ref().map(|_| next.clone());
             let outputs = self.step(&snap, next).await?;
             let (state, targets) = self.plan.merge(&snap.state, outputs)?;
             self.check()?;
+            let proceed = match (&self.commit, committed_nodes) {
+                (Some((_, commit)), Some(nodes)) => {
+                    commit(StepCommit {
+                        step: snap.step,
+                        previous: snap.state.clone(),
+                        nodes,
+                        state: state.clone(),
+                        targets: targets.clone(),
+                    })
+                    .await?
+                }
+                _ => true,
+            };
             let mut current = self.current.lock().expect("snapshot lock");
             current.state = Arc::new(state);
             current.step += 1;
             Self::publish(&self.events, &mut current, EventKind::Committed);
+            if !proceed {
+                return Ok(());
+            }
             next = targets;
         }
         Ok(())
@@ -192,6 +234,7 @@ impl<V: StateValue> Execution<V> {
                         );
                     }));
                     let ctx = NodeContext {
+                        checkpoint: self.commit.as_ref().map(|(key, _)| key.clone()),
                         progress,
                         state: snap.state.clone(),
                         identity: snap.identity.clone(),
