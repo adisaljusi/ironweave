@@ -1,0 +1,36 @@
+Consumer Cargo.toml
+[package]
+name="source-id-consumer"
+version="0.0.1"
+edition="2024"
+[dependencies]
+ironweave-retrieval={ path="/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval" }
+tokio={version="1",features=["macros","rt"]}
+
+Consumer src/main.rs
+use ironweave_retrieval::{Document, MemoryIndex, Retriever};
+#[tokio::main(flavor="current_thread")]
+async fn main() {
+    let question = std::env::args().nth(1).unwrap();
+    for sources in [["alpha", "beta"], ["beta", "alpha"]] {
+        let docs = sources.map(|id| Document::load(id, "Café refunds are available.".as_bytes(), Default::default()).unwrap());
+        let index = MemoryIndex::new(docs).unwrap();
+        let hits = index.retrieve(&question, 2).await.unwrap();
+        let out: Vec<_> = hits.iter().map(|hit| (hit.citation.source_id.as_str(), hit.citation.chunk_id.as_str(), hit.text.as_str())).collect();
+        assert_eq!(out, [("alpha", "bytes-0-28", "Café refunds are available."), ("beta", "bytes-0-28", "Café refunds are available.")]);
+        println!("query={question:?} input={sources:?} output={out:?}");
+    }
+}
+Invocation
+cargo run --offline --manifest-path /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmpjtc4xvwl/Cargo.toml --target-dir /Users/adis.aljusi/repos/personal/ironweave/target -- CAFÉ
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling source-id-consumer v0.0.1 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmpjtc4xvwl)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.54s
+     Running `target/debug/source-id-consumer 'CAFÉ'`
+query="CAFÉ" input=["alpha", "beta"] output=[("alpha", "bytes-0-28", "Café refunds are available."), ("beta", "bytes-0-28", "Café refunds are available.")]
+query="CAFÉ" input=["beta", "alpha"] output=[("alpha", "bytes-0-28", "Café refunds are available."), ("beta", "bytes-0-28", "Café refunds are available.")]
+
+exit_code=0

@@ -1,0 +1,18 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+error[E0599]: no method named `hybrid` found for struct `RagWorkflow` in the current scope
+  --> crates/ironweave-retrieval/tests/cited_answers.rs:62:32
+   |
+62 |     let hybrid = fixed.clone().hybrid(
+   |                  --------------^^^^^^ method not found in `RagWorkflow`
+
+error[E0599]: no method named `hybrid` found for struct `RagWorkflow` in the current scope
+  --> crates/ironweave-retrieval/tests/cited_answers.rs:71:26
+   |
+71 |     let relevant = fixed.hybrid(
+   |                    ------^^^^^^ method not found in `RagWorkflow`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `ironweave-retrieval` (test "cited_answers") due to 2 previous errors

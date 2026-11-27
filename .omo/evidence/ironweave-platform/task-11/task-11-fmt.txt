@@ -1,0 +1,2 @@
+$ cargo +stable fmt -p ironweave-retrieval -- --check
+exit_code=0

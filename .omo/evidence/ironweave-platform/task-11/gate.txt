@@ -1,0 +1,5 @@
+recommendation APPROVE
+blockers []
+originalIntent / desiredOutcome: retrieve a source-attributed policy through a fixed workflow, agent, or rewritten query and withhold unsupported citations.
+userOutcomeReview: reran both exact cited_answers and empty_evidence commands. Each ran one passing test. Fixed retrieved once, agent skipped or retrieved once, replacement returned delivery/bytes-40-95. Rejected rewrite made zero generation calls; revised document returned bytes-12-38 and edition 2.
+Checked crates/ironweave-retrieval/src/{workflow,answer,search,tool}.rs and tests/cited_answers.rs. Sparse term similarity ranks indexed passages, graph executes retrieval and generation, registered typed tool uses the same retriever. Failure assertions observe citations and model invocations. No blocking maintenance or overfit finding. Separate code-review skill coverage unverified.

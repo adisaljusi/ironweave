@@ -1,0 +1,14 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+error[E0432]: unresolved imports `ironweave_retrieval::Document`, `ironweave_retrieval::MemoryIndex`, `ironweave_retrieval::Retriever`
+ --> crates/ironweave-retrieval/tests/cited_answers.rs:1:27
+  |
+1 | use ironweave_retrieval::{Document, MemoryIndex, Retriever};
+  |                           ^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^ no `Retriever` in the root
+  |                           |         |
+  |                           |         no `MemoryIndex` in the root
+  |                           no `Document` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave-retrieval` (test "cited_answers") due to 1 previous error

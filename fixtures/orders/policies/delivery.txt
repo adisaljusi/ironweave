@@ -1,0 +1,2 @@
+Tracking updates appear after dispatch.
+Delivery note changes require approval before dispatch.

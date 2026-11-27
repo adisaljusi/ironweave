@@ -1,0 +1,50 @@
+Task 11 verification
+Captured paths below are relative to this directory.
+
+task-11-happy.txt
+$ cargo test --locked -p ironweave-retrieval --test cited_answers -- --exact cited_answers --nocapture
+Both fixture documents loaded, expected delivery/bytes-40-95, exact quote and edition. Fixed graph makes one search and one model call. Agent skips or calls the same registered retriever. External fixture produces identical answer.
+
+task-11-failure.txt
+$ cargo test --locked -p ironweave-retrieval --test cited_answers -- --exact empty_evidence --nocapture
+Unknown query returns EmptyEvidence. Rewriting to refund returns InvalidEvidence. Both withhold generation. Valid rewrite cites delivery. Invented source or quote returns InvalidEvidence. UTF-8 revised policy retains edition 2 and bytes-12-38 after reranking.
+
+task-11-msrv.txt
+$ cargo +1.85.0 test --locked -p ironweave-retrieval --all-features
+Both integration tests and Retriever doctest pass.
+
+task-11-stable.txt
+$ cargo +stable test --locked -p ironweave-retrieval --all-features
+Both integration tests and Retriever doctest pass.
+
+task-11-current.txt
+$ cargo +1.100.0 test --locked -p ironweave-retrieval --all-features
+Both integration tests and Retriever doctest pass.
+
+task-11-minimal.txt
+$ cargo +stable test --locked -p ironweave-retrieval --no-default-features
+Both integration tests and Retriever doctest pass.
+
+task-11-fmt.txt
+$ cargo +stable fmt -p ironweave-retrieval -- --check
+Formatter exits 0.
+
+task-11-clippy.txt
+$ cargo +stable clippy --locked -p ironweave-retrieval --all-targets --all-features -- -D warnings
+All crate targets compile with warnings denied.
+
+task-11-tree.txt
+$ cargo tree --locked -p ironweave-retrieval -e normal,features --depth 2
+Normal dependency features resolve with shared SDK, runtime, tools and schemas.
+
+task-11-downstream.txt
+Standalone offline Cargo binary, complete manifest, source, invocation and output captured. Two documents tie on an accented query. Reversing source order preserves the alpha, beta ranking with original byte ranges. Both assertions pass.
+
+red-source-attribution.txt
+In an isolated workspace, changing the source identity while leaving passage text and ranking intact makes the exact cited_answers test fail with unrelated instead of delivery. Exit 101.
+
+red-unvalidated.txt
+The exact empty_evidence test failed while the previously implemented fixed graph returned a supported delivery answer without applying hybrid validation.
+
+red-happy.txt, green-index.txt, red-workflow.txt, green-workflow.txt, red-failure.txt
+First interface failures and incremental green transcripts for the index, workflow, and hybrid path.

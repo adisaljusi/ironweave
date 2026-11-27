@@ -1,0 +1,8 @@
+$ cargo +stable clippy --locked -p ironweave-retrieval --all-targets --all-features -- -D warnings
+    Blocking waiting for file lock on build directory
+    Checking tokio v1.54.1
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.24s
+exit_code=0

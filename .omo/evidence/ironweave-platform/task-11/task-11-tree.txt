@@ -1,0 +1,27 @@
+$ cargo tree --locked -p ironweave-retrieval -e normal,features --depth 2
+ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+├── ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+│   ├── async-stream feature "default"
+│   ├── futures-util feature "default"
+│   ├── ironweave-core feature "default"
+│   ├── serde_json feature "default"
+│   └── thiserror feature "default"
+├── ironweave-core feature "default" (*)
+├── ironweave-core feature "tools"
+│   ├── ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+│   └── ironweave-core feature "schema"
+├── serde feature "default"
+│   ├── serde v1.0.229
+│   └── serde feature "std"
+├── serde feature "derive"
+│   ├── serde v1.0.229 (*)
+│   └── serde feature "serde_derive"
+├── serde_json feature "default" (*)
+├── schemars feature "default"
+│   ├── schemars v1.2.3
+│   ├── schemars feature "derive"
+│   └── schemars feature "std"
+├── thiserror feature "default" (*)
+└── ironweave-runtime feature "default"
+    └── ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+exit_code=0

@@ -211,7 +211,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: A different subject or tenant with the same key reads no preference. A stale update to A's checkpoint cannot overwrite either thread or erase the shared store value. Run `cargo test --locked -p ironweave-sqlite --test memory -- --exact isolated_memory --nocapture`. Evidence `E/task-10-failure.txt`.
   - Commit: Y | `feat(memory): keep conversation history and cross-thread memory independently`
 
-- [ ] 11. Retrieve cited evidence from both an explicit workflow and an agent
+- [x] 11. Retrieve cited evidence from both an explicit workflow and an agent
   - Recommended task executor category: unspecified-high — Delivers ingestion through answer generation at the application seam.
   - Closes: GAP-3, GAP-4. Wave 4. Blocked by: 4, 6. Blocks: 17, 21.
   - References: L rows 13–14; A § Memory and retrieval. Write paths: `crates/ironweave-retrieval`, `fixtures/orders/policies`.

@@ -570,6 +570,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ironweave-retrieval"
+version = "0.1.0"
+dependencies = [
+ "ironweave",
+ "ironweave-core",
+ "ironweave-runtime",
+ "schemars",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "ironweave-runtime"
 version = "0.1.0"
 dependencies = [
