@@ -1,0 +1,16 @@
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.48s
+     Running tests/remote_cli.rs (target/debug/deps/remote_cli-f2b9bfd0a725aa09)
+
+running 1 test
+CLI status before approval: {"epoch":1,"interrupt":{"call":{"arguments":{"note":"leave at front desk","order":"A-104"},"id":"change-1","resource_version":1,"tool":"change_delivery_note"},"interrupt":"review-order","owner":{"tenant":"alpha","thread":"ebbea8f5-2ebb-4d97-96d1-7d48b1fff6eb"},"revision":5,"run":"7ba5c033-55d6-418d-a092-eeae06c2450c"},"revision":5,"run":"7ba5c033-55d6-418d-a092-eeae06c2450c","status":"paused","tenant":"alpha","thread":"ebbea8f5-2ebb-4d97-96d1-7d48b1fff6eb"}
+CLI approve: {"epoch":2,"revision":6,"run":"7ba5c033-55d6-418d-a092-eeae06c2450c","status":"queued","tenant":"alpha","thread":"ebbea8f5-2ebb-4d97-96d1-7d48b1fff6eb"}
+CLI terminal status: {"epoch":3,"interrupt":null,"revision":10,"run":"7ba5c033-55d6-418d-a092-eeae06c2450c","status":"completed","tenant":"alpha","thread":"ebbea8f5-2ebb-4d97-96d1-7d48b1fff6eb"}
+SDK and CLI agreed on run 7ba5c033-55d6-418d-a092-eeae06c2450c, status completed, receiver mutations 1
+test sdk_then_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 14.62s

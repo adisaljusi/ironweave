@@ -8,9 +8,11 @@ Let a Rust application and an operator share a durable run through the remote cl
 
 ## Acceptance criteria
 
-- [ ] Submit through the Rust client, inspect and approve through a real CLI process, then await completion through the original client. The durable ID and terminal state agree across both clients.
-- [ ] An invalid edit exits nonzero and leaves the approval available for correction. Reusing a resolved interrupt causes no second write. Output and error text exclude the credential.
+- [x] Submit through the Rust client, inspect and approve through a real CLI process, then await completion through the original client. The durable ID and terminal state agree across both clients.
+- [x] An invalid edit exits nonzero and leaves the approval available for correction. Reusing a resolved interrupt causes no second write. Output and error text exclude the credential.
 
 [Spec](../spec.md) · [Plan task 19](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 19 evidence](../../../.omo/evidence/ironweave-platform/task-19/)

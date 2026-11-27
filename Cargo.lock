@@ -1032,6 +1032,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "ironweave-cli"
+version = "0.1.0"
+dependencies = [
+ "futures-util",
+ "ironweave-client",
+ "order-support",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "tempfile",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "ironweave-client"
+version = "0.1.0"
+dependencies = [
+ "async-stream",
+ "futures-core",
+ "futures-util",
+ "ironweave-sse",
+ "ironweave-testkit",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "ironweave-core"
 version = "0.1.0"
 dependencies = [

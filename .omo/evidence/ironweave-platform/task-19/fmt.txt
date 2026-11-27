@@ -1,0 +1,1 @@
+cargo fmt -p ironweave-cli -p ironweave-client -- --check exited 0

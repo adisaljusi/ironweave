@@ -1,0 +1,19 @@
+CREATE SCHEMA
+serve PID 56822
+worker PID 56823
+NOTICE:  drop cascades to 6 other objects
+DETAIL:  drop cascades to table iw_cli_manual_cdb4e6a10dd546e282e09ac504b99583._sqlx_migrations
+drop cascades to table iw_cli_manual_cdb4e6a10dd546e282e09ac504b99583.iw_threads
+drop cascades to table iw_cli_manual_cdb4e6a10dd546e282e09ac504b99583.iw_checkpoints
+drop cascades to table iw_cli_manual_cdb4e6a10dd546e282e09ac504b99583.iw_runs
+drop cascades to table iw_cli_manual_cdb4e6a10dd546e282e09ac504b99583.iw_events
+drop cascades to table iw_cli_manual_cdb4e6a10dd546e282e09ac504b99583.iw_memory
+DROP SCHEMA
+Rust example initial stdout {"tenant":"demo","thread":"c9ab8591-f95d-4c49-9d6c-e6eb02a29c75","run":"69f75ca3-5b1a-478a-bca5-50c7d02b57e8","status":"queued","revision":1,"epoch":0}
+CLI status stdout {"epoch": 1, "interrupt": {"call": {"arguments": {"note": "leave at front desk", "order": "A-104"}, "id": "change-1", "resource_version": 1, "tool": "change_delivery_note"}, "interrupt": "review-order", "owner": {"tenant": "demo", "thread": "c9ab8591-f95d-4c49-9d6c-e6eb02a29c75"}, "revision": 5, "run": "69f75ca3-5b1a-478a-bca5-50c7d02b57e8"}, "revision": 5, "run": "69f75ca3-5b1a-478a-bca5-50c7d02b57e8", "status": "paused", "tenant": "demo", "thread": "c9ab8591-f95d-4c49-9d6c-e6eb02a29c75"}
+CLI approve stdout {"tenant":"demo","thread":"c9ab8591-f95d-4c49-9d6c-e6eb02a29c75","run":"69f75ca3-5b1a-478a-bca5-50c7d02b57e8","status":"queued","revision":6,"epoch":2}
+Rust example terminal stdout {"tenant": "demo", "thread": "c9ab8591-f95d-4c49-9d6c-e6eb02a29c75", "run": "69f75ca3-5b1a-478a-bca5-50c7d02b57e8", "status": "completed", "revision": 10, "epoch": 3}
+CLI terminal stdout {"epoch": 3, "interrupt": null, "revision": 10, "run": "69f75ca3-5b1a-478a-bca5-50c7d02b57e8", "status": "completed", "tenant": "demo", "thread": "c9ab8591-f95d-4c49-9d6c-e6eb02a29c75"}
+Receiver ledger mutations 1 note leave at front desk
+CLI watch terminal stdout {"type":"event","cursor":16,"revision":10,"payload":{"kind":"completed"}}
+CLI watch resumed from persisted cursor 16 additional lines 0

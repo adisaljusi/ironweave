@@ -1,0 +1,55 @@
+    Blocking waiting for file lock on build directory
+   Compiling ring v0.17.14
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.86s
+     Running unittests src/main.rs (target/debug/deps/ironweave-00f39b366f8e5ba5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/remote_cli.rs (target/debug/deps/remote_cli-5085ec072b601eb7)
+
+running 3 tests
+CLI status before approval: {"epoch":1,"interrupt":{"call":{"arguments":{"note":"leave at front desk","order":"A-104"},"id":"change-1","resource_version":1,"tool":"change_delivery_note"},"interrupt":"review-order","owner":{"tenant":"alpha","thread":"179f25e8-656d-48fe-9d42-3cdcf2ab2e5e"},"revision":5,"run":"aa21e292-b039-420f-9c9b-30c0bba498e3"},"revision":5,"run":"aa21e292-b039-420f-9c9b-30c0bba498e3","status":"paused","tenant":"alpha","thread":"179f25e8-656d-48fe-9d42-3cdcf2ab2e5e"}
+CLI approve: {"epoch":2,"revision":6,"run":"aa21e292-b039-420f-9c9b-30c0bba498e3","status":"queued","tenant":"alpha","thread":"179f25e8-656d-48fe-9d42-3cdcf2ab2e5e"}
+CLI terminal status: {"epoch":3,"interrupt":null,"revision":10,"run":"aa21e292-b039-420f-9c9b-30c0bba498e3","status":"completed","tenant":"alpha","thread":"179f25e8-656d-48fe-9d42-3cdcf2ab2e5e"}
+SDK and CLI agreed on run aa21e292-b039-420f-9c9b-30c0bba498e3, status completed, receiver mutations 1
+test sdk_then_cli ... ok
+CLI invalid edit: {"error":"invalid_request"}
+CLI corrected edit: {"tenant":"alpha","thread":"cli-13fbb1c1c22c93b9f7480e96a213afde1c228e6de70ba21de610f5c4afdad0a6","run":"96c60378-39c4-45ac-af66-aa41c5bc5c6c","status":"queued","revision":6,"epoch":2}
+CLI replay: {"error":"conflict"}
+
+run=96c60378-39c4-45ac-af66-aa41c5bc5c6c invalid edit exit=3, pending approval preserved, corrected edit exit=0, replay exit=6, receiver mutations=1; applied snapshot cursor=16, resumed without duplicates
+test invalid_decision ... ok
+test reject_and_cancel_before_dispatch ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.00s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_client-bda846b7ab532705)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/watch.rs (target/debug/deps/watch-52836872eae2b1ac)
+
+running 2 tests
+test live_resync_applies_checkpoint_before_resuming ... ok
+test server_locations_cannot_forward_the_credential ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+   Doc-tests ironweave_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

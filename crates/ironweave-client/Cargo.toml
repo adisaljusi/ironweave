@@ -1,0 +1,22 @@
+[package]
+name = "ironweave-client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+async-stream.workspace = true
+futures-core.workspace = true
+futures-util.workspace = true
+tokio = { workspace = true, features = ["time"] }
+ironweave-sse = { path = "../ironweave-sse" }
+
+[dev-dependencies]
+ironweave-testkit = { workspace = true, features = ["http"] }

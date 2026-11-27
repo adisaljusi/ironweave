@@ -1,0 +1,8 @@
+recommendation: APPROVE
+blockers: []
+originalIntent: Operate one durable remote run from Rust and the ironweave CLI.
+desiredOutcome: SDK and CLI agree on terminal state and durable ID. Invalid decisions preserve the review. The receiver observes one mutation.
+userOutcomeReview: Independently ran exact sdk_then_cli, invalid_decision and reject_and_cancel_before_dispatch with real PostgreSQL and child API, worker and CLI processes. Run 0fe67b19-9f3f-4f42-aac0-cc0edbee8076 completed at revision 10. Run c3eff80b-2bac-47a4-86ea-55d2c8dbbe82 returned edit/replay exit codes 3/6 and resumed at snapshot cursor 16 with zero repeated updates. Existing-thread reject and cancel left the independent audit at zero mutations. Fixture checked both output streams for the random credential. Client disables redirect following and accepts only the canonical run snapshot path.
+checkedArtifacts: crates/ironweave-client/src/{lib,watch}.rs, crates/ironweave-cli/src/main.rs, crates/ironweave-cli/tests/{remote_cli.rs,fixture/mod.rs}, docs/protocol/remote-client.md, task-19/{task-19-happy.txt,task-19-failure.txt,manual.txt}
+qualityReview: Direct programming and remove-ai-slops pass found behavioral assertions against independent protocol responses, persistent effects, or provider counts. No deletion-only, source-grep, tautological, implementation-mirroring tests or unnecessary production normalization affecting the criteria.
+evidenceGaps: No standalone reviewer report covering those skills was supplied. This independent pass covers them. Verification used local fixtures.

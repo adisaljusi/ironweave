@@ -1,0 +1,27 @@
+[package]
+name = "ironweave-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "ironweave"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+ironweave-client = { path = "../ironweave-client" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+tempfile.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+sqlx = { workspace = true, features = ["postgres"] }
+reqwest.workspace = true
+uuid = { version = "1", features = ["v4"] }
+order-support = { path = "../../examples/order-support" }

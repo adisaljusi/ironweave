@@ -1,0 +1,16 @@
+# Task 19 verification
+
+The HTTP integration scenarios set `IRONWEAVE_TEST_POSTGRES_URL` to the repository’s disposable PostgreSQL service. Every scenario starts its own API and worker processes, uses a separate PostgreSQL schema and records effects in an independent SQLite order receiver. The CLI runs as a child process with a temporary token file. Every captured CLI reply is checked for the fixture credential before its JSON is inspected.
+
+| Scenario | Invocation | Binary observable | Artifact in this directory |
+| --- | --- | --- | --- |
+| Submit from Rust, approve from CLI, observe completion | `cargo test --locked -p ironweave-cli --test remote_cli -- --exact sdk_then_cli --nocapture` | CLI displayed the pending A-104 order and current revision. The original Rust client and terminal CLI JSON agreed on the completed run ID. The independent receiver counted one mutation. | task-19-happy.txt |
+| Correct an invalid edit and resume from a saved cursor | `cargo test --locked -p ironweave-cli --test remote_cli -- --exact invalid_decision --nocapture` | The repeated submission produced the original ID. Changed input conflicted. The invalid edit exited 3 and preserved the pending review with zero mutations. The corrected edit exited 0, replay exited 6, and the receiver recorded one “side entrance” mutation. The expired cursor produced a terminal snapshot. A new CLI process starting at its saved cursor emitted zero updates. | task-19-failure.txt |
+| Act on an existing thread, recover during live SSE, and scope credentials | `cargo +stable test --locked -p ironweave-cli -p ironweave-client --all-features -- --nocapture` and the same command with `+1.85.0` | On each toolchain, all three CLI and both client scenarios passed. Reject preserved the exact reason. Cancel produced a terminal cancelled state and zero total receiver mutations. The stream applied a live snapshot before reconnecting and yielded cursors 4, 8 and 9. A redirect and two out-of-scope snapshot locations were rejected without contacting the second listener. | stable.txt, msrv.txt |
+| Documented operator procedure | `python3 .omo/evidence/ironweave-platform/task-19/manual.py` | The Rust example submitted a real run. The real CLI approved it. Both reported the same terminal ID and revision. SQLite reported one mutation to “leave at front desk”. CLI watch replayed all 16 events and resumed without duplicates. | manual.py, manual.txt |
+| Runnable example | `cargo build --locked -p ironweave-client --example submit_watch` | Exit 0 and the resulting executable completed the operator procedure. | example-build.txt, manual.txt |
+| Formatting | `cargo fmt -p ironweave-cli -p ironweave-client -- --check` | Exit 0. | fmt.txt |
+| Strict Rust compilation | `cargo +stable clippy --locked -p ironweave-cli -p ironweave-client --all-targets --all-features -- -D warnings` and the same command with `+1.85.0` | Exit 0 on both toolchains. | clippy.txt, msrv-clippy.txt |
+| Initial test before implementation | `cargo test --offline -p ironweave-cli --test remote_cli -- --exact sdk_then_cli --nocapture` | The initial tracer test failed to compile because the public client and fixture had yet to be implemented. | red.txt |
+
+The workload uses deterministic synthetic orders and local credentials. No live model-provider calls are part of this HTTP client contract.

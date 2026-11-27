@@ -283,7 +283,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Tenant B uses A's known IDs for state/events/checkpoint/memory/trace/decision/cancel; none reveal protected values or alter A's run. Conflicting submission payload or stale decision fails. Owner cancellation reaches child work. Run `cargo test --locked -p ironweave-server --test remote_runs -- --exact cross_tenant_denied --nocapture`. Evidence `E/task-18/task-18-failure.txt`.
   - Commit: Y | `feat(server): submit, reconnect to and authorize a durable remote run`
 
-- [ ] 19. Operate the same remote run from Rust and the CLI
+- [x] 19. Operate the same remote run from Rust and the CLI
   - Recommended task executor category: unspecified-high — Exercises two client surfaces over the published protocol.
   - Closes: GAP-6. Wave 8. Blocked by: 18. Blocks: 21.
   - References: G § Deployment, SDK, CLI and studio; A § Server, CLI, and Studio. Write paths: `crates/ironweave-client`, `crates/ironweave-cli`.

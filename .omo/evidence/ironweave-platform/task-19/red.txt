@@ -1,0 +1,50 @@
+   Compiling smallvec v1.16.6
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling icu_normalizer v2.1.1
+   Compiling parking_lot_core v0.9.12
+   Compiling hyper v1.13.0
+   Compiling parking_lot v0.12.5
+   Compiling idna_adapter v1.2.1
+   Compiling referencing v0.33.0
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+   Compiling hyper-util v0.1.21
+   Compiling url v2.5.9
+   Compiling jsonschema v0.33.0
+   Compiling sqlx-core v0.8.6
+   Compiling tower-http v0.6.11
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+error[E0583]: file not found for module `fixture`
+ --> crates/ironweave-cli/tests/remote_cli.rs:1:1
+  |
+1 | mod fixture;
+  | ^^^^^^^^^^^^
+  |
+  = help: to create the module `fixture`, create file "crates/ironweave-cli/tests/fixture.rs" or "crates/ironweave-cli/tests/fixture/mod.rs"
+  = note: if there is a `mod fixture` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0432]: unresolved import `ironweave_client::RunStatus`
+ --> crates/ironweave-cli/tests/remote_cli.rs:3:5
+  |
+3 | use ironweave_client::RunStatus;
+  |     ^^^^^^^^^^^^^^^^^^---------
+  |                       |
+  |                       no `RunStatus` in the root
+
+Some errors have detailed explanations: E0432, E0583.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ironweave-cli` (test "remote_cli") due to 2 previous errors
