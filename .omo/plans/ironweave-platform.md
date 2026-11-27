@@ -156,7 +156,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: An unknown or missing required binding fails before inference. A parse failure is attributable to its input and does not swap or discard successful batch results. Run `cargo test --locked -p ironweave --test composition -- --exact invalid_binding --nocapture`. Evidence `E/task-4-failure.txt`.
   - Commit: Y | `feat(composition): render, batch and parse a fixed prompt workflow`
 
-- [ ] 5. Qualify a second provider before stabilizing the model contract
+- [x] 5. Qualify a second provider before stabilizing the model contract
   - Recommended task executor category: unspecified-high — Checks an independent wire protocol against the same contract.
   - Closes: GAP-1. Wave 3. Blocked by: 2. Blocks: 7, 15.
   - References: L rows 1–2, 8, 11, 16; A § Decisions for the first planning discussion; Anthropic Messages API. Write paths: `crates/ironweave-anthropic`, `fixtures/providers/anthropic`, `crates/ironweave-testkit/src/model_contract.rs`.

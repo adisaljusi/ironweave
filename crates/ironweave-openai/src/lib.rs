@@ -1,6 +1,5 @@
 //! OpenAI Responses over an injected HTTP client. Requests run on the caller's executor.
 
-mod framing;
 mod request;
 mod response;
 mod streaming;

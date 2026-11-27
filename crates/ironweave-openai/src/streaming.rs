@@ -1,10 +1,9 @@
 use crate::{
-    OpenAiResponses,
-    framing::{Frame, Frames},
-    request,
+    OpenAiResponses, request,
     response::{Response, invalid, string},
 };
 use ironweave_core::{ModelError, ModelEvent, ModelRequest, ModelStream};
+use ironweave_sse::{Frame, Frames};
 use serde_json::Value;
 use std::collections::HashMap;
 

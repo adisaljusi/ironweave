@@ -1,0 +1,71 @@
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.27s
+     Running unittests src/lib.rs (target/debug/deps/ironweave_anthropic-b35ff58ca785e0b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/messages_wire.rs (target/debug/deps/messages_wire-1d688f314f572738)
+
+running 6 tests
+test native::redirect_returns_provider_status_without_forwarding_the_key ... ok
+test native::tool_use_retains_provider_caller_metadata ... ok
+test native::sends_image_and_schema_and_retains_native_details ... ok
+test native::partial_text_and_refusal_explanation_survive_both_wire_modes ... ok
+test two_protocols ... ok
+test unsupported_or_truncated ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_openai-63f23a096b619e53)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/responses_wire.rs (target/debug/deps/responses_wire-499f8a72a246368c)
+
+running 2 tests
+test ordered_response ... ok
+test broken_stream ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_sse-3854cde610192af6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_testkit-7266a3dfb9c1e4f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_anthropic
+
+running 1 test
+test crates/ironweave-anthropic/src/lib.rs - (line 14) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+   Doc-tests ironweave_openai
+
+running 1 test
+test crates/ironweave-openai/src/lib.rs - ResponsesConfig (line 21) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+   Doc-tests ironweave_sse
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

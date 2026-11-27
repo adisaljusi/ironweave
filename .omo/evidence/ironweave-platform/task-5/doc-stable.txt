@@ -1,0 +1,4 @@
+ Documenting ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+ Documenting ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.73s
+   Generated /Users/adis.aljusi/repos/personal/ironweave/target/doc/ironweave_anthropic/index.html and 3 other files

@@ -1,0 +1,1 @@
+cargo +1.85.0 fmt -p ironweave-anthropic -p ironweave-sse -p ironweave-testkit -p ironweave-openai -- --check exited 0

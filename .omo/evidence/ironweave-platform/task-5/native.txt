@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/messages_wire.rs (target/debug/deps/messages_wire-bf1f49b97e3bed51)
+
+running 4 tests
+test native::redirect_returns_provider_status_without_forwarding_the_key ... ok
+test native::tool_use_retains_provider_caller_metadata ... ok
+The fixture accepted an image and schema and returned opaque native content and extended usage.
+test native::sends_image_and_schema_and_retains_native_details ... ok
+Buffered and streamed messages retain partial text, a typed refusal with the provider explanation, and native stop details.
+test native::partial_text_and_refusal_explanation_survive_both_wire_modes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s

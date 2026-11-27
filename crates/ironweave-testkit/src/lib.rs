@@ -59,3 +59,6 @@ impl ModelAdapter for ScriptedModel {
 
 #[cfg(feature = "http")]
 pub mod http;
+
+#[cfg(feature = "http")]
+pub mod model_contract;

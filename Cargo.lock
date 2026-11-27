@@ -526,6 +526,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "ironweave-anthropic"
+version = "0.1.0"
+dependencies = [
+ "async-stream",
+ "base64 0.22.1",
+ "futures-util",
+ "ironweave-core",
+ "ironweave-openai",
+ "ironweave-sse",
+ "ironweave-testkit",
+ "reqwest",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "ironweave-core"
 version = "0.1.0"
 dependencies = [
@@ -545,6 +561,7 @@ dependencies = [
  "base64 0.22.1",
  "futures-util",
  "ironweave-core",
+ "ironweave-sse",
  "ironweave-testkit",
  "reqwest",
  "serde",
@@ -562,10 +579,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "ironweave-testkit"
+name = "ironweave-sse"
 version = "0.1.0"
 dependencies = [
  "ironweave-core",
+]
+
+[[package]]
+name = "ironweave-testkit"
+version = "0.1.0"
+dependencies = [
+ "futures-util",
+ "ironweave-core",
+ "serde_json",
  "tokio",
 ]
 

@@ -1,0 +1,23 @@
+[package]
+name = "ironweave-anthropic"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+async-stream.workspace = true
+base64.workspace = true
+ironweave-core.workspace = true
+ironweave-sse = { path = "../ironweave-sse" }
+reqwest.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+ironweave-openai = { path = "../ironweave-openai" }
+ironweave-testkit = { workspace = true, features = ["http"] }
+tokio.workspace = true

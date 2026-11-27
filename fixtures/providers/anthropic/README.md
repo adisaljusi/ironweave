@@ -1,0 +1,9 @@
+# Anthropic Messages fixtures
+
+These synthetic fixtures cover `POST /v1/messages` for the protocol pinned by `anthropic-version: 2023-06-01`. The model identifier is `claude-sonnet-4-5`. Tests use a fake API key and a loopback server. The protocol sources were consulted on November 27, 2026. [Messages API](https://platform.claude.com/docs/en/api/messages/create) · [API versions](https://platform.claude.com/docs/en/api/versioning)
+
+`order.sse` contains one text block, a server-operated web search and its result, and two client tool requests. Tool input arrives as fragments indexed by block. Cumulative output usage replaces the initial count. The test sends both completed tool results back using their returned IDs. `final.json` is the second turn. [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Web search](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)
+
+`truncated.sse` ends during the first tool's JSON arguments. The failure test also adds a premature terminal sequence and malformed JSON. `refusal.json` models a refusal with empty content. The adapter retains any preceding text and emits a refusal block with the provider's explanation when present. Message metadata under `anthropic` includes the original stop reason and usage. Provider-specific content is retained under its wire type. [Streaming refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals)
+
+The configured model capabilities select whether image content and native JSON output are available. A supported output schema is sent as `output_config.format.schema` with the native `json_schema` format. Anthropic always constrains that format and has no schema-name field. [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)

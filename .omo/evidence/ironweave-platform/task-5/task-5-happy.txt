@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.42s
+     Running tests/messages_wire.rs (target/debug/deps/messages_wire-bf1f49b97e3bed51)
+
+running 1 test
+openai streamed 2 correlated local calls, 1 inspectable hosted blocks, usage 41/19
+openai: verified both wire requests and received A-104 shipped.
+anthropic streamed 2 correlated local calls, 2 inspectable hosted blocks, usage 41/19
+anthropic: verified both wire requests and received A-104 shipped.
+test two_protocols ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s

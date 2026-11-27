@@ -10,7 +10,9 @@ workspace = true
 
 [dependencies]
 ironweave-core.workspace = true
+futures-util = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
 tokio = { workspace = true, features = ["io-util", "net", "time"], optional = true }
 
 [features]
-http = ["dep:tokio"]
+http = ["dep:tokio", "dep:futures-util", "dep:serde_json"]

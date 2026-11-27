@@ -1,0 +1,30 @@
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.17s
+     Running tests/messages_wire.rs (target/debug/deps/messages_wire-2adfc9fbbe26b1bc)
+
+running 1 test
+Unsupported image and schema requests returned typed capability failures.
+One call fragment, terminal stream ended before message_stop, zero completions.
+One call fragment, terminal message ended with an incomplete content block, zero completions.
+One call fragment, terminal malformed tool input JSON, zero completions.
+One call fragment, terminal malformed SSE event JSON, zero completions.
+
+thread 'unsupported_or_truncated' (96426907) panicked at crates/ironweave-anthropic/tests/messages_wire.rs:231:5:
+assertion `left == right` failed
+  left: []
+ right: [Refusal("")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test unsupported_or_truncated ... FAILED
+
+failures:
+
+failures:
+    unsupported_or_truncated
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave-anthropic --test messages_wire`

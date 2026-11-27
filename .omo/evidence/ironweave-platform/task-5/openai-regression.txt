@@ -1,0 +1,14 @@
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.69s
+     Running tests/responses_wire.rs (target/debug/deps/responses_wire-f9e01ea3b8aee7e6)
+
+running 2 tests
+fixture observed POST /v1/responses HTTP/1.1 on 127.0.0.1 with dummy auth, matching text/image, tool history, schemas, provider options and stream=false
+disconnect after one valid tool delta: terminal InvalidResponse, zero completed calls
+fixture observed POST /v1/responses HTTP/1.1 on 127.0.0.1 with dummy auth, matching text/image, tool history, schemas, provider options and stream=true
+observed first delta before final bytes, two correlated call IDs, hosted output, provider extension and usage; final response equals buffered response
+test ordered_response ... ok
+observed typed refusal and refusal delta, invalid protocol/arguments, 429, 401 and transport failure with redacted diagnostics
+test broken_stream ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

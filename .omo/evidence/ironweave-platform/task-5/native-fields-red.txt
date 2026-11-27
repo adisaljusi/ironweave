@@ -1,0 +1,24 @@
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.91s
+     Running tests/messages_wire.rs (target/debug/deps/messages_wire-2adfc9fbbe26b1bc)
+
+running 1 test
+test native::tool_use_retains_provider_caller_metadata ... FAILED
+
+failures:
+
+---- native::tool_use_retains_provider_caller_metadata stdout ----
+
+thread 'native::tool_use_retains_provider_caller_metadata' (96445338) panicked at crates/ironweave-anthropic/tests/messages_wire/native.rs:119:5:
+assertion `left == right` failed
+  left: Null
+ right: Array [Object {"fields": Object {"caller": Object {"type": String("direct")}}, "index": Number(0)}]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    native::tool_use_retains_provider_caller_metadata
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave-anthropic --test messages_wire`

@@ -1,9 +1,10 @@
-use crate::response::invalid;
+//! Bounded SSE byte framing shared by the HTTP model adapters.
+
 use ironweave_core::ModelError;
 
 /// A data-bearing SSE event ends at its blank line, independently of TCP chunk boundaries.
 #[derive(Default)]
-pub(crate) struct Frames {
+pub struct Frames {
     line: Vec<u8>,
     event: String,
     data: Vec<u8>,
@@ -11,7 +12,7 @@ pub(crate) struct Frames {
     started: bool,
 }
 
-pub(crate) struct Frame {
+pub struct Frame {
     pub event: String,
     pub data: Vec<u8>,
 }
@@ -24,7 +25,9 @@ impl Frames {
             b'\r' | b'\n' => self.end_line(),
             _ => {
                 if self.line.len() + self.data.len() + self.event.len() >= 16 * 1024 * 1024 {
-                    return Err(invalid("SSE event exceeds buffer limit"));
+                    return Err(ModelError::InvalidResponse {
+                        reason: "SSE event exceeds buffer limit",
+                    });
                 }
                 self.line.push(byte);
                 Ok(None)
@@ -33,7 +36,9 @@ impl Frames {
     }
 
     fn end_line(&mut self) -> Result<Option<Frame>, ModelError> {
-        let line = std::str::from_utf8(&self.line).map_err(|_| invalid("invalid SSE UTF-8"))?;
+        let line = std::str::from_utf8(&self.line).map_err(|_| ModelError::InvalidResponse {
+            reason: "invalid SSE UTF-8",
+        })?;
         let line = if self.started {
             line
         } else {

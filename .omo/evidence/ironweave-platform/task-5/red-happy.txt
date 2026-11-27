@@ -1,0 +1,24 @@
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.99s
+     Running tests/messages_wire.rs (target/debug/deps/messages_wire-971326ae544e1e6e)
+
+running 1 test
+openai streamed 2 correlated local calls, 1 inspectable hosted blocks, usage 41/19
+openai: verified both wire requests and received A-104 shipped.
+
+thread 'two_protocols' (96408741) panicked at crates/ironweave-anthropic/tests/messages_wire.rs:78:133:
+called `Result::unwrap()` on an `Err` value: UnsupportedOption { option: "streaming" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test two_protocols ... FAILED
+
+failures:
+
+failures:
+    two_protocols
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave-anthropic --test messages_wire`
