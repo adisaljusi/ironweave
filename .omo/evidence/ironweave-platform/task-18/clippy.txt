@@ -1,0 +1,21 @@
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Checking ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+error: unused imports: `Value` and `json`
+ --> crates/ironweave-server/tests/studio_api.rs:4:18
+  |
+4 | use serde_json::{Value, json};
+  |                  ^^^^^  ^^^^
+  |
+  = note: `-D unused-imports` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: unused import: `uuid::Uuid`
+ --> crates/ironweave-server/tests/studio_api.rs:5:5
+  |
+5 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+error: could not compile `ironweave-server` (test "studio_api") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

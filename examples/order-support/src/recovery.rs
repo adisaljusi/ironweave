@@ -36,8 +36,19 @@ pub fn workflow<S: CheckpointStore + 'static, R: EffectReceiver + 'static>(
     orders: OrderReceiver,
     receiver: Arc<R>,
 ) -> Result<Graph<Value>, GraphError> {
+    observed_workflow(store, orders, receiver, None)
+}
+pub fn observed_workflow<S: CheckpointStore + 'static, R: EffectReceiver + 'static>(
+    store: Arc<S>,
+    orders: OrderReceiver,
+    receiver: Arc<R>,
+    sink: Option<DiagnosticSink>,
+) -> Result<Graph<Value>, GraphError> {
     let version = graph_version();
     let mut graph = GraphBuilder::new(version.graph, version.schema);
+    if let Some(sink) = sink {
+        graph.diagnostics(sink);
+    }
     let reads = orders.clone();
     let lookup_store = store.clone();
     graph.node("lookup", ["review"], move |ctx| {

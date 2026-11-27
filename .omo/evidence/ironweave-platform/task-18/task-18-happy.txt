@@ -1,0 +1,12 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.09s
+     Running tests/remote_runs.rs (target/debug/deps/remote_runs-b482dc6ca642e8e3)
+
+running 1 test
+run=2cf65cef-3ca6-4f99-94f8-e2c00d54159a reply lost after commit, restart replayed 7 committed events, one reviewed mutation, final revision=10, snapshot cursor=16
+test lost_reply_and_resume ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.95s

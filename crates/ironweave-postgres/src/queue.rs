@@ -64,12 +64,33 @@ impl PgStore {
         initial: &Checkpoint,
         request_key: Option<&str>,
     ) -> StoreResult<RunRecord> {
-        let key = &initial.owner;
-        let mut tx = self.pool.begin().await.map_err(storage)?;
         let mut body = serde_json::to_value(initial).map_err(storage)?;
         body.as_object_mut()
             .ok_or(RecoveryError::Conflict)?
             .remove("run");
+        self.submit_inner(initial, request_key, body, false).await
+    }
+
+    /// Atomically bind the wire request (including its thread) before resolving a new turn.
+    /// Input fields overlay the previous committed state only for a fresh submission.
+    pub async fn submit_input(
+        &self,
+        initial: &Checkpoint,
+        request_key: &str,
+        request: Value,
+    ) -> StoreResult<RunRecord> {
+        self.submit_inner(initial, Some(request_key), request, true)
+            .await
+    }
+    async fn submit_inner(
+        &self,
+        initial: &Checkpoint,
+        request_key: Option<&str>,
+        body: Value,
+        overlay: bool,
+    ) -> StoreResult<RunRecord> {
+        let key = &initial.owner;
+        let mut tx = self.pool.begin().await.map_err(storage)?;
         if let Some(id) = request_key {
             // Serialize absent keys too, before choosing which candidate run wins.
             sqlx::query("SELECT pg_advisory_xact_lock(hashtext($1),hashtext($2))")
@@ -107,7 +128,11 @@ impl PgStore {
         }
         let mut fresh = if expected > 0 {
             checkpoint::read(&mut *tx, key, Some(expected))
-                .await?
+                .await
+                .map_err(|error| match error {
+                    RecoveryError::Missing if overlay => RecoveryError::Conflict,
+                    other => other,
+                })?
                 .new_turn(&initial.run, initial.next.clone())?
         } else {
             Checkpoint::new_input(
@@ -118,11 +143,18 @@ impl PgStore {
             )
         };
         // The host supplies input state. A new run cannot import decisions or effect receipts.
-        fresh.state = initial.state.clone();
-        if fresh != *initial {
+        if overlay {
+            if fresh.graph != initial.graph {
+                return Err(RecoveryError::Incompatible);
+            }
+            fresh.state.extend(initial.state.clone());
+        } else {
+            fresh.state = initial.state.clone();
+        }
+        if !overlay && fresh != *initial {
             return Err(RecoveryError::Conflict);
         }
-        checkpoint::append(&mut tx, key, expected, initial).await?;
+        checkpoint::append(&mut tx, key, expected, &fresh).await?;
         sqlx::query("UPDATE iw_threads SET managed=true WHERE tenant=$1 AND thread=$2")
             .bind(&key.tenant)
             .bind(&key.thread)

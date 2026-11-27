@@ -3,6 +3,7 @@ mod checkpoint;
 mod control;
 mod lease;
 mod queue;
+mod remote;
 mod store;
 
 use ironweave_runtime::{RecoveryError, StoreResult};

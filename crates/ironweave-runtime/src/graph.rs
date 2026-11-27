@@ -143,3 +143,13 @@ pub struct Graph<V> {
     pub(crate) plan: Arc<GraphBuilder<V>>,
     pub(crate) entry: String,
 }
+
+impl<V> Graph<V> {
+    /// Return the compiled topology in deterministic node and edge order.
+    pub fn topology(&self) -> impl Iterator<Item = (&str, &BTreeSet<String>)> {
+        self.plan
+            .nodes
+            .iter()
+            .map(|(id, node)| (id.as_str(), &node.successors))
+    }
+}

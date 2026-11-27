@@ -1,0 +1,27 @@
+[package]
+name = "ironweave-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum = "0.8"
+sha2 = "0.10"
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "time"] }
+serde.workspace = true
+serde_json.workspace = true
+async-stream.workspace = true
+ironweave-runtime.workspace = true
+ironweave-core.workspace = true
+ironweave-postgres = { path = "../ironweave-postgres" }
+ironweave-observe = { path = "../ironweave-observe" }
+order-support = { path = "../../examples/order-support" }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+reqwest = { workspace = true, features = ["stream"] }
+sqlx = { workspace = true, features = ["postgres"] }
+tempfile.workspace = true

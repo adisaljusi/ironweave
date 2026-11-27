@@ -52,6 +52,15 @@ impl<V: Clone> Run<V> {
     pub fn cancellation(&self) -> RunCancellation {
         self.stop.clone()
     }
+    pub(crate) async fn wait_until(self, stop: impl Future<Output = ()>) -> Snapshot<V> {
+        let signal = self.cancellation();
+        let completion = self.wait();
+        tokio::pin!(completion);
+        tokio::select! {
+            result=&mut completion=>result,
+            ()=stop=>{signal.cancel(); completion.await}
+        }
+    }
     pub fn snapshot(&self) -> Snapshot<V> {
         self.current.lock().expect("snapshot lock").clone()
     }

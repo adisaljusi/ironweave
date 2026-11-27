@@ -1,0 +1,7 @@
+recommendation APPROVE
+blockers []
+originalIntent / desiredOutcome: Retry a lost HTTP response and reconnect across restart to authorize the same durable run, with tenant isolation.
+userOutcomeReview: Real PostgreSQL and separately spawned server / worker processes executed both named tests over HTTP. Run f40e7fdb-133d-48f6-a6ed-5ee476759bd9 replayed seven committed events, one reviewed mutation, final revision 10, snapshot cursor 16. Foreign and absent replies matched, stale decisions conflicted, and cancellation joined an active child.
+checkedArtifacts: crates/ironweave-server/src/{lib,api,events,worker,workload}.rs, tests/{remote_runs.rs,fixture/mod.rs}, docs/protocol/v1.md, fixtures/server/{smoke.sh,submit.json}. The runbook and routing table agree on the smoke test's endpoints.
+Programming / remove-ai-slops: The network fixture starts production binaries and observes transport, persisted state and side effects. Comparisons use independent expected receipts, replay cursors and two credentials. No deletion-only, tautological or source-text tests observed. Child process harness is required for cancellation evidence.
+evidenceGaps: Standalone code review with explicit skill coverage absent at review. Direct pass completed. Curl script inspected; real HTTP exercised by independent integration tests.

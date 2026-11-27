@@ -1,0 +1,14 @@
+# Task 18 verification
+
+The tests used the project PostgreSQL 16 container at 127.0.0.1:55432. Each passing scenario created and removed its own schema. The order receiver was an independent, per-tenant SQLite database in a temporary directory. No live provider was configured.
+
+| Scenario | Invocation | Required observable | Capture in this directory |
+| --- | --- | --- | --- |
+| Lost reply, restart and review | `cargo test --locked -p ironweave-server --test remote_runs -- --exact lost_reply_and_resume --nocapture` | Run appeared through a second socket before the first POST reply was read. Retry yielded the original ID. Restart replayed seven sequenced records after cursor 1, ending in a single paused notification. The reviewed order received one mutation; a consumed decision conflicted. Final revision 10, logical cursor 16. Expired cursor produced 410 and the authorized snapshot. All trace span IDs were unique 16-digit hexadecimal values and their parent IDs resolved. | task-18-happy.txt |
+| Foreign object access and cancellation | `cargo test --locked -p ironweave-server --test remote_runs -- --exact cross_tenant_denied --nocapture` | Foreign and missing IDs returned identical 404 statuses and bodies across reads and control requests. Changed submission and stale review returned 409. The second tenant could reuse the same key for its own run. A real blocked graph child dropped its resource and its worker joined it on cancellation. | task-18-failure.txt |
+| Minimum Rust version | `cargo +1.85.0 test --locked -p ironweave-server --test remote_runs -- --nocapture` | Both named scenarios passed. The child-process entry point executed via the cancellation test. | msrv.txt |
+| Real operator procedure | `bash .omo/evidence/ironweave-platform/task-18/manual.sh` | Health/readiness, separate API/worker processes, private curl credentials and the published smoke script produced a completed run with receiver version 2 and an actual change-node span. Disposable schema removed. | manual.txt, manual.sh |
+| Strict compilation of Task 18 targets | `cargo +stable clippy --locked -p ironweave-server --lib --bin ironweave-server --test remote_runs --all-features -- -D warnings` | Exit 0. Concurrent Task 20 development introduced another integration test, covered by that ticket's own gate. | clippy-service.txt |
+| Source formatting | `cargo fmt -p ironweave-server -p ironweave-postgres -p ironweave-runtime -p order-support -- --check` | Exit 0. | fmt.txt |
+| Original tracer test | Run the initial `lost_reply_and_resume` test binary against the stub executable and project database. | Server exited before readiness; subsequent implementation satisfied the HTTP contract. | red.txt |
+| Resumed trace regression | Run the happy-path test before namespacing operation IDs by lease epoch with a 64-bit hexadecimal digest. | The span-format assertion failed. The same test passed after the fix. | red-span.txt, task-18-happy.txt |

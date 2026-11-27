@@ -39,9 +39,16 @@ impl Lease {
             .bind(&self.key.tenant).bind(&self.run).bind(&self.worker).bind(self.epoch)
             .bind(expected.map(rev).transpose()?).fetch_optional(&mut **tx).await.map_err(storage)?.ok_or(RecoveryError::Conflict)
     }
+    /// Extend this workload's live lease without racing its own checkpoint advances.
+    pub async fn heartbeat(&self, duration: Duration) -> StoreResult<()> {
+        self.extend(None, duration).await
+    }
     pub async fn renew(&self, expected: u64, duration: Duration) -> StoreResult<()> {
+        self.extend(Some(expected), duration).await
+    }
+    async fn extend(&self, expected: Option<u64>, duration: Duration) -> StoreResult<()> {
         let mut tx = self.store.pool.begin().await.map_err(storage)?;
-        self.guard(&mut tx, Some(expected)).await?;
+        self.guard(&mut tx, expected).await?;
         sqlx::query("UPDATE iw_runs SET expires=clock_timestamp()+$3::bigint*interval '1 millisecond' WHERE tenant=$1 AND run=$2")
             .bind(&self.key.tenant).bind(&self.run).bind(queue::lease_ms(duration)?).execute(&mut *tx).await.map_err(storage)?;
         tx.commit().await.map_err(storage)

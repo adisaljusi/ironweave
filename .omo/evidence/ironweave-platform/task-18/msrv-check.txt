@@ -1,0 +1,62 @@
+   Compiling serde_core v1.0.229
+    Checking tokio v1.54.1
+    Checking futures-util v0.3.34
+    Checking crypto-common v0.1.7
+    Checking uuid v1.26.1
+    Checking flume v0.11.1
+    Checking httpdate v1.0.3
+    Checking mime v0.3.18
+    Checking matchit v0.8.4
+    Checking digest v0.10.7
+    Checking axum-core v0.5.6
+    Checking uuid-simd v0.8.0
+    Checking sha2 v0.10.9
+    Checking hmac v0.12.1
+    Checking md-5 v0.10.6
+    Checking hkdf v0.12.4
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+    Checking futures-executor v0.3.34
+    Checking serde_path_to_error v0.1.20
+   Compiling smallvec v1.16.6
+   Compiling either v1.19.0
+   Compiling serde_urlencoded v0.7.1
+    Checking tokio-stream v0.1.19
+    Checking tower v0.5.3
+    Checking tokio-rustls v0.26.6
+    Checking tokio-util v0.7.20
+    Checking fluent-uri v0.3.2
+    Checking ahash v0.8.14
+    Checking email_address v0.2.10
+   Compiling icu_normalizer v2.1.1
+   Compiling parking_lot_core v0.9.12
+    Checking schemars v1.2.3
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking hyper v1.13.0
+   Compiling parking_lot v0.12.5
+   Compiling idna_adapter v1.2.1
+    Checking ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+    Checking hyper-util v0.1.21
+    Checking referencing v0.33.0
+   Compiling url v2.5.9
+    Checking jsonschema v0.33.0
+   Compiling sqlx-core v0.8.6
+    Checking axum v0.8.9
+    Checking hyper-rustls v0.27.10
+    Checking tower-http v0.6.11
+    Checking reqwest v0.12.28
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking sqlx-postgres v0.8.6
+    Checking sqlx-sqlite v0.8.6
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Checking ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.14s

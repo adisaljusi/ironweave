@@ -1,0 +1,12 @@
+CREATE SCHEMA
+{"run":"5fba2858-2d85-4822-805b-24e354a67b61","status":"queued","revision":6}
+{"run":"5fba2858-2d85-4822-805b-24e354a67b61","status":"completed","cursor":16,"receipt":{"version":2}}
+true
+NOTICE:  drop cascades to 6 other objects
+DETAIL:  drop cascades to table iw_server_smoke_87084a465aca4c58bdb1d309cf139bb1._sqlx_migrations
+drop cascades to table iw_server_smoke_87084a465aca4c58bdb1d309cf139bb1.iw_threads
+drop cascades to table iw_server_smoke_87084a465aca4c58bdb1d309cf139bb1.iw_checkpoints
+drop cascades to table iw_server_smoke_87084a465aca4c58bdb1d309cf139bb1.iw_runs
+drop cascades to table iw_server_smoke_87084a465aca4c58bdb1d309cf139bb1.iw_events
+drop cascades to table iw_server_smoke_87084a465aca4c58bdb1d309cf139bb1.iw_memory
+DROP SCHEMA

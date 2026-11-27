@@ -14,6 +14,14 @@ impl<S: CheckpointStore> DurableRun<S> {
             .await?;
         Ok(())
     }
+    /// Stop and join local graph children when the host loses ownership of this run.
+    /// The control plane owns the durable transition associated with that loss.
+    pub async fn wait_until(
+        self,
+        stop: impl std::future::Future<Output = ()>,
+    ) -> crate::Snapshot<Value> {
+        self.run.wait_until(stop).await
+    }
     pub async fn wait(self) -> crate::Snapshot<Value> {
         self.run.wait().await
     }

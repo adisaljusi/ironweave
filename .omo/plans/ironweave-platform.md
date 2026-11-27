@@ -274,7 +274,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Missing references or a failing evaluator produce an explicit incomplete/error result. Updating a dataset cannot change historic experiment inputs or scores. No live judge is required. Run `cargo test --locked -p ironweave-eval --test experiment -- --exact evaluation_failure --nocapture`. Evidence `E/task-17-failure.txt`.
   - Commit: Y | `feat(eval): turn a failed support run into an offline regression experiment`
 
-- [ ] 18. Submit, reconnect to and authorize a durable remote run
+- [x] 18. Submit, reconnect to and authorize a durable remote run
   - Recommended task executor category: deep-high — A consistent tenant boundary spans queue, recovery and streaming.
   - Closes: GAP-2, GAP-3, GAP-5, GAP-6. Wave 7. Blocked by: 16, 14, 10, 13. Blocks: 19, 20.
   - References: G §§ Agent Server, Deployment; A §§ Runs and streams, Operations and privacy; S § Workspace. Write paths: `crates/ironweave-server`, `docs/protocol/v1.md`, `fixtures/server`.

@@ -1,0 +1,20 @@
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.53s
+     Running tests/remote_runs.rs (target/debug/deps/remote_runs-a32a162db667f1b7)
+
+running 1 test
+
+thread 'lost_reply_and_resume' (96950568) panicked at crates/ironweave-server/tests/remote_runs.rs:140:5:
+assertion failed: ids.iter().all(|id|
+        id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit()))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test lost_reply_and_resume ... FAILED
+
+failures:
+
+failures:
+    lost_reply_and_resume
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.50s
+
+error: test failed, to rerun pass `-p ironweave-server --test remote_runs`
