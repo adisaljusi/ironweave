@@ -1,0 +1,48 @@
+cargo test --locked -p order-support --test qualified_flow -- --exact complete_order --nocapture
+    Blocking waiting for file lock on build directory
+   Compiling ring v0.17.14
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.46
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized] target(s) in 8.45s
+     Running tests/qualified_flow.rs (target/task21-clean/debug/deps/qualified_flow-494014d7f24ebf1a)
+
+running 1 test
+Order "A-104": "processing"
+Policy "delivery" / "bytes-40-95": "Delivery note changes require approval before dispatch."
+Fixture approving change_delivery_note at revision 5: {"note":"leave at front desk","order":"A-104"}
+Receiver Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+Trace b0da384e68b0fb607ea061870e3787ed span 4b774a5b1a7d9f40
+Experiment qualified-order dataset revision 1: Scored { score: Score(100) }
+
+test complete_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.66s
+
+cargo test --locked -p order-support --test qualified_flow -- --exact release_boundaries --nocapture
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized] target(s) in 6.91s
+     Running tests/qualified_flow.rs (target/task21-clean/debug/deps/qualified_flow-494014d7f24ebf1a)
+
+running 1 test
+openai: Error: "missing OPENAI_API_KEY; live smoke was not run"
+
+anthropic: Error: "missing ANTHROPIC_API_KEY; live smoke was not run"
+
+
+running 1 test
+post-write child exit 73, foreign current and historic checkpoints missing, recovery ledger Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+model calls after original, repeated, changed tool schema: 1, 1, 2
+test release_boundaries ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.57s
+
+2 named scenarios passed (one execution each).

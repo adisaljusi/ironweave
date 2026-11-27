@@ -1,0 +1,12 @@
+cargo test --locked -p ironweave --test consumer -- --exact unsupported_input --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.21s
+     Running tests/consumer.rs (target/task21-clean/debug/deps/consumer-7cb6b0877fb80b7a)
+
+running 1 test
+image request: Err(UnsupportedCapability { kind: Image }), handler invocations=0
+model setting None: Err(MissingConfiguration { field: "model" })
+model setting Some("  "): Err(MissingConfiguration { field: "model" })
+test unsupported_input ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

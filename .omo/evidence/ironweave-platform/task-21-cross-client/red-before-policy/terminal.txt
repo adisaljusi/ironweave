@@ -1,0 +1,6 @@
+$ submit_watch qa-6242e340e5994427adfd0ce8f7d6ca7b
+{"tenant":"alpha","thread":"491a203c-916d-4dfc-913b-b78b95de60bd","run":"e9260e74-8c69-461c-a43c-6ac0a57415d5","status":"queued","revision":1,"epoch":0}
+expect(received).toEqual(expected) // deep equality
+
+Expected: {"citation": {"chunk_id": "bytes-40-95", "source_id": "delivery"}, "metadata": {"edition": "1"}, "text": "Delivery note changes require approval before dispatch."}
+Received: undefined

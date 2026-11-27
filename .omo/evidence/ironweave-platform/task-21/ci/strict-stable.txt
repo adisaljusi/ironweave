@@ -1,0 +1,310 @@
++ cargo +stable fmt --all -- --check
++ cargo +stable clippy --locked --workspace --all-targets --all-features -- -D warnings
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde v1.0.229
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.229
+   Compiling version_check v0.9.5
+    Checking memchr v2.8.3
+    Checking cfg-if v1.0.5
+    Checking pin-project-lite v0.2.18
+    Checking itoa v1.0.19
+   Compiling zmij v1.0.23
+    Checking futures-core v0.3.34
+   Compiling autocfg v1.5.1
+   Compiling icu_normalizer_data v2.1.1
+    Checking bytes v1.12.2
+   Compiling icu_properties_data v2.1.2
+    Checking once_cell v1.21.4
+    Checking stable_deref_trait v1.2.1
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling shlex v2.0.1
+   Compiling parking_lot_core v0.9.12
+   Compiling find-msvc-tools v0.1.16
+   Compiling zerocopy v0.8.66
+    Checking futures-sink v0.3.34
+   Compiling num-traits v0.2.19
+    Checking litemap v0.8.3
+   Compiling cc v1.12.0
+    Checking percent-encoding v2.3.2
+    Checking writeable v0.6.4
+    Checking futures-channel v0.3.34
+    Checking futures-task v0.3.34
+    Checking futures-io v0.3.34
+    Checking slab v0.4.12
+    Checking utf_types v1.0.0
+    Checking scopeguard v1.2.0
+   Compiling getrandom v0.4.3
+    Checking base64 v0.22.1
+   Compiling ref-cast v1.0.27
+   Compiling rustls v0.23.46
+    Checking tracing-core v0.1.36
+    Checking lock_api v0.4.14
+    Checking log v0.4.35
+    Checking subtle v2.6.1
+    Checking aho-corasick v1.1.5
+    Checking utf8_iter v1.1.0
+   Compiling ahash v0.8.14
+    Checking core-foundation-sys v0.8.7
+    Checking regex-syntax v0.8.12
+    Checking zeroize v1.9.2
+    Checking borrow-or-share v0.2.4
+    Checking bit-vec v0.8.0
+    Checking untrusted v0.9.0
+    Checking lazy_static v1.5.1
+    Checking vsimd v0.8.0
+    Checking rustls-pki-types v1.16.0
+    Checking outref v0.5.2
+    Checking dyn-clone v1.0.20
+    Checking form_urlencoded v1.2.3
+    Checking bit-set v0.8.0
+    Checking iana-time-zone v0.1.65
+    Checking num-cmp v0.1.0
+    Checking bytecount v0.6.9
+    Checking http v1.5.0
+    Checking bitflags v2.13.2
+    Checking ryu v1.0.23
+    Checking tower-service v0.3.3
+    Checking webpki-roots v1.0.12
+   Compiling httparse v1.10.1
+   Compiling generic-array v0.14.7
+    Checking try-lock v0.2.5
+    Checking sync_wrapper v1.0.2
+    Checking tower-layer v0.3.3
+    Checking atomic-waker v1.1.2
+    Checking httpdate v1.0.3
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+    Checking num-integer v0.1.47
+    Checking num-complex v0.4.6
+    Checking want v0.3.2
+    Checking ipnet v2.12.2
+    Checking errno v0.3.15
+    Checking socket2 v0.6.5
+    Checking mio v1.2.5
+    Checking getrandom v0.2.17
+    Checking base64 v0.23.1
+    Checking signal-hook-registry v1.4.8
+    Checking num-bigint v0.4.8
+    Checking num-iter v0.1.46
+    Checking http-body v1.1.0
+   Compiling ring v0.17.14
+    Checking uuid v1.26.1
+    Checking typenum v1.20.1
+    Checking regex-automata v0.4.19
+    Checking http-body-util v0.1.5
+    Checking cpufeatures v0.2.17
+   Compiling crossbeam-utils v0.8.23
+    Checking uuid-simd v0.8.0
+    Checking equivalent v1.0.3
+    Checking num-rational v0.4.2
+    Checking hashbrown v0.17.2
+    Checking block-buffer v0.10.4
+    Checking num v0.4.3
+    Checking crypto-common v0.1.7
+   Compiling vcpkg v0.2.15
+    Checking fraction v0.15.4
+   Compiling pkg-config v0.3.34
+    Checking digest v0.10.7
+    Checking indexmap v2.14.2
+    Checking sha2 v0.10.9
+   Compiling foldhash v0.1.5
+   Compiling allocator-api2 v0.2.22
+   Compiling futures-util v0.3.34
+   Compiling libsqlite3-sys v0.30.1
+   Compiling hashbrown v0.15.5
+   Compiling rustix v1.1.6
+   Compiling crc-catalog v2.5.0
+    Checking fancy-regex v0.16.2
+    Checking regex v1.13.2
+   Compiling tokio v1.54.1
+   Compiling parking v2.2.1
+   Compiling crc v3.4.0
+   Compiling crossbeam-queue v0.3.14
+   Compiling webpki-roots v0.26.11
+   Compiling synstructure v0.14.0
+   Compiling serde_derive_internals v0.30.0
+   Compiling hashlink v0.10.0
+   Compiling event-listener v5.4.2
+   Compiling rand_core v0.6.4
+   Compiling tinyvec v1.13.3
+   Compiling hmac v0.12.1
+   Compiling atoi v2.0.0
+   Compiling spin v0.9.9
+    Checking fastrand v2.5.0
+   Compiling unicode-normalization v0.1.26
+   Compiling unicode-bidi v0.3.18
+   Compiling unicode-properties v0.1.5
+   Compiling flume v0.11.1
+   Compiling hkdf v0.12.4
+   Compiling md-5 v0.10.6
+    Checking ppv-lite86 v0.2.21
+   Compiling stringprep v0.1.5
+   Compiling home v0.5.11
+   Compiling whoami v1.6.1
+   Compiling dotenvy v0.15.7
+   Compiling tracing-attributes v0.1.31
+   Compiling async-stream-impl v0.3.6
+   Compiling hex v0.4.3
+    Checking tempfile v3.27.0
+   Compiling byteorder v1.5.0
+    Checking rand_chacha v0.3.1
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+   Compiling schemars_derive v1.2.3
+   Compiling futures-executor v0.3.34
+    Checking async-stream v0.3.6
+   Compiling heck v0.5.0
+    Checking tracing v0.1.44
+   Compiling rand v0.8.8
+    Checking zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling cfg_aliases v0.2.2
+   Compiling strsim v0.11.1
+    Checking mime v0.3.18
+   Compiling fnv v1.0.7
+   Compiling ident_case v1.0.1
+   Compiling nix v0.30.1
+    Checking serde_path_to_error v0.1.20
+    Checking matchit v0.8.4
+   Compiling tokio-stream v0.1.19
+   Compiling paste v1.0.15
+   Compiling darling_core v0.21.3
+    Checking axum-core v0.5.6
+   Compiling zerovec v0.11.9
+    Checking zerotrie v0.2.5
+    Checking rustls-webpki v0.103.17
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling smallvec v1.16.6
+   Compiling either v1.19.0
+    Checking chrono v0.4.45
+    Checking icu_collections v2.1.1
+    Checking fluent-uri v0.3.2
+    Checking email_address v0.2.10
+    Checking icu_locale_core v2.1.1
+    Checking serde_urlencoded v0.7.1
+    Checking sse-stream v0.2.6
+   Compiling parking_lot v0.12.5
+    Checking futures v0.3.34
+   Compiling futures-intrusive v0.5.0
+    Checking referencing v0.33.0
+   Compiling darling_macro v0.21.3
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking hyper v1.13.0
+    Checking tower v0.5.3
+    Checking tokio-util v0.7.20
+    Checking process-wrap v8.2.2
+    Checking schemars v1.2.3
+    Checking icu_provider v2.1.1
+   Compiling darling v0.21.3
+   Compiling icu_normalizer v2.1.1
+   Compiling icu_properties v2.1.2
+   Compiling rmcp-macros v0.6.4
+    Checking hyper-util v0.1.21
+    Checking tokio-rustls v0.26.6
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+    Checking hyper-rustls v0.27.10
+    Checking axum v0.8.9
+    Checking jsonschema v0.33.0
+    Checking url v2.5.9
+    Checking tower-http v0.6.11
+    Checking sqlx-core v0.8.6
+    Checking reqwest v0.12.28
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Checking rmcp v0.6.4
+    Checking ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking sqlx-postgres v0.8.6
+    Checking sqlx-sqlite v0.8.6
+    Checking ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Checking ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Checking ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+    Checking ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+    Checking ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Checking ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+    Checking ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Checking ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 18.17s
++ cargo +stable doc --locked -p ironweave-server --all-features --no-deps
+   Compiling libc v0.2.191
+    Checking futures-sink v0.3.34
+    Checking schemars v1.2.3
+    Checking futures-util v0.3.34
+    Checking futures-channel v0.3.34
+    Checking flume v0.11.1
+    Checking socket2 v0.6.5
+    Checking mio v1.2.5
+    Checking parking_lot_core v0.9.12
+    Checking getrandom v0.2.17
+    Checking getrandom v0.4.3
+    Checking cpufeatures v0.2.17
+    Checking errno v0.3.15
+   Compiling sha2 v0.10.9
+    Checking rustix v1.1.6
+    Checking uuid v1.26.1
+    Checking ahash v0.8.14
+   Compiling ring v0.17.14
+   Compiling rand_core v0.6.4
+    Checking parking_lot v0.12.5
+   Compiling rand_chacha v0.3.1
+    Checking tokio v1.54.1
+    Checking uuid-simd v0.8.0
+    Checking referencing v0.33.0
+    Checking futures-intrusive v0.5.0
+    Checking rand v0.8.8
+    Checking jsonschema v0.33.0
+    Checking tempfile v3.27.0
+    Checking futures-executor v0.3.34
+    Checking rustls-webpki v0.103.17
+    Checking rustls v0.23.46
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking hyper v1.13.0
+    Checking tokio-stream v0.1.19
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking tower v0.5.3
+    Checking tokio-rustls v0.26.6
+    Checking sqlx-core v0.8.6
+    Checking tower-http v0.6.11
+    Checking ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking hyper-util v0.1.21
+    Checking ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+    Checking ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+    Checking hyper-rustls v0.27.10
+    Checking axum v0.8.9
+    Checking reqwest v0.12.28
+    Checking sqlx-sqlite v0.8.6
+    Checking sqlx-postgres v0.8.6
+    Checking ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Checking ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+ Documenting ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.03s
+   Generated /Users/adis.aljusi/repos/personal/ironweave/target/ci/1.100.0/doc/ironweave_server/index.html

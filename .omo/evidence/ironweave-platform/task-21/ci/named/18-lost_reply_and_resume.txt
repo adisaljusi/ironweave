@@ -1,0 +1,68 @@
+cargo test --locked -p ironweave-server --test remote_runs -- --exact lost_reply_and_resume --nocapture
+   Compiling serde_core v1.0.229
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling uuid v1.26.1
+   Compiling httpdate v1.0.3
+   Compiling flume v0.11.1
+   Compiling mime v0.3.18
+   Compiling matchit v0.8.4
+   Compiling axum-core v0.5.6
+   Compiling uuid-simd v0.8.0
+   Compiling futures-executor v0.3.34
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling serde_path_to_error v0.1.20
+   Compiling smallvec v1.16.6
+   Compiling fluent-uri v0.3.2
+   Compiling ahash v0.8.14
+   Compiling email_address v0.2.10
+   Compiling serde_urlencoded v0.7.1
+   Compiling either v1.19.0
+   Compiling icu_normalizer v2.1.1
+   Compiling parking_lot_core v0.9.12
+   Compiling schemars v1.2.3
+   Compiling parking_lot v0.12.5
+   Compiling idna_adapter v1.2.1
+   Compiling referencing v0.33.0
+   Compiling futures-intrusive v0.5.0
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling hyper v1.13.0
+   Compiling tokio-stream v0.1.19
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling tokio-util v0.7.20
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling jsonschema v0.33.0
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling sqlx-core v0.8.6
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling axum v0.8.9
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling reqwest v0.12.28
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized] target(s) in 9.53s
+     Running tests/remote_runs.rs (target/task21-clean/debug/deps/remote_runs-4ca7d2c4cba8efed)
+
+running 1 test
+run=840baef6-32d8-4b3c-b73c-40d455d05e52 reply lost after commit, restart replayed 7 committed events, one reviewed mutation, final revision=10, snapshot cursor=16
+test lost_reply_and_resume ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.16s
+

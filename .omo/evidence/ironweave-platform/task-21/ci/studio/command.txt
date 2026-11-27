@@ -1,0 +1,2 @@
++ cargo test --locked -p ironweave-server --test studio_api --no-run
+   Compiling ring v0.17.14

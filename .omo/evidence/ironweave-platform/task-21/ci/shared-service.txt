@@ -1,0 +1,30 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling tokio-rustls v0.26.6
+   Compiling sqlx-core v0.8.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized] target(s) in 13.13s
+    Blocking waiting for file lock on build directory
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+    Finished `dev` profile [unoptimized] target(s) in 13.27s
+CREATE SCHEMA
+{"scenario": "cross-client", "invocation": "python3 qa/order-support/run.py --scenario cross-client --evidence .omo/evidence/ironweave-platform/task-21/ci/shared-service", "run": "b9061c7f-2dbb-4494-ad27-ddc80509f281", "status": "completed", "mutations": 1, "postgres": "compose postgres:16-alpine", "sdk": "ironweave-client/example/submit_watch", "server": "ironweave-server serve", "worker": "ironweave-server worker", "cli": "ironweave run approve", "browser": "Chromium 147.0.7727.15"}
+Existing PostgreSQL container before and after run: e481bc9899d34a183ccf7bfdff762a81229b4bd91db269518817717d2c1e9804

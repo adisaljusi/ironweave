@@ -1,0 +1,25 @@
+cargo test --locked -p ironweave-cli --test remote_cli -- --exact invalid_decision --nocapture
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-cli v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-cli)
+    Finished `test` profile [unoptimized] target(s) in 4.65s
+     Running tests/remote_cli.rs (target/task21-clean/debug/deps/remote_cli-c265ee0496375fe6)
+
+running 1 test
+CLI invalid edit: {"error":"invalid_request"}
+CLI corrected edit: {"tenant":"alpha","thread":"cli-13fbb1c1c22c93b9f7480e96a213afde1c228e6de70ba21de610f5c4afdad0a6","run":"6efa7d21-1ffc-4d83-a5ae-0c8c9858ac65","status":"queued","revision":6,"epoch":2}
+CLI replay: {"error":"conflict"}
+
+run=6efa7d21-1ffc-4d83-a5ae-0c8c9858ac65 invalid edit exit=3, pending approval preserved, corrected edit exit=0, replay exit=6, receiver mutations=1; applied snapshot cursor=16, resumed without duplicates
+test invalid_decision ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 8.46s
+

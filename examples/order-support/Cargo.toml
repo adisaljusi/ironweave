@@ -18,3 +18,12 @@ tokio.workspace = true
 ironweave-runtime.workspace = true
 ironweave-sqlite.workspace = true
 sqlx = { workspace = true, features = ["sqlite"] }
+ironweave-eval = { path = "../../crates/ironweave-eval" }
+ironweave-observe = { path = "../../crates/ironweave-observe" }
+ironweave-retrieval = { path = "../../crates/ironweave-retrieval" }
+ironweave-openai = { path = "../../crates/ironweave-openai" }
+ironweave-anthropic = { path = "../../crates/ironweave-anthropic" }
+reqwest.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

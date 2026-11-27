@@ -1,0 +1,15 @@
+cargo test --locked -p ironweave-observe --test trace_export -- --exact nested_trace --nocapture
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Finished `test` profile [unoptimized] target(s) in 0.84s
+     Running tests/trace_export.rs (target/task21-clean/debug/deps/trace_export-c6e388a1c67c4a51)
+
+running 1 test
+model=orders-2026-01 usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=Some(7500) child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=unknown-price usage=Some(Usage { input_tokens: 12, output_tokens: 3 }) cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+model=orders-2026-01 usage=None cost_nanos=None child=f4fd0d0baa1e5cf1 tool=9808ff314a49223d model_ns=5000000 tool_ns=9000000 status=Failed
+test nested_trace ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+

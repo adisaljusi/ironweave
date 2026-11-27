@@ -1,0 +1,22 @@
+Order follow-up crash recovery. Capture names below refer to this directory.
+
+red.txt, green.txt, msrv.txt
+cargo test --locked -p order-support --test follow_up_retry -- --exact follow_up_survives_receiver_commit_before_graph_acknowledgment --nocapture
+cargo +1.85.0 test --locked -p order-support --test follow_up_retry -- --exact follow_up_survives_receiver_commit_before_graph_acknowledgment --nocapture
+The parent prepared an actual v1 receiver table with anonymous row 19. A real graph child exited 73 at the final checkpoint CAS after the receiver had committed. The original implementation produced three receiver rows instead of the expected two after a fresh process resumed. The repaired implementation retained two, consisting of row 19 and one accepted keyed follow-up. The checkpoint advanced. New runs, threads and tenants each delivered independently. A pending unkeyed legacy checkpoint with an anonymous historical delivery stopped for reconciliation, preserved its work and produced zero new deliveries. Identifying the original receiver row then enabled completion without another delivery. Both final invocations ran the named case once and passed.
+
+task-8.txt
+cargo test --locked -p ironweave-sqlite --test order_recovery -- --nocapture
+resume_after_kill and uncertain_effect both passed. The cancelled keyed and unkeyed runs delivered zero follow-ups across two independent restart processes; the original successful order delivered one.
+
+task-21.txt
+cargo test --locked -p order-support --test qualified_flow -- --nocapture
+complete_order and release_boundaries both passed. The completed order produced one follow-up, with one approved change and one lookup.
+
+task-18.txt
+With IRONWEAVE_TEST_POSTGRES_URL set to the project's disposable compose fixture, run cargo test --locked -p ironweave-server --test remote_runs -- --nocapture. The two remote API scenarios cover owner cancellation and a reviewed mutation with one follow-up after restarting the service.
+
+fmt.txt, clippy.txt
+cargo fmt -p order-support -- --check
+cargo +stable clippy --locked -p order-support --all-targets --all-features -- -D warnings
+Both exited zero. Verification uses local, credential-free fixtures.

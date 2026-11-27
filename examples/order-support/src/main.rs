@@ -1,4 +1,4 @@
-mod agent;
+mod live;
 use std::{env, error::Error};
 
 use ironweave::{
@@ -42,16 +42,23 @@ async fn order_status(order: &str) -> Result<ModelResponse, ModelError> {
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn Error>> {
-    if let [mode, path] = env::args_os().skip(1).collect::<Vec<_>>().as_slice() {
-        if mode == "--recovery" {
+    let args: Vec<_> = env::args_os().skip(1).collect();
+    match args.as_slice() {
+        [mode] if mode == "--scripted" => {}
+        [mode] if mode == "--agent" => return order_support::agent::run().await,
+        [mode, path] if mode == "--qualified" => {
+            return order_support::qualification::run(std::path::Path::new(path)).await;
+        }
+        [mode, path] if mode == "--recovery" => {
             return order_support::recovery::demo(std::path::Path::new(path)).await;
         }
-    }
-    if env::args_os().skip(1).eq(["--agent"]) {
-        return agent::run().await;
-    }
-    if !env::args_os().skip(1).eq(["--scripted"]) {
-        return Err("usage: order-support --scripted | --agent | --recovery DIRECTORY".into());
+        [mode, provider, option, model] if mode == "--live" && option == "--model" => {
+            return live::smoke(
+                provider.to_str().ok_or("invalid provider")?,
+                model.to_str().ok_or("invalid model")?,
+            ).await;
+        }
+        _ => return Err("usage: order-support --scripted | --agent | --recovery DIRECTORY | --qualified NEW_DIRECTORY | --live openai|anthropic --model MODEL_ID".into()),
     }
     let response = order_status("A-104").await?;
     println!("Model: {}", response.model.as_str());

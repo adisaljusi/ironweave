@@ -1,8 +1,12 @@
 //! Independent order service fixture. Its ledger never shares a transaction with a checkpoint.
+//! Pre-key follow-ups retain their row IDs and a NULL operation key. When an older
+//! checkpoint has a pending follow-up and such rows exist, delivery pauses for
+//! reconciliation. If an operator identifies the accepted row independently, it
+//! can be assigned the JSON key [tenant, thread, run, "follow_up"] before resume.
 use ironweave_runtime::{EffectReceiver, Intent, ReceiverReply, RecoveryError, StoreResult};
 use serde_json::{Value, json};
 use sqlx::{
-    SqlitePool,
+    Executor, SqlitePool,
     sqlite::{SqliteConnectOptions, SqlitePoolOptions},
 };
 use std::path::Path;
@@ -42,12 +46,29 @@ impl OrderReceiver {
             )
             .await
             .map_err(storage)?;
-        sqlx::raw_sql("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, version INTEGER NOT NULL,note TEXT);
+        let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(storage)?;
+        tx.execute(sqlx::raw_sql("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, version INTEGER NOT NULL,note TEXT);
             INSERT OR IGNORE INTO orders VALUES ('A-104',1,NULL);
             CREATE TABLE IF NOT EXISTS attempts (operation_key TEXT);
             CREATE TABLE IF NOT EXISTS mutations (version INTEGER PRIMARY KEY,operation_key TEXT UNIQUE,note TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS reads (id INTEGER PRIMARY KEY);
-            CREATE TABLE IF NOT EXISTS followups (id INTEGER PRIMARY KEY);").execute(&pool).await.map_err(storage)?;
+            CREATE TABLE IF NOT EXISTS followups (id INTEGER PRIMARY KEY, operation_key TEXT);")).await.map_err(storage)?;
+        let has_key: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM pragma_table_info('followups') WHERE name='operation_key')"
+        ).fetch_one(&mut *tx).await.map_err(storage)?;
+        if !has_key {
+            sqlx::query("ALTER TABLE followups ADD COLUMN operation_key TEXT")
+                .execute(&mut *tx)
+                .await
+                .map_err(storage)?;
+        }
+        sqlx::query(
+            "CREATE UNIQUE INDEX IF NOT EXISTS followups_by_operation ON followups(operation_key)",
+        )
+        .execute(&mut *tx)
+        .await
+        .map_err(storage)?;
+        tx.commit().await.map_err(storage)?;
         Ok(Self { pool, keyed })
     }
     pub async fn lookup(&self) -> StoreResult<Value> {
@@ -64,11 +85,37 @@ impl OrderReceiver {
             .map_err(storage)?;
         u64::try_from(n).map_err(|e| RecoveryError::Storage(Box::new(e)))
     }
-    pub async fn follow_up(&self) -> StoreResult<()> {
-        sqlx::query("INSERT INTO followups DEFAULT VALUES")
-            .execute(&self.pool)
+    pub(super) async fn follow_up(&self, key: &str, scheduled_with_key: bool) -> StoreResult<()> {
+        let mut tx = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(storage)?;
+        if !scheduled_with_key {
+            // Anonymous historical deliveries cannot be correlated with a pending legacy node.
+            let ambiguous: bool = sqlx::query_scalar(
+                "SELECT EXISTS(SELECT 1 FROM followups WHERE operation_key IS NULL)
+                 AND NOT EXISTS(SELECT 1 FROM followups WHERE operation_key=?)",
+            )
+            .bind(key)
+            .fetch_one(&mut *tx)
+            .await
+            .map_err(storage)?;
+            if ambiguous {
+                return Err(RecoveryError::Receiver(
+                    "pending legacy follow-up requires reconciliation with anonymous deliveries"
+                        .into(),
+                ));
+            }
+        }
+        sqlx::query(
+            "INSERT INTO followups(operation_key) VALUES (?) ON CONFLICT(operation_key) DO NOTHING",
+        )
+        .bind(key)
+        .execute(&mut *tx)
+        .await
+        .map_err(storage)?;
+        tx.commit().await.map_err(storage)?;
         Ok(())
     }
     pub async fn audit(&self) -> StoreResult<Ledger> {

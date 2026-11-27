@@ -16,3 +16,5 @@ Let an operator inspect a run through a local collector or optional OTLP exporte
 ## Comments
 
 Verified through the public interface. [Task 14 evidence](../../../.omo/evidence/ironweave-platform/task-14/)
+
+[Implementation commit ae3c278](https://github.com/adisaljusi/ironweave/commit/ae3c2789ded6344ec5229e61acc5fe7a8c809a57)

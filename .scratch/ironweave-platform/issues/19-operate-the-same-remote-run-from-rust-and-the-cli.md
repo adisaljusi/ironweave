@@ -16,3 +16,5 @@ Let a Rust application and an operator share a durable run through the remote cl
 ## Comments
 
 Verified through the public interface. [Task 19 evidence](../../../.omo/evidence/ironweave-platform/task-19/)
+
+[Implementation commit 04caf75](https://github.com/adisaljusi/ironweave/commit/04caf75599f4a7290ecc79ce70f6e840b2d3a144)

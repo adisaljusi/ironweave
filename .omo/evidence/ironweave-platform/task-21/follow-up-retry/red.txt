@@ -1,0 +1,29 @@
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.50s
+     Running tests/follow_up_retry.rs (target/debug/deps/follow_up_retry-ce2d9f6d7e45024d)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test follow_up_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+
+thread 'follow_up_survives_receiver_commit_before_graph_acknowledgment' (97215471) panicked at examples/order-support/tests/follow_up_retry.rs:66:5:
+assertion `left == right` failed
+  left: 3
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test follow_up_survives_receiver_commit_before_graph_acknowledgment ... FAILED
+
+failures:
+
+failures:
+    follow_up_survives_receiver_commit_before_graph_acknowledgment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p order-support --test follow_up_retry`

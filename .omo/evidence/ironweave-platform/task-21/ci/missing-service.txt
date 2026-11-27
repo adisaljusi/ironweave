@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/adis.aljusi/repos/personal/ironweave/qa/order-support/run.py", line 167, in <module>
+    main()
+    ~~~~^^
+  File "/Users/adis.aljusi/repos/personal/ironweave/qa/order-support/run.py", line 158, in main
+    result = qualify(evidence, Path(temp), stack)
+  File "/Users/adis.aljusi/repos/personal/ironweave/qa/order-support/run.py", line 89, in qualify
+    raise RuntimeError("Start the test database with: docker compose up -d --wait postgres")
+RuntimeError: Start the test database with: docker compose up -d --wait postgres

@@ -1,0 +1,10 @@
+cargo test --locked -p ironweave-sqlite --test memory -- --exact isolated_memory --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.22s
+     Running tests/memory.rs (target/task21-clean/debug/deps/memory-a90724fa771f82e2)
+
+running 1 test
+subject and tenant misses, JSON null preserved, stale A rejected, A revisions and B intact, delivery retained
+test isolated_memory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+

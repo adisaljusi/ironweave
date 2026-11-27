@@ -1,0 +1,18 @@
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.44s
+     Running tests/follow_up_retry.rs (target/debug/deps/follow_up_retry-ce2d9f6d7e45024d)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test follow_up_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+Legacy row retained; crash exit 73 after receiver commit; fresh process acknowledged one follow-up; distinct run, thread and tenant each delivered once; ambiguous legacy checkpoint requires reconciliation.
+test follow_up_survives_receiver_commit_before_graph_acknowledgment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.10s
+

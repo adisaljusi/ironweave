@@ -1,0 +1,16 @@
+cargo test --locked -p ironweave-anthropic --test messages_wire -- --exact unsupported_or_truncated --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.16s
+     Running tests/messages_wire.rs (target/task21-clean/debug/deps/messages_wire-d8121e65724db745)
+
+running 1 test
+Unsupported image and schema requests returned typed capability failures.
+One call fragment, terminal stream ended before message_stop, zero completions.
+One call fragment, terminal message ended with an incomplete content block, zero completions.
+One call fragment, terminal malformed tool input JSON, zero completions.
+One call fragment, terminal malformed SSE event JSON, zero completions.
+Empty-content HTTP 200 refusal is distinct from malformed response JSON.
+The final streaming refusal equals the buffered refusal.
+test unsupported_or_truncated ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+

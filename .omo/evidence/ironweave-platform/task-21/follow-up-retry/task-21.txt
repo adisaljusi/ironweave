@@ -1,0 +1,26 @@
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.84s
+     Running tests/qualified_flow.rs (target/debug/deps/qualified_flow-7e5f34a63d4679df)
+
+running 3 tests
+test post_write_worker ... ignored, the release-boundaries test starts this process and observes its exit
+openai: Error: "missing OPENAI_API_KEY; live smoke was not run"
+
+anthropic: Error: "missing ANTHROPIC_API_KEY; live smoke was not run"
+
+
+running 1 test
+Order "A-104": "processing"
+Policy "delivery" / "bytes-40-95": "Delivery note changes require approval before dispatch."
+Fixture approving change_delivery_note at revision 5: {"note":"leave at front desk","order":"A-104"}
+Receiver Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+Trace b0da384e68b0fb607ea061870e3787ed span 4b774a5b1a7d9f40
+Experiment qualified-order dataset revision 1: Scored { score: Score(100) }
+
+post-write child exit 73, foreign current and historic checkpoints missing, recovery ledger Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+model calls after original, repeated, changed tool schema: 1, 1, 2
+test release_boundaries ... ok
+test complete_order ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.44s
+

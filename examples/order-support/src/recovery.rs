@@ -7,6 +7,12 @@ use serde_json::{Value, json};
 use std::{path::Path, sync::Arc};
 
 pub const CALL: &str = "change-1";
+const FOLLOW_UP: &str = "follow_up";
+const FOLLOW_UP_KEY: &str = "follow_up_operation_key";
+
+fn follow_up_key(owner: &ThreadKey, run: &str) -> String {
+    json!([owner.tenant, owner.thread, run, FOLLOW_UP]).to_string()
+}
 pub fn graph_version() -> GraphVersion {
     GraphVersion::new("orders/1", "order-state/1")
 }
@@ -46,7 +52,7 @@ pub fn observed_workflow<S: CheckpointStore + 'static, R: EffectReceiver + 'stat
 ) -> Result<Graph<Value>, GraphError> {
     let version = graph_version();
     let mut graph = GraphBuilder::new(version.graph, version.schema);
-    if let Some(sink) = sink {
+    if let Some(sink) = sink.clone() {
         graph.diagnostics(sink);
     }
     let reads = orders.clone();
@@ -55,6 +61,7 @@ pub fn observed_workflow<S: CheckpointStore + 'static, R: EffectReceiver + 'stat
         let key = ctx.checkpoint;
         let orders = reads.clone();
         let store = lookup_store.clone();
+        let diagnostics = sink.clone();
         async move {
             let key = key
                 .ok_or_else(|| RunError::Node("order change requires durable execution".into()))?;
@@ -72,7 +79,19 @@ pub fn observed_workflow<S: CheckpointStore + 'static, R: EffectReceiver + 'stat
                     read
                 }
             };
+            let policy = crate::agent::policy(
+                crate::agent::POLICY_QUERY,
+                RunIdentity {
+                    run: format!("{}-policy", ctx.identity.run),
+                    thread: ctx.identity.thread,
+                    parent: Some(ctx.identity.run),
+                },
+                diagnostics,
+            )
+            .await
+            .map_err(|e| RunError::Node(e.to_string()))?;
             let mut output = NodeOutput::route(["review"]);
+            output.writes.insert("policy".into(), json!(policy));
             output.writes.insert("order".into(), read);
             Ok(output)
         }
@@ -131,19 +150,30 @@ pub fn observed_workflow<S: CheckpointStore + 'static, R: EffectReceiver + 'stat
             )
             .await
             .map_err(node_error)?;
-            Ok(NodeOutput::route([
-                if matches!(cp.effects.get(CALL), Some(Effect::Receipt { .. })) {
-                    "follow_up"
-                } else {
-                    "change"
-                },
-            ]))
+            if matches!(cp.effects.get(CALL), Some(Effect::Receipt { .. })) {
+                let mut output = NodeOutput::route([FOLLOW_UP]);
+                output.writes.insert(
+                    FOLLOW_UP_KEY.into(),
+                    Value::String(follow_up_key(&key, &ctx.identity.run)),
+                );
+                Ok(output)
+            } else {
+                Ok(NodeOutput::route(["change"]))
+            }
         }
     })?;
-    graph.node("follow_up", [], move |_| {
+    graph.node(FOLLOW_UP, [], move |ctx| {
         let orders = orders.clone();
         async move {
-            orders.follow_up().await.map_err(node_error)?;
+            let owner = ctx
+                .checkpoint
+                .ok_or_else(|| RunError::Node("follow-up requires durable execution".into()))?;
+            let key = follow_up_key(&owner, &ctx.identity.run);
+            let scheduled = ctx.state.get(FOLLOW_UP_KEY).and_then(Value::as_str) == Some(&key);
+            orders
+                .follow_up(&key, scheduled)
+                .await
+                .map_err(node_error)?;
             Ok(NodeOutput::route([]))
         }
     })?;

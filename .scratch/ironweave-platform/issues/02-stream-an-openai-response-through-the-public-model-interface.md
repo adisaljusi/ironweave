@@ -17,3 +17,5 @@ Let a caller invoke or stream OpenAI Responses using the same model request. Han
 ## Comments
 
 Verified through the public interface. [Task 2 evidence](../../../.omo/evidence/ironweave-platform/task-2/)
+
+[Implementation commit e69be28](https://github.com/adisaljusi/ironweave/commit/e69be284774f0ce22d5d7688d749201ab00ea0e5)

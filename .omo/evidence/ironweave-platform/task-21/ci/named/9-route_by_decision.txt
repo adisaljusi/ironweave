@@ -1,0 +1,12 @@
+cargo test --locked -p ironweave --test policy -- --exact route_by_decision --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.56s
+     Running tests/policy.rs (target/task21-clean/debug/deps/policy-f06dd01431fef7c0)
+
+running 1 test
+one summary of redacted old context, two agent calls, one lookup; fresh run restored edit and lookup; hook order ["a.run.enter", "b.run.enter", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "a.tool.enter", "b.tool.enter", "b.tool.exit", "a.tool.exit", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "b.run.ok", "a.run.ok"]
+classifier selected B, observed one classifier and one B generation
+test route_by_decision ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+

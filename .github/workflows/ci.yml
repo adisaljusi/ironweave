@@ -1,4 +1,4 @@
-name: Rust CI
+name: Platform qualification
 
 on:
   push:
@@ -7,6 +7,16 @@ on:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  IRONWEAVE_TEST_POSTGRES_URL: postgres://ironweave:ironweave@127.0.0.1:55432/ironweave_test
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  CARGO_INCREMENTAL: "0"
 
 jobs:
   workspace:
@@ -17,11 +27,7 @@ jobs:
         toolchain: [stable, "1.85.0"]
     env:
       RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
-      IRONWEAVE_TEST_POSTGRES_URL: postgres://ironweave:ironweave@127.0.0.1:55432/ironweave_test
       RUSTDOCFLAGS: -D warnings
-    defaults:
-      run:
-        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,33 +36,70 @@ jobs:
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy
           rustc --version
+          echo "IRONWEAVE_QA_LOG_DIR=$RUNNER_TEMP/qualification" >> "$GITHUB_ENV"
       - name: Check formatting and lints
         run: |
           cargo fmt --all -- --check
           cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
       - name: Start disposable PostgreSQL
         run: docker compose up -d --wait postgres
-      - name: Build and test the workspace
+      - name: Build and test defaults and combined features
         run: |
-          cargo build --locked --workspace --all-features
+          cargo build --locked --workspace
           cargo test --locked --workspace
+          cargo build --locked --workspace --all-features
           cargo test --locked --workspace --all-features
           cargo doc --locked --workspace --all-features --no-deps
-      - name: Test the minimal SDK
+      - name: Check each minimal package and advertised feature
+        run: bash qa/ci/member-features.sh
+      - name: Check minimal SDK dependency boundary
         run: |
-          cargo build --locked -p ironweave --no-default-features
-          cargo test --locked -p ironweave --no-default-features
           cargo tree --locked -p ironweave --no-default-features --target all \
             -e normal,build,features --prefix none | tee "$RUNNER_TEMP/sdk-tree"
           if grep -E '^(reqwest|hyper|ureq|sqlx|diesel|rusqlite|libsqlite3-sys|postgres|tokio-postgres|opentelemetry-otlp)([ -])' "$RUNNER_TEMP/sdk-tree"; then
             echo "The minimal SDK includes an HTTP client, SQL driver or telemetry exporter." >&2
             exit 1
           fi
-      - name: Verify each consumer contract executes
+      - name: Verify all 42 named qualification cases execute
+        run: bash qa/ci/named-cases.sh
+      - name: Stop disposable PostgreSQL
+        if: always()
+        run: docker compose --profile test down
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: qualification-${{ matrix.toolchain }}
+          path: ${{ runner.temp }}/qualification/
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare Studio and service binaries
         run: |
-          for scenario in customer_invokes_model unsupported_input; do
-            cargo test --locked -p ironweave --test consumer -- --exact "$scenario" --nocapture \
-              | tee "$RUNNER_TEMP/$scenario"
-            grep -Fx "test $scenario ... ok" "$RUNNER_TEMP/$scenario"
-            grep -F 'test result: ok. 1 passed; 0 failed; 0 ignored;' "$RUNNER_TEMP/$scenario"
-          done
+          rustup default stable
+          cargo build --locked -p ironweave-server -p ironweave-cli
+          cargo test --locked -p ironweave-server --test studio_api --no-run
+          npm --prefix studio ci
+          (cd studio && npx playwright install --with-deps chromium)
+      - name: Start disposable PostgreSQL
+        run: docker compose up -d --wait postgres
+      - name: Operate Studio in Chromium
+        working-directory: studio
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/studio/report.json
+        run: npx playwright test --project chromium --output "$RUNNER_TEMP/studio/results"
+      - name: Submit by SDK, inspect in Studio, approve by CLI
+        run: python3 qa/order-support/run.py --scenario cross-client --evidence "$RUNNER_TEMP/cross-client"
+      - name: Stop disposable PostgreSQL
+        if: always()
+        run: docker compose --profile test down
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: chromium-and-cross-client
+          path: |
+            ${{ runner.temp }}/studio/
+            ${{ runner.temp }}/cross-client/

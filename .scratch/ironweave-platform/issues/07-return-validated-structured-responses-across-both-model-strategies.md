@@ -16,3 +16,5 @@ Let a caller require provider-native structured output or choose a tool-based fa
 ## Comments
 
 Verified through the public interface. [Task 7 evidence](../../../.omo/evidence/ironweave-platform/task-7/)
+
+[Implementation commit 5054458](https://github.com/adisaljusi/ironweave/commit/50544589463b19c716b6a8b571f047ebbead57db)

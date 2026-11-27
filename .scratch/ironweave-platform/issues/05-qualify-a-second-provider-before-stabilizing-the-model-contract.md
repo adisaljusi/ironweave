@@ -16,3 +16,5 @@ Let an application use Anthropic Messages through the model contract already exe
 ## Comments
 
 Verified through the public interface. [Task 5 evidence](../../../.omo/evidence/ironweave-platform/task-5/)
+
+[Implementation commit 5e726cb](https://github.com/adisaljusi/ironweave/commit/5e726cb1c0629d8d5189df3414e5fa4a561f4692)

@@ -16,3 +16,5 @@ Let a caller bind variables and ordered history into a prompt, invoke or stream 
 ## Comments
 
 Verified through the public interface. [Task 4 evidence](../../../.omo/evidence/ironweave-platform/task-4/)
+
+[Implementation commit c216a7b](https://github.com/adisaljusi/ironweave/commit/c216a7b967e509840e4d7015216dc3d4b50103fb)

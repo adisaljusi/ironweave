@@ -1,0 +1,33 @@
+cargo test --locked -p ironweave-postgres --test leased_runs -- --exact stale_fence --nocapture
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Finished `test` profile [unoptimized] target(s) in 9.06s
+     Running tests/leased_runs.rs (target/task21-clean/debug/deps/leased_runs-fd3797bd2727dd42)
+
+running 1 test
+spawned worker stale pid 67557
+
+running 1 test
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.12s
+
+spawned worker hold pid 67559
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 67562
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+recovered status Paused, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [None], notes: ["parcel desk"] }
+test stale_fence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.83s
+

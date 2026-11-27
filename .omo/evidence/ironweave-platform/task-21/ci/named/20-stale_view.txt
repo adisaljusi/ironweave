@@ -1,0 +1,12 @@
+cargo test --locked -p ironweave-server --test studio_api -- --exact stale_view --nocapture
+    Finished `test` profile [unoptimized] target(s) in 1.21s
+     Running tests/studio_api.rs (target/task21-clean/debug/deps/studio_api-4f148c43c5b0748e)
+
+running 1 test
+authorized tenant B: /v1/runs/73a2d89a-52a2-4313-9291-bf39f0e4d942/graph => 404 {"error":"not_found"}; /v1/runs/b278c454-ad92-421f-9595-b998e2624911/graph => 404 {"error":"not_found"}
+authorized tenant B: /v1/experiments/compare?baseline=baseline&candidate=candidate => 404 {"error":"not_found"}; /v1/experiments/compare?baseline=b278c454-ad92-421f-9595-b998e2624911&candidate=358e41f5-eff1-4ac5-9b3d-f19141a15a84 => 404 {"error":"not_found"}
+stale approval = 409; independent receiver mutations = 1
+test stale_view ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.71s
+

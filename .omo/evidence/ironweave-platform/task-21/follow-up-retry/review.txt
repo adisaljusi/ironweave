@@ -1,0 +1,16 @@
+Task 21 preflight closure
+
+HIGH closed — duplicate follow-up after worker loss. Reviewed examples/order-support/src/recovery.rs and recovery/receiver.rs. The graph persists the tenant/thread/run/follow-up key with its scheduling decision. A unique receiver index and transactional insertion deduplicate retries. Concurrent database opens serialize the schema migration. Existing anonymous rows survive the upgrade. A pending legacy node with an ambiguous anonymous delivery stops and reports reconciliation.
+
+Independently ran the following command on the final fixture.
+cargo test --locked -p order-support --test follow_up_retry -- --exact follow_up_survives_receiver_commit_before_graph_acknowledgment --nocapture
+Exit 0. One selected scenario passed. Its child exited 73 after the receiver committed and before the final checkpoint. A new child finished the same run with the same ledger count. Separate runs, threads and tenants produced separate deliveries. The physical legacy table retained row 19. An ambiguous pending legacy checkpoint produced zero further deliveries, then completed after the fixture identified its old row. Adjacent red.txt records the original extra row. See examples/order-support/tests/follow_up_retry.rs for the process and ledger assertions.
+
+MEDIUM closed — shared database lifecycle. In qa/order-support/run.py:85 the only Compose operations are ps and exec. Each run registers cleanup for its UUID-named schema and its own subprocesses. Inspected ../ci/missing-service.txt and ../ci/missing-service/result.json, which record a failure with startup instructions. Inspected ../ci/shared-service.txt and its result and ledger. The same container ID remained running after a completed cross-client run with one mutation. The source removes the shared lifecycle action in concurrent runs. The recorded service checks were separate runs.
+
+Skill perspectives: programming and remove-ai-slops checked. The receiver assertions distinguish duplicate, suppressed and ambiguous delivery using an independent database. No violations found in the scoped fixes.
+
+CRITICAL none. HIGH none open. MEDIUM none open. LOW none.
+codeQualityStatus CLEAR
+recommendation APPROVE
+blockers none for these two findings

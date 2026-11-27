@@ -1,0 +1,7 @@
++ bash -n qa/ci/named-cases.sh
++ bash -n qa/ci/member-features.sh
++ /Users/adis.aljusi/go/bin/actionlint -version
+v1.7.12
+installed by building from source
+built with go1.26.4 compiler for darwin/arm64
++ /Users/adis.aljusi/go/bin/actionlint .github/workflows/ci.yml

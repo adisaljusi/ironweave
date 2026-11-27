@@ -1,0 +1,46 @@
+ironweave::consumer::customer_invokes_model
+ironweave::consumer::unsupported_input
+ironweave-openai::responses_wire::ordered_response
+ironweave-openai::responses_wire::broken_stream
+ironweave-runtime::graph_execution::parallel_join
+ironweave-runtime::graph_execution::conflict_and_cancel
+ironweave::composition::ordered_batch
+ironweave::composition::invalid_binding
+ironweave-anthropic::messages_wire::two_protocols
+ironweave-anthropic::messages_wire::unsupported_or_truncated
+ironweave::order_agent::interleaved_tools
+ironweave::order_agent::invalid_or_incomplete
+ironweave::structured::both_strategies
+ironweave::structured::refusal_or_exhaustion
+ironweave-sqlite::order_recovery::resume_after_kill
+ironweave-sqlite::order_recovery::uncertain_effect
+ironweave::policy::route_by_decision
+ironweave::policy::blocked_dispatch
+ironweave-sqlite::memory::separate_history
+ironweave-sqlite::memory::isolated_memory
+ironweave-retrieval::cited_answers::cited_answers
+ironweave-retrieval::cited_answers::empty_evidence
+ironweave-mcp::mcp_flow::elicited_result
+ironweave-mcp::mcp_flow::untrusted_result
+ironweave::delegation::specialist_handoff
+ironweave::delegation::restricted_child
+ironweave-observe::trace_export::nested_trace
+ironweave-observe::trace_export::failed_export
+ironweave::model_cache::same_request
+ironweave::model_cache::changed_scope
+ironweave-postgres::leased_runs::worker_takeover
+ironweave-postgres::leased_runs::stale_fence
+ironweave-eval::experiment::regression_detected
+ironweave-eval::experiment::evaluation_failure
+ironweave-server::remote_runs::lost_reply_and_resume
+ironweave-server::remote_runs::cross_tenant_denied
+ironweave-cli::remote_cli::sdk_then_cli
+ironweave-cli::remote_cli::invalid_decision
+ironweave-server::studio_api::inspect_pending
+ironweave-server::studio_api::stale_view
+order-support::qualified_flow::complete_order
+order-support::qualified_flow::release_boundaries
+42/42 exact (package, target, scenario) tuples match the plan and test sources.
+README.md relative file links resolve.
+docs/support-matrix.md relative file links resolve.
+All 16 capability row IDs appear once, in source order.

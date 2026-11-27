@@ -1,0 +1,10 @@
+cargo test --locked -p ironweave-eval --test experiment -- --exact evaluation_failure --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.36s
+     Running tests/experiment.rs (target/task21-clean/debug/deps/experiment-21e54ff0b474b9eb)
+
+running 1 test
+historic revision=1 examples=2 delivery score=Scored { score: Score(100) }; new revision=2 evaluator=Version { name: "reference-judge/fixture", version: "1" } results={"order-delivery":{"output":{"citation":{"chunk_id":"bytes-40-95","source_id":"delivery"},"quote":"Delivery note changes require approval before dispatch."},"assessment":{"status":"evaluator_error","reason":"provider rate limit reached"}},"order-return":{"output":{"citation":{"chunk_id":"bytes-60-98","source_id":"returns"},"quote":"Return labels expire after seven days."},"assessment":{"status":"scored","score":100}},"unreviewed":{"output":{"citation":{"chunk_id":"bytes-0-59","source_id":"returns"},"quote":"Unopened parcels qualify for a refund within fourteen days."},"assessment":{"status":"incomplete","reason":"missing reference"}}}
+test evaluation_failure ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+

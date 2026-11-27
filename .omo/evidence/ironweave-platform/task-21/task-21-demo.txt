@@ -1,0 +1,19 @@
++zsh:10> cargo run --locked -p order-support -- --qualified /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmp.Z41OnjcLTs
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running `target/debug/order-support --qualified /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmp.Z41OnjcLTs`
+Order "A-104": "processing"
+Policy "delivery" / "bytes-40-95": "Delivery note changes require approval before dispatch."
+Fixture approving change_delivery_note at revision 5: {"note":"leave at front desk","order":"A-104"}
+Receiver Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+Trace b0da384e68b0fb607ea061870e3787ed span 4b774a5b1a7d9f40
+Experiment qualified-order dataset revision 1: Scored { score: Score(100) }
++zsh:10> cargo run --locked -p order-support -- --scripted
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running `target/debug/order-support --scripted`
+Model: scripted-order-status
+Order A-104 is processing.
++zsh:10> cargo run --locked -p order-support -- --agent
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running `target/debug/order-support --agent`
+Order A-104 is processing.
+Completed 2 model calls

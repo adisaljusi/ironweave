@@ -18,3 +18,5 @@ Let a reviewer inspect a tenant-owned graph, trace, step history, stream lag, th
 ## Comments
 
 Verified through the public interface. [Task 20 evidence](../../../.omo/evidence/ironweave-platform/task-20/)
+
+[Implementation commit 1aecc80](https://github.com/adisaljusi/ironweave/commit/1aecc8007876a1208d9fc3226ea4946cef69ff46)

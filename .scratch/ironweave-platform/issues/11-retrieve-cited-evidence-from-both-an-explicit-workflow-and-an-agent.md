@@ -16,3 +16,5 @@ Let the fixed workflow, agent tool and query-rewrite workflow retrieve policy pa
 ## Comments
 
 Verified through the public interface. [Task 11 evidence](../../../.omo/evidence/ironweave-platform/task-11/)
+
+[Implementation commit 06ede90](https://github.com/adisaljusi/ironweave/commit/06ede908573a5abcc6baa96f36e78857693344b3)

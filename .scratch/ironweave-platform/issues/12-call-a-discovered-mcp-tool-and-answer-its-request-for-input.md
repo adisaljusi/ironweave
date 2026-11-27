@@ -16,3 +16,5 @@ Let a caller discover and invoke an MCP tool over stdio or Streamable HTTP, insp
 ## Comments
 
 Verified through the public interface. [Task 12 evidence](../../../.omo/evidence/ironweave-platform/task-12/)
+
+[Implementation commit 553f90b](https://github.com/adisaljusi/ironweave/commit/553f90b40fb73bc538549a6a6e174e44a62b5959)

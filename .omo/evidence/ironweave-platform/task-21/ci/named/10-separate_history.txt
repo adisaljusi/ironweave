@@ -1,0 +1,11 @@
+cargo test --locked -p ironweave-sqlite --test memory -- --exact separate_history --nocapture
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Finished `test` profile [unoptimized] target(s) in 0.62s
+     Running tests/memory.rs (target/task21-clean/debug/deps/memory-a90724fa771f82e2)
+
+running 1 test
+reopened SQLite per turn: A1=2 messages, B1=2 with recalled delivery, A2=4 with original history
+test separate_history ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s
+

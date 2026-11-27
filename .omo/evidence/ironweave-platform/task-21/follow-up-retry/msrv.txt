@@ -1,0 +1,43 @@
+   Compiling referencing v0.33.0
+   Compiling futures-channel v0.3.34
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling hyper v1.13.0
+   Compiling tokio-rustls v0.26.6
+   Compiling tower v0.5.3
+   Compiling futures-intrusive v0.5.0
+   Compiling sqlx-core v0.8.6
+   Compiling tower-http v0.6.11
+   Compiling jsonschema v0.33.0
+   Compiling hyper-util v0.1.21
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling hyper-rustls v0.27.10
+   Compiling sqlx-sqlite v0.8.6
+   Compiling reqwest v0.12.28
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.06s
+     Running tests/follow_up_retry.rs (target/debug/deps/follow_up_retry-f08d2cb4eca5b70a)
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test follow_up_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+Legacy row retained; crash exit 73 after receiver commit; fresh process acknowledged one follow-up; distinct run, thread and tenant each delivered once; ambiguous legacy checkpoint requires reconciliation.
+test follow_up_survives_receiver_commit_before_graph_acknowledgment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.10s
+

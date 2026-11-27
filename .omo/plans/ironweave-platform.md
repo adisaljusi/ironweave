@@ -303,7 +303,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Browser QA: from `studio/` run `npm ci` and `npx playwright test tests/review.spec.ts --project=chromium --trace on`. Include the cross-surface browser fixture, keyboard approval and a 390px viewport; retain the report and screenshots under `E/task-20-browser/`.
   - Commit: Y | `feat(studio): inspect and review a durable run in Studio`
 
-- [ ] 21. Qualify the full order-support workflow and publish the capability matrix
+- [x] 21. Qualify the full order-support workflow and publish the capability matrix
   - Recommended task executor category: unspecified-high — Reconciles every capability claim with executable cross-surface evidence.
   - Closes: GAP-1, GAP-2, GAP-3, GAP-4, GAP-5, GAP-6. Wave 9. Blocked by: 4, 7, 9, 11, 12, 13, 15, 17, 19, 20. Blocks: F1–F4.
   - References: L rows 1–16; A § Contracts; G § Proposed responsibilities; S § Workspace; T. Write paths: `docs/support-matrix.md`, `README.md`, `examples/order-support`, `qa/order-support`, `.github/workflows/ci.yml`.

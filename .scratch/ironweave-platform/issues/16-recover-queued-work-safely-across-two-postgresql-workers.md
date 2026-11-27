@@ -16,3 +16,5 @@ Let another worker take over abandoned PostgreSQL work using a lease. Check both
 ## Comments
 
 Verified through the public interface. [Task 16 evidence](../../../.omo/evidence/ironweave-platform/task-16/)
+
+[Implementation commit b6b4bdd](https://github.com/adisaljusi/ironweave/commit/b6b4bddd0b8378e61d2d579f98fe35403d71af63)

@@ -16,3 +16,5 @@ Let a workflow author route committed state through sequential or parallel nodes
 ## Comments
 
 Verified through the public interface. [Task 3 evidence](../../../.omo/evidence/ironweave-platform/task-3/)
+
+[Implementation commit b8bb77e](https://github.com/adisaljusi/ironweave/commit/b8bb77e167fda110e072f2205c3d09beac8b19b9)

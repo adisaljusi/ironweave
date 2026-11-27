@@ -1,0 +1,16 @@
+$ submit_watch qa-2e8bd61ef0214072aabe6e54112c6939
+{"tenant":"alpha","thread":"309f56a7-eb2d-4118-81f7-a74745fccb9b","run":"419e42fe-e52a-40e5-b3cc-f020cd6fdfaa","status":"queued","revision":1,"epoch":0}
+$ ironweave run status 419e42fe-e52a-40e5-b3cc-f020cd6fdfaa
+{"epoch":1,"interrupt":{"call":{"arguments":{"note":"leave at front desk","order":"A-104"},"id":"change-1","resource_version":1,"tool":"change_delivery_note"},"interrupt":"review-order","owner":{"tenant":"alpha","thread":"309f56a7-eb2d-4118-81f7-a74745fccb9b"},"revision":5,"run":"419e42fe-e52a-40e5-b3cc-f020cd6fdfaa"},"revision":5,"run":"419e42fe-e52a-40e5-b3cc-f020cd6fdfaa","status":"paused","tenant":"alpha","thread":"309f56a7-eb2d-4118-81f7-a74745fccb9b"}
+exit 0
+Studio observed 419e42fe-e52a-40e5-b3cc-f020cd6fdfaa paused {"note":"leave at front desk","order":"A-104"} at 390px after reconnect
+$ ironweave run approve 419e42fe-e52a-40e5-b3cc-f020cd6fdfaa --interrupt review-order --revision 5
+{"tenant":"alpha","thread":"309f56a7-eb2d-4118-81f7-a74745fccb9b","run":"419e42fe-e52a-40e5-b3cc-f020cd6fdfaa","status":"queued","revision":6,"epoch":2}
+exit 0
+$ ironweave run status 419e42fe-e52a-40e5-b3cc-f020cd6fdfaa
+{"epoch":3,"interrupt":null,"revision":10,"run":"419e42fe-e52a-40e5-b3cc-f020cd6fdfaa","status":"completed","tenant":"alpha","thread":"309f56a7-eb2d-4118-81f7-a74745fccb9b"}
+exit 0
+SDK terminal response
+{"tenant":"alpha","thread":"309f56a7-eb2d-4118-81f7-a74745fccb9b","run":"419e42fe-e52a-40e5-b3cc-f020cd6fdfaa","status":"completed","revision":10,"epoch":3}
+
+exit 0

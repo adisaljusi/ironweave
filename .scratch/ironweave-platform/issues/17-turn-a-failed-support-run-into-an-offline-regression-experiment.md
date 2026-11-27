@@ -16,3 +16,5 @@ Let an operator score sampled runs without delaying completion, promote a redact
 ## Comments
 
 Verified through the public interface. [Task 17 evidence](../../../.omo/evidence/ironweave-platform/task-17/)
+
+[Implementation commit 734ee2a](https://github.com/adisaljusi/ironweave/commit/734ee2a362a8c5d638936809c78d0bdb81c910da)

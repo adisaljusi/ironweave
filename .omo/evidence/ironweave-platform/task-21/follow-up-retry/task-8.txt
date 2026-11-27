@@ -1,0 +1,77 @@
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.77s
+     Running tests/order_recovery.rs (target/debug/deps/order_recovery-aca4ea7d4316bf40)
+
+running 3 tests
+test process_worker ... ignored, child process entry point for the crash/restart scenarios
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+kill, keyed=false, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+keyed crash and restart ledger Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+kill, keyed=false, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+test resume_after_kill ... ok
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=true, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }, outcome Receipt { intent: Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: true }, result: Object {"version": Number(2)} }
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=true, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["hand to concierge"] }, outcome Receipt { intent: Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: true }, result: Object {"version": Number(2)} }
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=false, restart 1: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+cancel, keyed=false, restart 2: Ledger { mutations: 1, followups: 0, reads: 1, keys: [None], notes: ["hand to concierge"] }, outcome Reconcile(Intent { operation_key: "[\"reference\",\"support\",\"support-1\",\"change-1\",6]", call: ProposedCall { id: "change-1", tool: "change_delivery_note", arguments: Object {"note": String("hand to concierge"), "order": String("A-104")}, resource_version: 1 }, keyed: false })
+test uncertain_effect ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.15s
+

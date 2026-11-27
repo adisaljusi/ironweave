@@ -1,0 +1,24 @@
+minimal	ironweave
+feature	ironweave	agent
+feature	ironweave	structured
+minimal	ironweave-anthropic
+minimal	ironweave-cli
+minimal	ironweave-client
+minimal	ironweave-core
+feature	ironweave-core	schema
+feature	ironweave-core	tools
+minimal	ironweave-eval
+minimal	ironweave-mcp
+minimal	ironweave-observe
+feature	ironweave-observe	otlp
+minimal	ironweave-openai
+minimal	ironweave-postgres
+minimal	ironweave-retrieval
+minimal	ironweave-runtime
+minimal	ironweave-server
+minimal	ironweave-sqlite
+minimal	ironweave-sse
+minimal	ironweave-testkit
+feature	ironweave-testkit	http
+feature	ironweave-testkit	storage
+minimal	order-support

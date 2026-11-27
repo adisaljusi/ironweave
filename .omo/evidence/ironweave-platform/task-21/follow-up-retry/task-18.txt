@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running tests/remote_runs.rs (target/debug/deps/remote_runs-7889b80fba6485fb)
+
+running 3 tests
+test parked::worker_process ... ignored, child process entry point for cross_tenant_denied
+
+running 1 test
+run=36b38ac7-d485-4844-b09e-a1eb6c17e030 reply lost after commit, restart replayed 7 committed events, one reviewed mutation, final revision=10, snapshot cursor=16
+test lost_reply_and_resume ... ok
+test parked::worker_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.23s
+
+foreign/absent replies matched across protected reads and writes; stale decision rejected; fenced worker dropped and joined its active child
+test cross_tenant_denied ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.12s
+

@@ -1,0 +1,42 @@
+   Compiling ring v0.17.14
+   Compiling hyper v1.13.0
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling tower-http v0.6.11
+   Compiling sqlx-core v0.8.6
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling hyper-util v0.1.21
+   Compiling rustls-webpki v0.103.17
+   Compiling sqlx-sqlite v0.8.6
+   Compiling rustls v0.23.46
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.06s
+     Running tests/qualified_flow.rs (target/debug/deps/qualified_flow-7e5f34a63d4679df)
+
+running 1 test
+
+thread 'complete_order' (97102607) panicked at examples/order-support/tests/qualified_flow.rs:12:5:
+Error: "usage: order-support --scripted | --agent | --recovery DIRECTORY"
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test complete_order ... FAILED
+
+failures:
+
+failures:
+    complete_order
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+error: test failed, to rerun pass `-p order-support --test qualified_flow`

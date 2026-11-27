@@ -1,0 +1,71 @@
+cargo test --locked -p ironweave-mcp --test mcp_flow -- --exact elicited_result --nocapture
+   Compiling libc v0.2.191
+   Compiling futures-sink v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling core-foundation-sys v0.8.7
+   Compiling tracing v0.1.44
+   Compiling cfg_aliases v0.2.2
+   Compiling fnv v1.0.7
+   Compiling strsim v0.11.1
+   Compiling ident_case v1.0.1
+   Compiling serde_core v1.0.229
+   Compiling paste v1.0.15
+   Compiling futures-channel v0.3.34
+   Compiling nix v0.30.1
+   Compiling darling_core v0.21.3
+   Compiling futures-util v0.3.34
+   Compiling iana-time-zone v0.1.65
+   Compiling chrono v0.4.45
+   Compiling errno v0.3.15
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling getrandom v0.4.3
+   Compiling getrandom v0.2.17
+   Compiling parking_lot_core v0.9.12
+   Compiling ahash v0.8.14
+   Compiling signal-hook-registry v1.4.8
+   Compiling ring v0.17.14
+   Compiling rustix v1.1.6
+   Compiling parking_lot v0.12.5
+   Compiling schemars v1.2.3
+   Compiling tokio v1.54.1
+   Compiling referencing v0.33.0
+   Compiling darling_macro v0.21.3
+   Compiling futures-executor v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling serde_json v1.0.154
+   Compiling jsonschema v0.33.0
+   Compiling futures v0.3.34
+   Compiling darling v0.21.3
+   Compiling tempfile v3.27.0
+   Compiling rustls-webpki v0.103.17
+   Compiling rmcp-macros v0.6.4
+   Compiling rustls v0.23.46
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling hyper v1.13.0
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.20
+   Compiling process-wrap v8.2.2
+   Compiling tokio-stream v0.1.19
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling tower-http v0.6.11
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling rmcp v0.6.4
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized] target(s) in 6.82s
+     Running tests/mcp_flow.rs (target/task21-clean/debug/deps/mcp_flow-786f844a759b7101)
+
+running 1 test
+stdio: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"sent":{"id":1,"jsonrpc":"2.0","result":{"tools":[{"description":"Lookup by order","inputSchema":{"additionalProperties":false,"properties":{"order":{"minimum":1,"type":"integer"}},"required":["order"],"type":"object"},"name":"lookup"}]}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"sent":{"id":"form-81","jsonrpc":"2.0","method":"elicitation/create","params":{"message":"Which zone?","requestedSchema":{"properties":{"zone":{"enum":["west","east"],"type":"string"}},"required":["zone"],"type":"object"}}}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+streamable HTTP POST/SSE: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"sent":{"id":1,"jsonrpc":"2.0","result":{"tools":[{"description":"Lookup by order","inputSchema":{"additionalProperties":false,"properties":{"order":{"minimum":1,"type":"integer"}},"required":["order"],"type":"object"},"name":"lookup"}]}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"sent":{"id":"form-81","jsonrpc":"2.0","method":"elicitation/create","params":{"message":"Which zone?","requestedSchema":{"properties":{"zone":{"enum":["west","east"],"type":"string"}},"required":["zone"],"type":"object"}}}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+test elicited_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.22s
+

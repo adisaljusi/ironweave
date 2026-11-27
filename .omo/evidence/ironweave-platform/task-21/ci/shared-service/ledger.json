@@ -1,0 +1,17 @@
+{
+  "orders": [
+    {
+      "id": "A-104",
+      "version": 2,
+      "note": "leave at front desk"
+    }
+  ],
+  "mutations": [
+    {
+      "version": 2,
+      "operation_key": "[\"alpha\",\"c8824d55-252d-4ed5-8bc1-0b151bfd99f2\",\"b9061c7f-2dbb-4494-ad27-ddc80509f281\",\"change-1\",6]",
+      "note": "leave at front desk"
+    }
+  ],
+  "followups": 1
+}

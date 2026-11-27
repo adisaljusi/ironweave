@@ -1,0 +1,21 @@
+cargo test --locked -p ironweave --test model_cache -- --exact changed_scope --nocapture
+    Finished `test` profile [unoptimized] target(s) in 0.25s
+     Running tests/model_cache.rs (target/task21-clean/debug/deps/model_cache-5230aa80060fce2f)
+
+running 1 test
+cancelled after delta, retried to completion, replayed: 2 HTTP requests
+tenant: miss, cumulative provider requests = 3
+context: miss, cumulative provider requests = 4
+tool schema: miss, cumulative provider requests = 5
+selected model: miss, cumulative provider requests = 6
+max tokens: miss, cumulative provider requests = 7
+provider config: miss, cumulative provider requests = 8
+output schema: miss, cumulative provider requests = 9
+role: miss, cumulative provider requests = 10
+ordered blocks: miss, cumulative provider requests = 11
+image bytes: miss, cumulative provider requests = 12
+message order: miss, cumulative provider requests = 13
+test changed_scope ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.01s
+

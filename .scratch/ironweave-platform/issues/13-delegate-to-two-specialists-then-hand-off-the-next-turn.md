@@ -16,3 +16,5 @@ Let a parent delegate scoped inputs, tools and budgets to two child agents and r
 ## Comments
 
 Verified through the public interface. [Task 13 evidence](../../../.omo/evidence/ironweave-platform/task-13/)
+
+[Implementation commit c6e65d9](https://github.com/adisaljusi/ironweave/commit/c6e65d9659d1f9704e024b9c313585dd48be9f23)

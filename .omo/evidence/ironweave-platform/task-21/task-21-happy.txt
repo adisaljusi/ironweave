@@ -1,0 +1,15 @@
++zsh:7> cargo test --locked -p order-support --test qualified_flow -- --exact complete_order --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.08s
+     Running tests/qualified_flow.rs (target/debug/deps/qualified_flow-7e5f34a63d4679df)
+
+running 1 test
+Order "A-104": "processing"
+Policy "delivery" / "bytes-40-95": "Delivery note changes require approval before dispatch."
+Fixture approving change_delivery_note at revision 5: {"note":"leave at front desk","order":"A-104"}
+Receiver Ledger { mutations: 1, followups: 1, reads: 1, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",6]")], notes: ["leave at front desk"] }
+Trace b0da384e68b0fb607ea061870e3787ed span 4b774a5b1a7d9f40
+Experiment qualified-order dataset revision 1: Scored { score: Score(100) }
+
+test complete_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.37s

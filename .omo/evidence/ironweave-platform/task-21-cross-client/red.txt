@@ -1,0 +1,1 @@
+Before the policy-bearing workload was built, the same browser and CLI scenario ran against the previously built server, worker, CLI and SDK. The SDK queued the run and Studio reached the review, then the policy assertion failed before approval. Exit 1. See red-before-policy/terminal.txt.

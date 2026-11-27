@@ -1,0 +1,13 @@
+{
+  "scenario": "cross-client",
+  "invocation": "python3 qa/order-support/run.py --scenario cross-client --evidence .omo/evidence/ironweave-platform/task-21/ci/shared-service",
+  "run": "b9061c7f-2dbb-4494-ad27-ddc80509f281",
+  "status": "completed",
+  "mutations": 1,
+  "postgres": "compose postgres:16-alpine",
+  "sdk": "ironweave-client/example/submit_watch",
+  "server": "ironweave-server serve",
+  "worker": "ironweave-server worker",
+  "cli": "ironweave run approve",
+  "browser": "Chromium 147.0.7727.15"
+}

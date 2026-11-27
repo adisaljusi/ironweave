@@ -1,0 +1,30 @@
+cargo test --locked -p ironweave-openai --test responses_wire -- --exact ordered_response --nocapture
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling tokio v1.54.1
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling serde_urlencoded v0.7.1
+   Compiling hyper v1.13.0
+   Compiling tokio-rustls v0.26.6
+   Compiling tower v0.5.3
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling tower-http v0.6.11
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `test` profile [unoptimized] target(s) in 2.77s
+     Running tests/responses_wire.rs (target/task21-clean/debug/deps/responses_wire-f28f9ec32211379b)
+
+running 1 test
+fixture observed POST /v1/responses HTTP/1.1 on 127.0.0.1 with dummy auth, matching text/image, tool history, schemas, provider options and stream=false
+fixture observed POST /v1/responses HTTP/1.1 on 127.0.0.1 with dummy auth, matching text/image, tool history, schemas, provider options and stream=true
+observed first delta before final bytes, two correlated call IDs, hosted output, provider extension and usage; final response equals buffered response
+test ordered_response ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

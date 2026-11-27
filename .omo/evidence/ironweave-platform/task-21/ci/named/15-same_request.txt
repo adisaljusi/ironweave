@@ -1,0 +1,11 @@
+cargo test --locked -p ironweave --test model_cache -- --exact same_request --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized] target(s) in 0.62s
+     Running tests/model_cache.rs (target/task21-clean/debug/deps/model_cache-5230aa80060fce2f)
+
+running 1 test
+provider requests = 1, observed [Miss, Hit, Hit, Hit, Hit]
+test same_request ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.02s
+
