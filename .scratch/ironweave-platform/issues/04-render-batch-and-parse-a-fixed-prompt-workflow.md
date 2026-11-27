@@ -8,9 +8,11 @@ Let a caller bind variables and ordered history into a prompt, invoke or stream 
 
 ## Acceptance criteria
 
-- [ ] Two history messages remain between the system and user messages. Three inputs finish out of order and return in input order with at most two in flight. Two graph branches render and parse independently.
-- [ ] Unknown or missing required bindings cause zero model calls. A parser failure identifies its input and leaves each successful batch result in place.
+- [x] Two history messages remain between the system and user messages. Three inputs finish out of order and return in input order with at most two in flight. Two graph branches render and parse independently.
+- [x] Unknown or missing required bindings cause zero model calls. A parser failure identifies its input and leaves each successful batch result in place.
 
 [Spec](../spec.md) · [Plan task 4](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 4 evidence](../../../.omo/evidence/ironweave-platform/task-4/)

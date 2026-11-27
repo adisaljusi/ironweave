@@ -147,7 +147,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Two unmerged writes produce a typed conflict and preserve the previous state. Advance the fake clock or cancel during fan-out; children terminate and one terminal event is visible. Stall an observer past capacity and verify lag plus current snapshot. Run `cargo test --locked -p ironweave-runtime --test graph_execution -- --exact conflict_and_cancel --nocapture`. Evidence `E/task-3-failure.txt`.
   - Commit: Y | `feat(runtime): execute a deterministic stateful graph with bounded parallel branches`
 
-- [ ] 4. Render, batch and parse a fixed prompt workflow
+- [x] 4. Render, batch and parse a fixed prompt workflow
   - Recommended task executor category: unspecified-high — Exposes one complete path from a prompt template to a typed result.
   - Closes: GAP-1, GAP-2. Wave 3. Blocked by: 3, 1. Blocks: 11, 21.
   - References: L rows 1, 3; A § Core types and models. Write paths: `crates/ironweave/src/composition.rs and crates/ironweave/tests/composition.rs`.

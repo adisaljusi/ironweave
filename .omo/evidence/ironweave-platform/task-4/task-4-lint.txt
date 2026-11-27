@@ -1,0 +1,17 @@
++zsh:2> cargo clippy --locked -p ironweave --lib --test composition --no-default-features -- -D warnings
+    Blocking waiting for file lock on build directory
+    Checking dyn-clone v1.0.20
+    Checking serde_core v1.0.229
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+    Checking ref-cast v1.0.27
+   Compiling schemars_derive v1.2.3
+    Checking serde_json v1.0.154
+    Checking serde v1.0.229
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking schemars v1.2.3
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.12s

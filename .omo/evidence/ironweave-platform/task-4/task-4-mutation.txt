@@ -1,0 +1,67 @@
++zsh:19> pwd
+/private/tmp/ironweave-task4-mutation-CImpoG
++zsh:19> diff -u /private/tmp/ironweave-task4-qBlhiO/crates/ironweave/src/composition.rs crates/ironweave/src/composition.rs
+--- /private/tmp/ironweave-task4-qBlhiO/crates/ironweave/src/composition.rs	2026-11-27 19:10:37
++++ crates/ironweave/src/composition.rs	2026-11-27 19:11:10
+@@ -88,7 +88,7 @@
+                 }
+             }
+         }
+-        if let Some(name) = unused.first() {
++        if let Some(name) = unused.iter().nth(1) {
+             return Err(BindingError::Unknown((*name).clone()));
+         }
+         Ok(messages)
+@@ -183,7 +183,7 @@
+             .buffer_unordered(concurrency.get())
+             .collect::<Vec<_>>()
+             .await;
+-        results.sort_unstable_by_key(|(index, _)| *index);
++        // Mutation: preserve completion order instead of input order.
+         results.into_iter().map(|(_, result)| result).collect()
+     }
+ }
++zsh:19> true
++zsh:19> cargo test --locked -p ironweave --test composition -- --nocapture
+   Compiling ironweave-core v0.1.0 (/private/tmp/ironweave-task4-mutation-CImpoG/crates/ironweave-core)
+   Compiling ironweave-runtime v0.1.0 (/private/tmp/ironweave-task4-mutation-CImpoG/crates/ironweave-runtime)
+   Compiling ironweave-testkit v0.1.0 (/private/tmp/ironweave-task4-mutation-CImpoG/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/private/tmp/ironweave-task4-mutation-CImpoG/crates/ironweave)
+warning: variable does not need to be mutable
+   --> crates/ironweave/src/composition.rs:181:13
+    |
+181 |         let mut results = stream::iter(inputs.iter().enumerate())
+    |             ----^^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ironweave` (lib) generated 1 warning (run `cargo fix --lib -p ironweave` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.22s
+     Running tests/composition.rs (/Users/adis.aljusi/repos/personal/ironweave/target/debug/deps/composition-b48c6cc792847233)
+
+running 2 tests
+history and rendered input: [Message { role: System, content: [Text("Read the order")] }, Message { role: User, content: [Text("Previous order")] }, Message { role: Assistant, content: [Text("Delivered")] }, Message { role: User, content: [Text("Order 101")] }]
+
+thread 'invalid_binding' (96413245) panicked at crates/ironweave/tests/composition.rs:135:9:
+assertion failed: matches!(flow.invoke(&model, &input).await, Err(WorkflowError::Binding(e)) if
+    e == expected)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'ordered_batch' (96413246) panicked at crates/ironweave/tests/composition.rs:80:5:
+assertion `left == right` failed
+  left: [202, 303, 101]
+ right: [101, 202, 303]
+test invalid_binding ... FAILED
+test ordered_batch ... FAILED
+
+failures:
+
+failures:
+    invalid_binding
+    ordered_batch
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test composition`

@@ -1,0 +1,7 @@
++zsh:3> pwd
+/private/tmp/ironweave-task4-qBlhiO
++zsh:3> cargo --version
+cargo 1.98.0 (797e8a9bc 2026-08-05)
++zsh:3> cargo fmt --all -- --check
++zsh:3> echo PASS
+PASS

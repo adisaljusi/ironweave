@@ -1,0 +1,57 @@
++zsh:38> cargo test --locked -p ironweave --test composition -- --exact ordered_batch --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0432]: unresolved import `ironweave::composition`
+ --> crates/ironweave/tests/composition.rs:1:16
+  |
+1 | use ironweave::composition::{Binding, Bindings, Prompt, PromptPart, TextPart};
+  |                ^^^^^^^^^^^ could not find `composition` in `ironweave`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "composition") due to 1 previous error
++zsh:70> cargo test --locked -p ironweave --test composition -- --exact invalid_binding --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0432]: unresolved imports `ironweave::composition::PromptWorkflow`, `ironweave::composition::WorkflowError`
+  --> crates/ironweave/tests/composition.rs:38:44
+   |
+38 | use ironweave::composition::{BindingError, PromptWorkflow, WorkflowError};
+   |                                            ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^ no `WorkflowError` in `composition`
+   |                                            |
+   |                                            no `PromptWorkflow` in `composition`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "composition") due to 1 previous error
++zsh:1> cargo test --offline -p ironweave --test composition -- --exact ordered_batch --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0432]: unresolved import `ironweave::composition::WorkflowEvent`
+ --> crates/ironweave/tests/composition.rs:2:79
+  |
+2 | use ironweave::composition::{Binding, Bindings, Prompt, PromptPart, TextPart, WorkflowEvent};
+  |                                                                               ^^^^^^^^^^^^^ no `WorkflowEvent` in `composition`
+  |
+help: a similar name exists in the module
+  |
+2 - use ironweave::composition::{Binding, Bindings, Prompt, PromptPart, TextPart, WorkflowEvent};
+2 + use ironweave::composition::{Binding, Bindings, Prompt, PromptPart, TextPart, WorkflowError};
+  |
+
+error[E0599]: no method named `stream` found for struct `PromptWorkflow<P>` in the current scope
+  --> crates/ironweave/tests/composition.rs:48:23
+   |
+48 |     let events = flow.stream(&model, &bound).unwrap();
+   |                       ^^^^^^ method not found in `PromptWorkflow<impl Fn(ModelResponse) -> Result<u32, ParseIntError>>`
+
+error[E0599]: no method named `stream` found for struct `PromptWorkflow<P>` in the current scope
+   --> crates/ironweave/tests/composition.rs:146:31
+    |
+146 |         assert!(matches!(flow.stream(&model, &input), Err(e) if e == expected));
+    |                               ^^^^^^ method not found in `PromptWorkflow<impl Fn(ModelResponse) -> Result<u32, ParseIntError>>`
+
+error[E0599]: no method named `stream` found for struct `PromptWorkflow<P>` in the current scope
+   --> crates/ironweave/tests/composition.rs:157:23
+    |
+157 |     let events = flow.stream(&model, &bound).unwrap();
+    |                       ^^^^^^ method not found in `PromptWorkflow<impl Fn(ModelResponse) -> Result<u32, ParseIntError>>`
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "composition") due to 4 previous errors

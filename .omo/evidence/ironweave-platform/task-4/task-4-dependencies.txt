@@ -1,0 +1,45 @@
++zsh:3> pwd
+/private/tmp/ironweave-task4-qBlhiO
++zsh:3> cargo --version
+cargo 1.98.0 (797e8a9bc 2026-08-05)
++zsh:3> cargo tree --locked -p ironweave --no-default-features -e normal
+ironweave v0.1.0 (/private/tmp/ironweave-task4-qBlhiO/crates/ironweave)
+├── async-stream v0.3.6
+│   ├── async-stream-impl v0.3.6 (proc-macro)
+│   │   ├── proc-macro2 v1.0.107
+│   │   │   └── unicode-ident v1.0.27
+│   │   ├── quote v1.0.47
+│   │   │   └── proc-macro2 v1.0.107 (*)
+│   │   └── syn v2.0.119
+│   │       ├── proc-macro2 v1.0.107 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── unicode-ident v1.0.27
+│   ├── futures-core v0.3.34
+│   └── pin-project-lite v0.2.18
+├── futures-util v0.3.34
+│   ├── futures-core v0.3.34
+│   ├── futures-macro v0.3.34 (proc-macro)
+│   │   ├── proc-macro2 v1.0.107 (*)
+│   │   ├── quote v1.0.47 (*)
+│   │   └── syn v3.0.10
+│   │       ├── proc-macro2 v1.0.107 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── unicode-ident v1.0.27
+│   ├── futures-task v0.3.34
+│   ├── pin-project-lite v0.2.18
+│   └── slab v0.4.12
+├── ironweave-core v0.1.0 (/private/tmp/ironweave-task4-qBlhiO/crates/ironweave-core)
+│   ├── futures-core v0.3.34
+│   ├── serde_json v1.0.154
+│   │   ├── itoa v1.0.19
+│   │   ├── memchr v2.8.3
+│   │   ├── serde_core v1.0.229
+│   │   └── zmij v1.0.23
+│   └── thiserror v2.0.21
+│       └── thiserror-impl v2.0.21 (proc-macro)
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── syn v3.0.10 (*)
+└── thiserror v2.0.21 (*)
++zsh:3> echo PASS
+PASS
