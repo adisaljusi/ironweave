@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling rmcp v0.6.4
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+error[E0432]: unresolved imports `ironweave_mcp::Endpoint`, `ironweave_mcp::McpClient`
+ --> crates/ironweave-mcp/tests/mcp_flow.rs:1:21
+  |
+1 | use ironweave_mcp::{Endpoint, McpClient};
+  |                     ^^^^^^^^  ^^^^^^^^^ no `McpClient` in the root
+  |                     |
+  |                     no `Endpoint` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave-mcp` (test "mcp_flow") due to 1 previous error

@@ -1,0 +1,54 @@
+    Checking futures-sink v0.3.34
+    Checking futures-io v0.3.34
+    Checking libc v0.2.191
+    Checking core-foundation-sys v0.8.7
+    Checking tracing v0.1.44
+   Compiling serde_json v1.0.154
+    Checking idna v1.1.0
+    Checking futures-channel v0.3.34
+    Checking url v2.5.9
+    Checking iana-time-zone v0.1.65
+    Checking futures-util v0.3.34
+    Checking chrono v0.4.45
+   Compiling rmcp-macros v0.6.4
+    Checking errno v0.3.15
+    Checking socket2 v0.6.5
+    Checking mio v1.2.5
+    Checking getrandom v0.4.3
+    Checking getrandom v0.2.17
+    Checking parking_lot_core v0.9.12
+    Checking nix v0.30.1
+    Checking signal-hook-registry v1.4.8
+    Checking rustix v1.1.6
+    Checking parking_lot v0.12.5
+    Checking ahash v0.8.14
+    Checking ring v0.17.14
+    Checking referencing v0.33.0
+    Checking tokio v1.54.1
+    Checking schemars v1.2.3
+    Checking tempfile v3.27.0
+    Checking jsonschema v0.33.0
+    Checking futures-executor v0.3.34
+    Checking sse-stream v0.2.6
+    Checking futures v0.3.34
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking rustls-webpki v0.103.17
+    Checking ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+    Checking rustls v0.23.46
+    Checking hyper v1.13.0
+    Checking tower v0.5.3
+    Checking tokio-util v0.7.20
+    Checking process-wrap v8.2.2
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking tokio-stream v0.1.19
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking tokio-rustls v0.26.6
+    Checking tower-http v0.6.11
+    Checking hyper-util v0.1.21
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.12.28
+    Checking rmcp v0.6.4
+    Checking ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Checking ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.24s

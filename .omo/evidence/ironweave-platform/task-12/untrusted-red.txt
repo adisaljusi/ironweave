@@ -1,0 +1,26 @@
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.04s
+     Running tests/mcp_flow.rs (target/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+schema: invalid tool or elicitation schema: "invalid" is not valid under any of the schemas listed in the 'anyOf' keyword, zero calls
+version: unsupported server negotiation: 1900-01-01 with capabilities {"tools":{}}, zero calls
+capabilities: unsupported server negotiation: 2025-06-18 with capabilities {}, zero calls
+correlation: MCP transport failed: conflict initialized response id: expected 0, got unknown, zero calls
+Invalid input, denied tool and provider-hosted mcp_call: zero local and zero MCP dispatches
+Unknown model call ID rejected, decline consumed once on the original wire request
+
+thread 'untrusted_result' (96765988) panicked at crates/ironweave-mcp/tests/mcp_flow.rs:124:9:
+assertion failed: matches!(result,Err(ToolError::Handler(message)) if
+    message.contains("structured content"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test untrusted_result ... FAILED
+
+failures:
+
+failures:
+    untrusted_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.31s
+
+error: test failed, to rerun pass `-p ironweave-mcp --test mcp_flow`

@@ -220,7 +220,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: An unknown query and a rewrite yielding invalid evidence return no supported answer or citation. Changing documents preserves provenance through chunking and ranking. Run `cargo test --locked -p ironweave-retrieval --test cited_answers -- --exact empty_evidence --nocapture`. Evidence `E/task-11-failure.txt`.
   - Commit: Y | `feat(retrieval): retrieve cited evidence from both an explicit workflow and an agent`
 
-- [ ] 12. Call a discovered MCP tool and answer its request for input
+- [x] 12. Call a discovered MCP tool and answer its request for input
   - Recommended task executor category: unspecified-high — Exercises protocol negotiation and graph interrupts end to end.
   - Closes: GAP-4. Wave 5. Blocked by: 8. Blocks: 21.
   - References: L rows 10–11; G § Proposed responsibilities; MCP specification. Write paths: `crates/ironweave-mcp`, `fixtures/mcp`.

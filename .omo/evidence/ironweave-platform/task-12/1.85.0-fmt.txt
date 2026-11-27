@@ -1,0 +1,2 @@
+$ cargo +1.85.0 fmt -p ironweave-core -p ironweave-mcp -- --check
+exit 0

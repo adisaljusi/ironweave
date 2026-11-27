@@ -1,0 +1,239 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling pin-project-lite v0.2.18
+   Compiling futures-core v0.3.34
+   Compiling cfg-if v1.0.5
+   Compiling stable_deref_trait v1.2.1
+   Compiling serde_core v1.0.229
+   Compiling bytes v1.12.2
+   Compiling autocfg v1.5.1
+   Compiling smallvec v1.16.6
+   Compiling serde v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling writeable v0.6.4
+   Compiling futures-sink v0.3.34
+   Compiling zmij v1.0.23
+   Compiling litemap v0.8.3
+   Compiling percent-encoding v2.3.2
+   Compiling icu_normalizer_data v2.1.1
+   Compiling icu_properties_data v2.1.2
+   Compiling futures-channel v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling serde_json v1.0.154
+   Compiling shlex v2.0.1
+   Compiling num-traits v0.2.19
+   Compiling find-msvc-tools v0.1.16
+   Compiling utf_types v1.0.0
+   Compiling ref-cast v1.0.27
+   Compiling getrandom v0.4.3
+   Compiling http v1.5.0
+   Compiling utf8_iter v1.1.0
+   Compiling cc v1.12.0
+   Compiling parking_lot_core v0.9.12
+   Compiling zerocopy v0.8.66
+   Compiling version_check v0.9.5
+   Compiling aho-corasick v1.1.5
+   Compiling core-foundation-sys v0.8.7
+   Compiling scopeguard v1.2.0
+   Compiling zeroize v1.9.2
+   Compiling errno v0.3.15
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling http-body v1.1.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling ahash v0.8.14
+   Compiling regex-syntax v0.8.12
+   Compiling thiserror v2.0.21
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling iana-time-zone v0.1.65
+   Compiling rustls-pki-types v1.16.0
+   Compiling ring v0.17.14
+   Compiling lock_api v0.4.14
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling getrandom v0.2.17
+   Compiling httparse v1.10.1
+   Compiling num-bigint v0.4.8
+   Compiling regex-automata v0.4.19
+   Compiling num-iter v0.1.46
+   Compiling borrow-or-share v0.2.4
+   Compiling untrusted v0.9.0
+   Compiling base64 v0.22.1
+   Compiling bit-vec v0.8.0
+   Compiling bitflags v2.13.2
+   Compiling tracing-core v0.1.36
+   Compiling outref v0.5.2
+   Compiling num-rational v0.4.2
+   Compiling bit-set v0.8.0
+   Compiling parking_lot v0.12.5
+   Compiling vsimd v0.8.0
+   Compiling rustls v0.23.46
+   Compiling tower-service v0.3.3
+   Compiling uuid v1.26.1
+   Compiling try-lock v0.2.5
+   Compiling lazy_static v1.5.1
+   Compiling synstructure v0.14.0
+   Compiling serde_derive_internals v0.30.0
+   Compiling num v0.4.3
+   Compiling dyn-clone v1.0.20
+   Compiling want v0.3.2
+   Compiling form_urlencoded v1.2.3
+   Compiling uuid-simd v0.8.0
+   Compiling atomic-waker v1.1.2
+   Compiling num-cmp v0.1.0
+   Compiling subtle v2.6.1
+   Compiling bytecount v0.6.9
+   Compiling fraction v0.15.4
+   Compiling sync_wrapper v1.0.2
+   Compiling tracing-attributes v0.1.31
+   Compiling base64 v0.23.1
+   Compiling strsim v0.11.1
+   Compiling tower-layer v0.3.3
+   Compiling cfg_aliases v0.2.2
+   Compiling ident_case v1.0.1
+   Compiling fnv v1.0.7
+   Compiling ipnet v2.12.2
+   Compiling webpki-roots v1.0.12
+   Compiling http-body-util v0.1.5
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+   Compiling thiserror-impl v2.0.21
+   Compiling schemars_derive v1.2.3
+   Compiling fancy-regex v0.16.2
+   Compiling regex v1.13.2
+   Compiling nix v0.30.1
+   Compiling darling_core v0.21.3
+   Compiling zerofrom v0.1.8
+   Compiling tracing v0.1.44
+   Compiling ryu v1.0.23
+   Compiling futures-util v0.3.34
+   Compiling log v0.4.35
+   Compiling tokio v1.54.1
+   Compiling yoke v0.8.4
+   Compiling hashbrown v0.17.2
+   Compiling paste v1.0.15
+   Compiling equivalent v1.0.3
+   Compiling async-stream-impl v0.3.6
+   Compiling rustix v1.1.6
+   Compiling fastrand v2.5.0
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling indexmap v2.14.2
+   Compiling fluent-uri v0.3.2
+   Compiling chrono v0.4.45
+   Compiling email_address v0.2.10
+   Compiling serde_urlencoded v0.7.1
+   Compiling async-stream v0.3.6
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling darling_macro v0.21.3
+   Compiling icu_collections v2.1.1
+   Compiling icu_locale_core v2.1.1
+   Compiling referencing v0.33.0
+   Compiling darling v0.21.3
+   Compiling schemars v1.2.3
+   Compiling icu_provider v2.1.1
+   Compiling rmcp-macros v0.6.4
+   Compiling tempfile v3.27.0
+   Compiling icu_normalizer v2.1.1
+   Compiling icu_properties v2.1.2
+   Compiling rustls-webpki v0.103.17
+   Compiling futures-executor v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling futures v0.3.34
+   Compiling idna_adapter v1.2.1
+   Compiling hyper v1.13.0
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling process-wrap v8.2.2
+   Compiling idna v1.1.0
+   Compiling jsonschema v0.33.0
+   Compiling url v2.5.9
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling reqwest v0.12.28
+   Compiling rmcp v0.6.4
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 32.53s
+     Running tests/mcp_flow.rs (/private/tmp/ironweave-gate-task12/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+stdio: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+streamable HTTP POST/SSE: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+test elicited_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.22s
+
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.05s
+     Running tests/mcp_flow.rs (/private/tmp/ironweave-gate-task12/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+schema: invalid tool or elicitation schema: "invalid" is not valid under any of the schemas listed in the 'anyOf' keyword, zero calls
+version: unsupported server negotiation: 1900-01-01 with capabilities {"tools":{}}, zero calls
+capabilities: unsupported server negotiation: 2025-06-18 with capabilities {}, zero calls
+correlation: MCP transport failed: conflict initialized response id: expected 0, got unknown, zero calls
+Invalid input, denied tool and provider-hosted mcp_call: zero local and zero MCP dispatches
+Unknown model call ID rejected, decline consumed once on the original wire request
+Invalid structuredContent rejected against the discovered outputSchema
+test untrusted_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.35s
+
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.59s
+     Running tests/mcp_flow.rs (/private/tmp/ironweave-gate-task12/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+stdio: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"sent":{"id":1,"jsonrpc":"2.0","result":{"tools":[{"description":"Lookup by order","inputSchema":{"additionalProperties":false,"properties":{"order":{"minimum":1,"type":"integer"}},"required":["order"],"type":"object"},"name":"lookup"}]}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"sent":{"id":"form-81","jsonrpc":"2.0","method":"elicitation/create","params":{"message":"Which zone?","requestedSchema":{"properties":{"zone":{"enum":["west","east"],"type":"string"}},"required":["zone"],"type":"object"}}}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+streamable HTTP POST/SSE: wire [{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/list","params":{"_meta":{"progressToken":0}}},{"sent":{"id":1,"jsonrpc":"2.0","result":{"tools":[{"description":"Lookup by order","inputSchema":{"additionalProperties":false,"properties":{"order":{"minimum":1,"type":"integer"}},"required":["order"],"type":"object"},"name":"lookup"}]}}},{"id":0,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{"elicitation":{}},"clientInfo":{"name":"ironweave-mcp","version":"0.1.0"},"protocolVersion":"2025-06-18"}},{"sent":{"id":0,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"warehouse","version":"7"}}}},{"jsonrpc":"2.0","method":"notifications/initialized"},{"id":1,"jsonrpc":"2.0","method":"tools/call","params":{"_meta":{"progressToken":0},"arguments":{"order":42},"name":"lookup"}},{"sent":{"id":"form-81","jsonrpc":"2.0","method":"elicitation/create","params":{"message":"Which zone?","requestedSchema":{"properties":{"zone":{"enum":["west","east"],"type":"string"}},"required":["zone"],"type":"object"}}}},{"id":"form-81","jsonrpc":"2.0","result":{"action":"accept","content":{"zone":"west"}}}] -> model {"call_id":"order-call-97","output":"{\"content\":[{\"type\":\"text\",\"text\":\"west/order-42\"}]}","type":"function_call_output"}
+test elicited_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.26s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+     Running tests/mcp_flow.rs (/private/tmp/ironweave-gate-task12/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+schema: invalid tool or elicitation schema: "invalid" is not valid under any of the schemas listed in the 'anyOf' keyword, zero calls
+version: unsupported server negotiation: 1900-01-01 with capabilities {"tools":{}}, zero calls
+capabilities: unsupported server negotiation: 2025-06-18 with capabilities {}, zero calls
+correlation: MCP transport failed: conflict initialized response id: expected 0, got unknown, zero calls
+Invalid input, denied tool and provider-hosted mcp_call: zero local and zero MCP dispatches
+Unknown model call ID rejected, decline consumed once on the original wire request
+Invalid structuredContent rejected against the discovered outputSchema
+test untrusted_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.33s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests/mcp_flow.rs (/private/tmp/ironweave-gate-task12/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+test dropped_form_releases_graph_interrupt ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.12s
+
+APPROVE. Both final exact ticket cases and the dropped-form cleanup regression executed on the clean independent target. Both transports negotiated, listed and called the fixture, received the correlated form answer, then returned the result under the original model call ID. Failure assertions observe the wire, model output, checkpoint and local dispatch counter. No criterion-blocking programming or overfit findings.

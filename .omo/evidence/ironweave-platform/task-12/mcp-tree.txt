@@ -1,0 +1,10 @@
+$ cargo tree --locked -p ironweave-mcp -e normal --depth 1
+ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+├── ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+├── ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+├── reqwest v0.12.28
+├── rmcp v0.6.4
+├── serde_json v1.0.154
+├── thiserror v2.0.21
+└── tokio v1.54.1
+exit 0

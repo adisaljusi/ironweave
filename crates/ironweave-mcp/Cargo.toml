@@ -1,0 +1,24 @@
+[package]
+name = "ironweave-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+ironweave-core = { workspace = true, features = ["tools"] }
+ironweave-runtime.workspace = true
+reqwest.workspace = true
+rmcp = { version = "=0.6.4", features = ["client", "transport-child-process", "transport-streamable-http-client-reqwest"] }
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "time", "process"] }
+
+[dev-dependencies]
+ironweave.workspace = true
+ironweave-openai = { path = "../ironweave-openai" }
+ironweave-testkit = { workspace = true, features = ["http"] }
+tempfile.workspace = true

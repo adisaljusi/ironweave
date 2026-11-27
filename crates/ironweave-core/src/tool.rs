@@ -147,7 +147,7 @@ impl ToolRegistry {
             let handler = handler.clone();
             Ok(Box::new(move || Box::pin(handler(input, context))))
         });
-        self.insert::<I>(name, description, prepare)
+        self.insert_typed::<I>(name, description, prepare)
     }
     /// Declare a tool executed outside this process. Its result must come from the run host.
     pub fn register_external<I: DeserializeOwned + JsonSchema>(
@@ -166,28 +166,55 @@ impl ToolRegistry {
             let result = external.result.clone();
             Ok(Box::new(move || Box::pin(async move { Ok(result) })))
         });
-        self.insert::<I>(name, description, prepare)
+        self.insert_typed::<I>(name, description, prepare)
     }
-    fn insert<I: JsonSchema>(
+    /// Register a discovered declaration. Permissions and argument validation run during
+    /// batch preflight, before the handler receives the original model call ID.
+    pub fn register_dynamic<F, Fut>(
+        &mut self,
+        definition: ToolDefinition,
+        handler: F,
+    ) -> Result<(), ToolError>
+    where
+        F: Fn(String, Value, ToolContext) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<ToolOutput, ToolError>> + Send + 'static,
+    {
+        let handler = Arc::new(handler);
+        self.insert(
+            definition,
+            Box::new(move |id, value, context| {
+                let handler = handler.clone();
+                let id = id.to_owned();
+                Ok(Box::new(move || Box::pin(handler(id, value, context))))
+            }),
+        )
+    }
+
+    fn insert_typed<I: JsonSchema>(
         &mut self,
         name: &str,
         description: &str,
         prepare: Prepare,
     ) -> Result<(), ToolError> {
-        if self.entries.contains_key(name) {
-            return Err(ToolError::Duplicate(name.into()));
+        self.insert(
+            ToolDefinition {
+                name: name.into(),
+                description: description.into(),
+                parameters: schemars::schema_for!(I).to_value(),
+                strict: false,
+            },
+            prepare,
+        )
+    }
+
+    fn insert(&mut self, definition: ToolDefinition, prepare: Prepare) -> Result<(), ToolError> {
+        if self.entries.contains_key(&definition.name) {
+            return Err(ToolError::Duplicate(definition.name));
         }
-        let parameters = schemars::schema_for!(I).to_value();
-        let validator =
-            SchemaValidator::new(&parameters).map_err(|e| ToolError::Schema(e.to_string()))?;
-        let definition = ToolDefinition {
-            name: name.into(),
-            description: description.into(),
-            parameters,
-            strict: false,
-        };
+        let validator = SchemaValidator::new(&definition.parameters)
+            .map_err(|e| ToolError::Schema(e.to_string()))?;
         self.entries.insert(
-            name.into(),
+            definition.name.clone(),
             Entry {
                 definition,
                 validator,

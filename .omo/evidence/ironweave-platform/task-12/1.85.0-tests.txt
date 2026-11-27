@@ -1,0 +1,39 @@
+$ cargo +1.85.0 test --locked -p ironweave-mcp -p ironweave-core --all-features
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.09s
+     Running unittests src/lib.rs (target/debug/deps/ironweave_core-b76017f64665652c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_mcp-eca1858f72df11b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mcp_flow.rs (target/debug/deps/mcp_flow-a79a48e4e5f660f3)
+
+running 3 tests
+test dropped_form_releases_graph_interrupt ... ok
+test elicited_result ... ok
+test untrusted_result ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+   Doc-tests ironweave_core
+
+running 2 tests
+test crates/ironweave-core/src/store.rs - store::MemoryStore (line 56) ... ok
+test crates/ironweave-core/src/lib.rs - ModelAdapter (line 120) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+   Doc-tests ironweave_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0

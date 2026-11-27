@@ -1,0 +1,23 @@
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+warning: fields `id`, `form`, and `reply` are never read
+  --> crates/ironweave-mcp/src/transport.rs:55:9
+   |
+54 | pub(crate) struct Request {
+   |                   ------- fields in this struct
+55 |     pub id: String,
+   |         ^^
+56 |     pub form: CreateElicitationRequestParam,
+   |         ^^^^
+57 |     pub reply: oneshot::Sender<Result<CreateElicitationResult, ErrorData>>,
+   |         ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `ironweave-mcp` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.39s
+     Running tests/mcp_flow.rs (target/debug/deps/mcp_flow-a79a48e4e5f660f3)
+
+running 1 test
+test elicited_result ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s

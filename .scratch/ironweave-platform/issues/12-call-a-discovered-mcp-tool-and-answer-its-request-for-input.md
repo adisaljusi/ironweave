@@ -8,9 +8,11 @@ Let a caller discover and invoke an MCP tool over stdio or Streamable HTTP, insp
 
 ## Acceptance criteria
 
-- [ ] Discovery and invocation complete against a subprocess and a loopback HTTP responder. An elicitation pauses the agent and resumes under the original call ID after the caller answers.
-- [ ] Invalid schemas or input, unknown correlation IDs and failed protocol negotiation fail the relevant call. A provider-hosted result produces zero local and MCP dispatches.
+- [x] Discovery and invocation complete against a subprocess and a loopback HTTP responder. An elicitation pauses the agent and resumes under the original call ID after the caller answers.
+- [x] Invalid schemas or input, unknown correlation IDs and failed protocol negotiation fail the relevant call. A provider-hosted result produces zero local and MCP dispatches.
 
 [Spec](../spec.md) · [Plan task 12](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 12 evidence](../../../.omo/evidence/ironweave-platform/task-12/)

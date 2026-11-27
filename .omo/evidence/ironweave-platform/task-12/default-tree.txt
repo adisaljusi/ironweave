@@ -1,0 +1,214 @@
+$ cargo tree --locked -p ironweave -e normal
+ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+├── async-stream v0.3.6
+│   ├── async-stream-impl v0.3.6 (proc-macro)
+│   │   ├── proc-macro2 v1.0.107
+│   │   │   └── unicode-ident v1.0.27
+│   │   ├── quote v1.0.47
+│   │   │   └── proc-macro2 v1.0.107 (*)
+│   │   └── syn v2.0.119
+│   │       ├── proc-macro2 v1.0.107 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── unicode-ident v1.0.27
+│   ├── futures-core v0.3.34
+│   └── pin-project-lite v0.2.18
+├── futures-util v0.3.34
+│   ├── futures-core v0.3.34
+│   ├── futures-macro v0.3.34 (proc-macro)
+│   │   ├── proc-macro2 v1.0.107 (*)
+│   │   ├── quote v1.0.47 (*)
+│   │   └── syn v3.0.10
+│   │       ├── proc-macro2 v1.0.107 (*)
+│   │       ├── quote v1.0.47 (*)
+│   │       └── unicode-ident v1.0.27
+│   ├── futures-task v0.3.34
+│   ├── pin-project-lite v0.2.18
+│   └── slab v0.4.12
+├── ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+│   ├── futures-core v0.3.34
+│   ├── jsonschema v0.33.0
+│   │   ├── ahash v0.8.14
+│   │   │   ├── cfg-if v1.0.5
+│   │   │   ├── getrandom v0.4.3
+│   │   │   │   ├── cfg-if v1.0.5
+│   │   │   │   └── libc v0.2.191
+│   │   │   ├── once_cell v1.21.4
+│   │   │   ├── serde v1.0.229
+│   │   │   │   ├── serde_core v1.0.229
+│   │   │   │   └── serde_derive v1.0.229 (proc-macro)
+│   │   │   │       ├── proc-macro2 v1.0.107 (*)
+│   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │       └── syn v3.0.10 (*)
+│   │   │   └── zerocopy v0.8.66
+│   │   ├── base64 v0.22.1
+│   │   ├── bytecount v0.6.9
+│   │   ├── email_address v0.2.10
+│   │   │   └── serde v1.0.229 (*)
+│   │   ├── fancy-regex v0.16.2
+│   │   │   ├── bit-set v0.8.0
+│   │   │   │   └── bit-vec v0.8.0
+│   │   │   ├── regex-automata v0.4.19
+│   │   │   │   ├── aho-corasick v1.1.5
+│   │   │   │   │   └── memchr v2.8.3
+│   │   │   │   ├── memchr v2.8.3
+│   │   │   │   └── regex-syntax v0.8.12
+│   │   │   └── regex-syntax v0.8.12
+│   │   ├── fraction v0.15.4
+│   │   │   ├── lazy_static v1.5.1
+│   │   │   └── num v0.4.3
+│   │   │       ├── num-bigint v0.4.8
+│   │   │       │   ├── num-integer v0.1.47
+│   │   │       │   │   └── num-traits v0.2.19
+│   │   │       │   └── num-traits v0.2.19
+│   │   │       ├── num-complex v0.4.6
+│   │   │       │   └── num-traits v0.2.19
+│   │   │       ├── num-integer v0.1.47 (*)
+│   │   │       ├── num-iter v0.1.46
+│   │   │       │   ├── num-integer v0.1.47 (*)
+│   │   │       │   └── num-traits v0.2.19
+│   │   │       ├── num-rational v0.4.2
+│   │   │       │   ├── num-bigint v0.4.8 (*)
+│   │   │       │   ├── num-integer v0.1.47 (*)
+│   │   │       │   └── num-traits v0.2.19
+│   │   │       └── num-traits v0.2.19
+│   │   ├── idna v1.1.0
+│   │   │   ├── idna_adapter v1.2.1
+│   │   │   │   ├── icu_normalizer v2.1.1
+│   │   │   │   │   ├── icu_collections v2.1.1
+│   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro)
+│   │   │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │   └── syn v3.0.10 (*)
+│   │   │   │   │   │   ├── potential_utf v0.1.6
+│   │   │   │   │   │   │   └── zerovec v0.11.9
+│   │   │   │   │   │   │       ├── yoke v0.8.4
+│   │   │   │   │   │   │       │   ├── stable_deref_trait v1.2.1
+│   │   │   │   │   │   │       │   ├── yoke-derive v0.8.4 (proc-macro)
+│   │   │   │   │   │   │       │   │   ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   │   │   │       │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │       │   │   ├── syn v3.0.10 (*)
+│   │   │   │   │   │   │       │   │   └── synstructure v0.14.0
+│   │   │   │   │   │   │       │   │       ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   │   │   │       │   │       ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │       │   │       └── syn v3.0.10 (*)
+│   │   │   │   │   │   │       │   └── zerofrom v0.1.8
+│   │   │   │   │   │   │       │       └── zerofrom-derive v0.1.8 (proc-macro)
+│   │   │   │   │   │   │       │           ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   │   │   │       │           ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │       │           ├── syn v3.0.10 (*)
+│   │   │   │   │   │   │       │           └── synstructure v0.14.0 (*)
+│   │   │   │   │   │   │       ├── zerofrom v0.1.8 (*)
+│   │   │   │   │   │   │       └── zerovec-derive v0.11.7 (proc-macro)
+│   │   │   │   │   │   │           ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   │   │   │           ├── quote v1.0.47 (*)
+│   │   │   │   │   │   │           └── syn v3.0.10 (*)
+│   │   │   │   │   │   ├── yoke v0.8.4 (*)
+│   │   │   │   │   │   ├── zerofrom v0.1.8 (*)
+│   │   │   │   │   │   └── zerovec v0.11.9 (*)
+│   │   │   │   │   ├── icu_normalizer_data v2.1.1
+│   │   │   │   │   ├── icu_provider v2.1.1
+│   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │   │   │   │   │   ├── icu_locale_core v2.1.1
+│   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │   │   │   │   │   │   ├── litemap v0.8.3
+│   │   │   │   │   │   │   ├── tinystr v0.8.5
+│   │   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │   │   │   │   │   │   │   └── zerovec v0.11.9 (*)
+│   │   │   │   │   │   │   ├── writeable v0.6.4
+│   │   │   │   │   │   │   └── zerovec v0.11.9 (*)
+│   │   │   │   │   │   ├── writeable v0.6.4
+│   │   │   │   │   │   ├── yoke v0.8.4 (*)
+│   │   │   │   │   │   ├── zerofrom v0.1.8 (*)
+│   │   │   │   │   │   ├── zerotrie v0.2.5
+│   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│   │   │   │   │   │   │   ├── yoke v0.8.4 (*)
+│   │   │   │   │   │   │   └── zerofrom v0.1.8 (*)
+│   │   │   │   │   │   └── zerovec v0.11.9 (*)
+│   │   │   │   │   ├── smallvec v1.16.6
+│   │   │   │   │   └── zerovec v0.11.9 (*)
+│   │   │   │   └── icu_properties v2.1.2
+│   │   │   │       ├── icu_collections v2.1.1 (*)
+│   │   │   │       ├── icu_locale_core v2.1.1 (*)
+│   │   │   │       ├── icu_properties_data v2.1.2
+│   │   │   │       ├── icu_provider v2.1.1 (*)
+│   │   │   │       ├── zerotrie v0.2.5 (*)
+│   │   │   │       └── zerovec v0.11.9 (*)
+│   │   │   ├── smallvec v1.16.6
+│   │   │   └── utf8_iter v1.1.0
+│   │   │       └── utf_types v1.0.0
+│   │   ├── itoa v1.0.19
+│   │   ├── num-cmp v0.1.0
+│   │   ├── num-traits v0.2.19
+│   │   ├── once_cell v1.21.4
+│   │   ├── percent-encoding v2.3.2
+│   │   ├── referencing v0.33.0
+│   │   │   ├── ahash v0.8.14 (*)
+│   │   │   ├── fluent-uri v0.3.2
+│   │   │   │   ├── borrow-or-share v0.2.4
+│   │   │   │   ├── ref-cast v1.0.27
+│   │   │   │   │   └── ref-cast-impl v1.0.27 (proc-macro)
+│   │   │   │   │       ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   │       ├── quote v1.0.47 (*)
+│   │   │   │   │       └── syn v3.0.10 (*)
+│   │   │   │   └── serde v1.0.229 (*)
+│   │   │   ├── once_cell v1.21.4
+│   │   │   ├── parking_lot v0.12.5
+│   │   │   │   ├── lock_api v0.4.14
+│   │   │   │   │   └── scopeguard v1.2.0
+│   │   │   │   └── parking_lot_core v0.9.12
+│   │   │   │       ├── cfg-if v1.0.5
+│   │   │   │       ├── libc v0.2.191
+│   │   │   │       └── smallvec v1.16.6
+│   │   │   ├── percent-encoding v2.3.2
+│   │   │   └── serde_json v1.0.154
+│   │   │       ├── itoa v1.0.19
+│   │   │       ├── memchr v2.8.3
+│   │   │       ├── serde_core v1.0.229
+│   │   │       └── zmij v1.0.23
+│   │   ├── regex v1.13.2
+│   │   │   ├── aho-corasick v1.1.5 (*)
+│   │   │   ├── memchr v2.8.3
+│   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   └── regex-syntax v0.8.12
+│   │   ├── regex-syntax v0.8.12
+│   │   ├── serde v1.0.229 (*)
+│   │   ├── serde_json v1.0.154 (*)
+│   │   └── uuid-simd v0.8.0
+│   │       ├── outref v0.5.2
+│   │       ├── uuid v1.26.1
+│   │       └── vsimd v0.8.0
+│   ├── schemars v1.2.3
+│   │   ├── dyn-clone v1.0.20
+│   │   ├── ref-cast v1.0.27 (*)
+│   │   ├── schemars_derive v1.2.3 (proc-macro)
+│   │   │   ├── proc-macro2 v1.0.107 (*)
+│   │   │   ├── quote v1.0.47 (*)
+│   │   │   ├── serde_derive_internals v0.30.0
+│   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   └── syn v3.0.10 (*)
+│   │   │   └── syn v3.0.10 (*)
+│   │   ├── serde v1.0.229 (*)
+│   │   └── serde_json v1.0.154 (*)
+│   ├── serde v1.0.229 (*)
+│   ├── serde_json v1.0.154 (*)
+│   └── thiserror v2.0.21
+│       └── thiserror-impl v2.0.21 (proc-macro)
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── syn v3.0.10 (*)
+├── ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+│   ├── serde v1.0.229 (*)
+│   ├── serde_json v1.0.154 (*)
+│   ├── thiserror v2.0.21 (*)
+│   └── tokio v1.54.1
+│       ├── pin-project-lite v0.2.18
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── syn v3.0.10 (*)
+├── schemars v1.2.3 (*)
+├── serde v1.0.229 (*)
+├── serde_json v1.0.154 (*)
+└── thiserror v2.0.21 (*)
+exit 0

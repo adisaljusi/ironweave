@@ -1,0 +1,19 @@
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running tests/mcp_flow.rs (target/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+
+thread 'dropped_form_releases_graph_interrupt' (96786815) panicked at crates/ironweave-mcp/tests/mcp_flow.rs:191:9:
+assertion failed: store.load(&cp.owner).await.unwrap().interrupt.is_none()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dropped_form_releases_graph_interrupt ... FAILED
+
+failures:
+
+failures:
+    dropped_form_releases_graph_interrupt
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p ironweave-mcp --test mcp_flow`

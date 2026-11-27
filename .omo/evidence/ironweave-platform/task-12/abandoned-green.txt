@@ -1,0 +1,9 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.07s
+     Running tests/mcp_flow.rs (target/debug/deps/mcp_flow-52785e73b58afb90)
+
+running 1 test
+test dropped_form_releases_graph_interrupt ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.13s
