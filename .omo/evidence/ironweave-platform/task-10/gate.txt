@@ -1,0 +1,24 @@
+recommendation APPROVE
+blockers []
+target/debug/deps/memory-e461cd009490b012 --exact separate_history --nocapture
+
+running 1 test
+reopened SQLite per turn: A1=2 messages, B1=2 with recalled delivery, A2=4 with original history
+test separate_history ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.07s
+
+target/debug/deps/memory-e461cd009490b012 --exact isolated_memory --nocapture
+
+running 1 test
+subject and tenant misses, JSON null preserved, stale A rejected, A revisions and B intact, delivery retained
+test isolated_memory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s
+
+originalIntent and desiredOutcome: retain private thread histories while sharing deliberate user facts.
+userOutcomeReview: A/B/A turns used a registered delivery handler with ToolContext.memory(), reopening SQLite on every turn. Both adapters passed same-key tenant and subject isolation, JSON null, replacement and stale checkpoint protection. Both migration tests passed, including v3 checkpoint equality after memory open and unsupported format byte preservation.
+checked: crates/ironweave-{core,sqlite}/src/store.rs, crates/ironweave-sqlite/tests/{memory.rs,migration.rs,memory/conversation.rs}, crates/ironweave-testkit/src/storage_contract.rs and task-10 named QA logs.
+Programming and remove-ai-slops direct review: named assertions observe public outcomes, persisted data or actual dispatch as applicable. No deletion-only, tautological, implementation-mirroring tests or unnecessary production parsing found. No separate prior code-review report present in the task evidence directory. Independent checks cover the ticket criteria. Built and ran complete integration suites under cargo test --locked before concurrent workspace lockfile drift; repeated exact tests using those binaries.
+cargo test --locked -p ironweave-sqlite --test memory -- --exact separate_history --nocapture passed (1 executed)
+cargo test --locked -p ironweave-sqlite --test memory -- --exact isolated_memory --nocapture passed (1 executed)
