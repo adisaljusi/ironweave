@@ -13,6 +13,7 @@ pub struct NodeContext<V> {
     pub state: Arc<State<V>>,
     pub identity: RunIdentity,
     pub step: u64,
+    pub progress: crate::Progress,
     pub cancellation: watch::Receiver<bool>,
 }
 

@@ -1,0 +1,2 @@
+$ cargo fmt -p ironweave -p ironweave-core -p ironweave-runtime -p order-support -- --check
+exit 0

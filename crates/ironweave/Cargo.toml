@@ -9,12 +9,24 @@ publish = false
 workspace = true
 
 [dependencies]
+ironweave-runtime = { workspace = true, optional = true }
+serde_json.workspace = true
 async-stream.workspace = true
 futures-util.workspace = true
 ironweave-core.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+schemars.workspace = true
+serde.workspace = true
 ironweave-runtime = { path = "../ironweave-runtime" }
 ironweave-testkit.workspace = true
 tokio = { workspace = true, features = ["test-util"] }
+
+[features]
+default = ["agent"]
+agent = ["dep:ironweave-runtime", "ironweave-core/tools"]
+
+[[test]]
+name = "order_agent"
+required-features = ["agent"]

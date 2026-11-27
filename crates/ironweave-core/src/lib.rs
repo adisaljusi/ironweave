@@ -7,6 +7,10 @@ use thiserror::Error;
 mod message;
 mod options;
 mod streaming;
+#[cfg(feature = "tools")]
+mod tool;
+#[cfg(feature = "tools")]
+pub use tool::{PreparedTool, ToolContext, ToolError, ToolOutput, ToolRegistry};
 
 pub use message::{ContentBlock, ContentKind, Message, Role};
 pub use options::{ModelOptions, OutputSchema, ProviderMetadata, ToolDefinition};

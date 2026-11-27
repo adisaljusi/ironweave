@@ -97,7 +97,7 @@ impl<V: StateValue> Graph<V> {
             };
             let mut snap = execution.current.lock().expect("snapshot lock");
             snap.status = status.clone();
-            execution.publish(&mut snap, EventKind::Terminal(status));
+            Execution::publish(&execution.events, &mut snap, EventKind::Terminal(status));
         });
         (
             Run {
@@ -114,9 +114,9 @@ impl<V: StateValue> Graph<V> {
 }
 
 impl<V: StateValue> Execution<V> {
-    fn publish(&self, snap: &mut Snapshot<V>, kind: EventKind) {
+    fn publish(events: &broadcast::Sender<Event<V>>, snap: &mut Snapshot<V>, kind: EventKind) {
         snap.sequence += 1;
-        let _ = self.events.send(Event {
+        let _ = events.send(Event {
             state: snap.state.clone(),
             identity: snap.identity.clone(),
             step: snap.step,
@@ -149,7 +149,7 @@ impl<V: StateValue> Execution<V> {
             let mut current = self.current.lock().expect("snapshot lock");
             current.state = Arc::new(state);
             current.step += 1;
-            self.publish(&mut current, EventKind::Committed);
+            Self::publish(&self.events, &mut current, EventKind::Committed);
             next = targets;
         }
         Ok(())
@@ -177,7 +177,22 @@ impl<V: StateValue> Execution<V> {
                 while children.len() < self.limits.concurrency.get() {
                     let Some((i, name)) = work.next() else { break };
                     self.check()?;
+                    let current = self.current.clone();
+                    let events = self.events.clone();
+                    let node = name.clone();
+                    let (scope, progress) = ProgressScope::new(Box::new(move |payload| {
+                        let mut snap = current.lock().expect("snapshot lock");
+                        Self::publish(
+                            &events,
+                            &mut snap,
+                            EventKind::Custom {
+                                node: node.clone(),
+                                payload,
+                            },
+                        );
+                    }));
                     let ctx = NodeContext {
+                        progress,
                         state: snap.state.clone(),
                         identity: snap.identity.clone(),
                         step: snap.step + 1,
@@ -185,6 +200,7 @@ impl<V: StateValue> Execution<V> {
                     };
                     let plan = self.plan.clone();
                     children.spawn(async move {
+                        let _scope = scope;
                         if *ctx.cancellation.borrow() {
                             return Err(RunError::Cancelled);
                         }

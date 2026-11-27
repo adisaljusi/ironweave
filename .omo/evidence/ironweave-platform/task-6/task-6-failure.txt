@@ -1,0 +1,18 @@
+$ cargo test --locked -p ironweave --test order_agent -- --exact invalid_or_incomplete --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests/order_agent.rs (target/debug/deps/order_agent-c18b01cd9e61e904)
+
+running 1 test
+invalid: invalid arguments for tool: lookup, zero dispatched
+schema: invalid arguments for tool: lookup, zero dispatched
+unknown: unknown tool: invented, zero dispatched
+denied: tool permission denied: secret, zero dispatched
+truncated: invalid model response: model stream ended before completion, zero dispatched
+mismatch: invalid model response: incomplete or inconsistent tool arguments, zero dispatched
+changed identity: invalid model response: streamed tool call identity changed, zero dispatched
+stopped at two model calls
+test invalid_or_incomplete ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.02s
+
+exit 0

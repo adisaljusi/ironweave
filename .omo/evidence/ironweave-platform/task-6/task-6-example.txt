@@ -1,0 +1,6 @@
+$ cargo run --locked -p order-support -- --agent
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running `target/debug/order-support --agent`
+Order A-104 is processing.
+Completed 2 model calls
+exit 0

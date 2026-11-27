@@ -1,0 +1,40 @@
+$ cargo test --offline -p ironweave --test order_agent -- --exact interleaved_tools --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+error[E0432]: unresolved import `ironweave::agent`
+ --> crates/ironweave/tests/order_agent.rs:3:20
+  |
+3 | use ironweave::{*, agent::*};
+  |                    ^^^^^ could not find `agent` in `ironweave`
+
+error[E0432]: unresolved import `schemars`
+ --> crates/ironweave/tests/order_agent.rs:4:5
+  |
+4 | use schemars::JsonSchema;
+  |     ^^^^^^^^ use of unresolved module or unlinked crate `schemars`
+  |
+  = help: if you wanted to use a crate named `schemars`, use `cargo add schemars` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `serde`
+ --> crates/ironweave/tests/order_agent.rs:5:5
+  |
+5 | use serde::Deserialize;
+  |     ^^^^^ use of unresolved module or unlinked crate `serde`
+  |
+  = help: if you wanted to use a crate named `serde`, use `cargo add serde` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `serde_json`
+ --> crates/ironweave/tests/order_agent.rs:6:5
+  |
+6 | use serde_json::{Value,json};
+  |     ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`
+  |
+  = help: if you wanted to use a crate named `serde_json`, use `cargo add serde_json` to add it to your `Cargo.toml`
+
+error: cannot find attribute `serde` in this scope
+ --> crates/ironweave/tests/order_agent.rs:9:3
+  |
+9 | #[serde(deny_unknown_fields)]
+  |   ^^^^^
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "order_agent") due to 5 previous errors

@@ -31,6 +31,10 @@ pub struct Snapshot<V> {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum EventKind {
+    Custom {
+        node: String,
+        payload: serde_json::Value,
+    },
     Committed,
     Terminal(RunStatus),
 }
@@ -69,5 +73,33 @@ impl<V: Clone> Observer<V> {
         let snap = guard.clone();
         self.events = self.events.resubscribe();
         snap
+    }
+}
+
+/// Emits live node progress while its operation is active. Retained handles become inert
+/// when the node completes or is cancelled. Progress never commits state.
+#[derive(Clone)]
+pub struct Progress(std::sync::Weak<Mutex<Option<ProgressSink>>>);
+type ProgressSink = Box<dyn Fn(serde_json::Value) + Send + Sync>;
+pub(crate) struct ProgressScope(Arc<Mutex<Option<ProgressSink>>>);
+impl ProgressScope {
+    pub(crate) fn new(sink: ProgressSink) -> (Self, Progress) {
+        let active = Arc::new(Mutex::new(Some(sink)));
+        let progress = Progress(Arc::downgrade(&active));
+        (Self(active), progress)
+    }
+}
+impl Drop for ProgressScope {
+    fn drop(&mut self) {
+        self.0.lock().expect("progress lock").take();
+    }
+}
+impl Progress {
+    pub fn emit(&self, payload: serde_json::Value) {
+        if let Some(active) = self.0.upgrade() {
+            if let Some(sink) = active.lock().expect("progress lock").as_ref() {
+                sink(payload);
+            }
+        }
     }
 }

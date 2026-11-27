@@ -11,6 +11,9 @@ edition = "2024"
 rust-version = "1.85"
 
 [workspace.dependencies]
+ironweave-runtime = { path = "crates/ironweave-runtime" }
+jsonschema = { version = "0.33", default-features = false }
+schemars = "1"
 async-stream = "0.3"
 base64 = "0.22"
 futures-core = "0.3"

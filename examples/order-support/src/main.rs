@@ -1,3 +1,4 @@
+mod agent;
 use std::{env, error::Error};
 
 use ironweave::{
@@ -41,8 +42,11 @@ async fn order_status(order: &str) -> Result<ModelResponse, ModelError> {
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn Error>> {
+    if env::args_os().skip(1).eq(["--agent"]) {
+        return agent::run().await;
+    }
     if !env::args_os().skip(1).eq(["--scripted"]) {
-        return Err("usage: order-support --scripted".into());
+        return Err("usage: order-support --scripted | --agent".into());
     }
     let response = order_status("A-104").await?;
     println!("Model: {}", response.model.as_str());

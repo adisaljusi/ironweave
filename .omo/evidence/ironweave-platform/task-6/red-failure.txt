@@ -1,0 +1,25 @@
+$ cargo test --locked -p ironweave --test order_agent -- --exact invalid_or_incomplete --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.54s
+     Running tests/order_agent.rs (target/debug/deps/order_agent-c18b01cd9e61e904)
+
+running 1 test
+invalid: invalid arguments for tool: lookup, zero dispatched
+unknown: unknown tool: invented, zero dispatched
+denied: tool permission denied: secret, zero dispatched
+truncated: invalid model response: model stream ended before completion, zero dispatched
+mismatch: invalid model response: incomplete or inconsistent tool arguments, zero dispatched
+
+thread 'invalid_or_incomplete' (96413959) panicked at crates/ironweave/tests/order_agent.rs:133:84:
+changed identity: AgentOutcome { messages: [Message { role: User, content: [Text("status?")] }, Message { role: Assistant, content: [ToolCall { call_id: "v", name: "lookup", arguments: Object {"order": String("V")} }, ToolCall { call_id: "x", name: "lookup", arguments: Object {"order": String("X")} }] }, Message { role: Tool, content: [ToolResult { call_id: "v", output: "unexpected" }] }, Message { role: Tool, content: [ToolResult { call_id: "x", output: "unexpected" }] }, Message { role: Assistant, content: [Text("both found")] }], updates: {}, model_calls: 2 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test invalid_or_incomplete ... FAILED
+
+failures:
+
+failures:
+    invalid_or_incomplete
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p ironweave --test order_agent`

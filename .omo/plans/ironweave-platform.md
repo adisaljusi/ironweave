@@ -165,7 +165,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: An unsupported modality or schema request gives a typed failure; a truncated Anthropic block, refusal and malformed JSON remain distinguishable. No success event follows an incomplete block. Run `cargo test --locked -p ironweave-anthropic --test messages_wire -- --exact unsupported_or_truncated --nocapture`. Evidence `E/task-5-failure.txt`.
   - Commit: Y | `feat(anthropic): qualify a second provider before stabilizing the model contract`
 
-- [ ] 6. Run the order lookup agent on the graph executor
+- [x] 6. Run the order lookup agent on the graph executor
   - Recommended task executor category: deep-high — Couples typed registration, correlation and streaming to a single scheduler.
   - Closes: GAP-1, GAP-2, GAP-4. Wave 3. Blocked by: 2, 3. Blocks: 7, 8, 9, 11, 14.
   - References: A §§ Contracts, One execution engine; L rows 6, 8; S § Library choices. Write paths: `crates/ironweave-core/src/tool.rs`, `crates/ironweave/src/agent.rs`, `examples/order-support/src`, `crates/ironweave/tests/order_agent.rs`.

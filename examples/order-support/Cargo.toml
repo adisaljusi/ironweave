@@ -9,6 +9,9 @@ publish = false
 workspace = true
 
 [dependencies]
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 ironweave.workspace = true
 ironweave-testkit.workspace = true
 tokio.workspace = true

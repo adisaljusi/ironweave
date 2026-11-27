@@ -3,3 +3,6 @@
 pub mod composition;
 
 pub use ironweave_core::*;
+
+#[cfg(feature = "agent")]
+pub mod agent;
