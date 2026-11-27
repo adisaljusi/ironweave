@@ -17,11 +17,11 @@
 **Risk:** High. A worker can die after an external system accepts an order change and before the local record is saved. Recovery must preserve that uncertainty or demonstrate that a retry is safe.
 **Approved decisions:** Start inside a Rust application, use one execution engine, test the public behavior first, and prove each provider and storage backend separately.
 
-Next, choose execution in the existing checkout or an independent high-accuracy review of this plan.
+Execution starts in the existing checkout when the owner requests it.
 
 ---
 
-> XL effort, high recovery risk. Twenty-one delivery tasks across eight implementation waves, followed by four independent verification tasks.
+> XL effort, high recovery risk. Twenty-one delivery tasks across nine implementation waves, followed by four independent verification tasks.
 
 ## Scope
 ### Affected user and ideal state
@@ -84,12 +84,13 @@ Exclude Python import or expression-language compatibility, wholesale legacy cha
 - **Wave 2** — 2 (Stream an OpenAI response through the public model interface), 3 (Execute a deterministic stateful graph with bounded parallel branches).
 - **Wave 3** — 4 (Render, batch and parse a fixed prompt workflow), 5 (Qualify a second provider before stabilizing the model contract), 6 (Run the order lookup agent on the graph executor).
 - **Wave 4** — 7 (Return validated structured responses across both model strategies), 8 (Approve an order change and recover its outcome after a process crash), 11 (Retrieve cited evidence from both an explicit workflow and an agent), 14 (Inspect a run and its cost without exposing payloads).
-- **Wave 5** — 9 (Apply per-run middleware and typed decision policies), 10 (Keep conversation history and cross-thread memory independently), 12 (Call a discovered MCP tool and answer its request for input), 15 (Cache equivalent model requests without sharing private results), 16 (Recover queued work safely across two PostgreSQL workers), 17 (Turn a failed support run into an offline regression experiment).
-- **Wave 6** — 13 (Delegate to two specialists, then hand off the next turn), 18 (Submit, reconnect to and authorize a durable remote run).
-- **Wave 7** — 19 (Operate the same remote run from Rust and the CLI), 20 (Inspect and review a durable run in Studio).
-- **Wave 8** — 21 (Qualify the full order-support workflow and publish the capability matrix).
+- **Wave 5** — 9 (Apply per-run middleware and typed decision policies), 10 (Keep conversation history and cross-thread memory independently), 12 (Call a discovered MCP tool and answer its request for input), 15 (Cache equivalent model requests without sharing private results), 17 (Turn a failed support run into an offline regression experiment).
+- **Wave 6** — 13 (Delegate to two specialists, then hand off the next turn), 16 (Recover queued work safely across two PostgreSQL workers).
+- **Wave 7** — 18 (Submit, reconnect to and authorize a durable remote run).
+- **Wave 8** — 19 (Operate the same remote run from Rust and the CLI), 20 (Inspect and review a durable run in Studio).
+- **Wave 9** — 21 (Qualify the full order-support workflow and publish the capability matrix).
 
-Waves group dependency-ready tasks, not independent Git branches. A single integrator serializes workspace registration, shared module exports, lockfile changes and direct pushes. Work that would edit the same file concurrently is queued within its wave. Assign distinct fixture ports using ephemeral listeners. The final verification wave follows wave 8.
+Waves group dependency-ready tasks in the existing checkout. A single integrator serializes workspace registration, shared module exports, lockfile changes and direct pushes. Work that would edit the same file concurrently is queued within its wave. Assign distinct fixture ports using ephemeral listeners. The final verification wave follows wave 9.
 
 ### Dependency matrix
 | Todo | Writes (files, shared state) | Depends on (reason) | Blocks |
@@ -103,13 +104,13 @@ Waves group dependency-ready tasks, not independent Git branches. A single integ
 | 7 | `crates/ironweave/src/structured.rs`, `crates/ironweave/tests/structured.rs` | 5 (second adapter capability profiles), 6 (agent tool strategy) | 9, 15, 21 |
 | 8 | `crates/ironweave-runtime/src/{checkpoint,interrupt,effect}.rs`, `crates/ironweave-sqlite`, `examples/order-support/src/recovery.rs` | 6 (order agent, call identity and graph events) | 10, 12, 16 |
 | 9 | `crates/ironweave/src/{middleware,decisions}.rs`, `crates/ironweave/tests/policy.rs` | 7 (typed model results), 6 (agent and tool hooks) | 13, 21 |
-| 10 | `crates/ironweave-core/src/store.rs`, `crates/ironweave-sqlite/src/store.rs`, `crates/ironweave-sqlite/tests/memory.rs` | 8 (thread identity and SQLite/checkpoint fixtures) | 18 |
+| 10 | `crates/ironweave-core/src/store.rs`, `crates/ironweave-sqlite/src/store.rs`, `crates/ironweave-sqlite/tests/memory.rs` | 8 (thread identity and SQLite/checkpoint fixtures) | 16, 18 |
 | 11 | `crates/ironweave-retrieval`, `fixtures/orders/policies` | 4 (fixed prompt workflows), 6 (agent tool interface) | 17, 21 |
 | 12 | `crates/ironweave-mcp`, `fixtures/mcp` | 8 (interrupted calls and external result correlation) | 21 |
 | 13 | `crates/ironweave/src/harness`, `crates/ironweave/tests/delegation.rs` | 9 (policy wrappers and run-specific tool availability) | 21 |
 | 14 | `crates/ironweave-observe`, `fixtures/telemetry` | 6 (model/tool events on the shared scheduler) | 17, 18 |
 | 15 | `crates/ironweave/src/cache.rs`, `crates/ironweave/tests/model_cache.rs` | 5 (two distinct model adapters), 7 (schema/strategy in the request) | 21 |
-| 16 | `crates/ironweave-postgres`, `compose.yaml`, `crates/ironweave-postgres/migrations` | 8 (checkpoint, approvals and effect invariants) | 18 |
+| 16 | `crates/ironweave-postgres`, `compose.yaml`, `crates/ironweave-postgres/migrations` | 8 (checkpoint, approvals and effect invariants), 10 (shared namespaced store contract and conformance cases) | 18 |
 | 17 | `crates/ironweave-eval`, `fixtures/evals/order-support` | 14 (trace records as sampled production input), 11 (retrieval target and independent evidence) | 20, 21 |
 | 18 | `crates/ironweave-server`, `docs/protocol/v1.md`, `fixtures/server` | 16 (transactional queue, checkpoint and memory adapters), 14 (trace and cost records), 10 (store namespace contract) | 19, 20 |
 | 19 | `crates/ironweave-client`, `crates/ironweave-cli` | 18 (versioned remote protocol and test service) | 21 |
@@ -189,6 +190,7 @@ Waves group dependency-ready tasks, not independent Git branches. A single integ
   - Deliverable: Provide in-memory and SQLite checkpoint adapters. Use transactional compare-and-swap revisions and versioned persisted graph/state IDs, next work, interrupts and effect receipts. Expose new invocation, resume and deliberate fork/replay distinctly; deliberate replay gets a new branch and fresh approval for a new write. Persist effect intent before dispatch; deduplicate using the receiver's operation key, or persist an unknown outcome and require reconciliation. Bind approve/edit/reject/direct-answer and external-tool completion to interrupt, validated arguments, call and revision. Recheck order version before applying a delayed change. Keep all fixtures synthetic.
   - Acceptance and happy-path QA: Approve an edit, kill a child process after an independent receiver has accepted the change and before checkpoint acknowledgment, reopen the same database, and continue. Receiver ledger records one mutation and the same key on retry. Completed read results survive. Exercise reject, human answer and headless result under the original call ID. Run `cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact resume_after_kill --nocapture`. Evidence `E/task-8-happy.txt`.
   - Failure-path QA: On an unkeyed receiver repeated process restarts preserve one dispatch attempt and a reconciliation state. Stale/duplicate approvals, a mismatched graph or schema revision and invalid edits cannot dispatch. Re-read a changed order version and require a new decision. Run `cargo test --locked -p ironweave-sqlite --test order_recovery -- --exact uncertain_effect --nocapture`. Evidence `E/task-8-failure.txt`.
+  - In the same `uncertain_effect` test, hold the reply after the receiver commits the write, cancel through the public run handle, then reopen the database in a fresh process. For the keyed receiver, resolve the accepted effect using its original key and verify a durable receipt. For the unkeyed receiver, verify a durable reconciliation state across two recovery attempts. In both cases inspect the receiver's independent ledger for exactly one mutation and the queued follow-up tool's invocation count for zero. Include both observations in `E/task-8-failure.txt`.
   - Commit: Y | `feat(recovery): approve an order change and recover its outcome after a process crash`
 
 - [ ] 9. Apply per-run middleware and typed decision policies
@@ -202,7 +204,7 @@ Waves group dependency-ready tasks, not independent Git branches. A single integ
 
 - [ ] 10. Keep conversation history and cross-thread memory independently
   - Recommended task executor category: unspecified-high — Separates two storage contracts through user-visible queries.
-  - Closes: GAP-3. Wave 5. Blocked by: 8. Blocks: 18.
+  - Closes: GAP-3. Wave 5. Blocked by: 8. Blocks: 16, 18.
   - References: L row 9; G § LangGraph persistence; A § Memory and retrieval. Write paths: `crates/ironweave-core/src/store.rs`, `crates/ironweave-sqlite/src/store.rs`, `crates/ironweave-sqlite/tests/memory.rs`.
   - Deliverable: Implement in-memory and SQLite namespaced key/value stores, with tenant and subject identifiers distinct from thread IDs. Supply an explicit store handle in host context. A new turn on an existing thread sees its committed history; sharing a user namespace across two threads shares only the memory explicitly written there.
   - Acceptance and happy-path QA: Persist a preference in thread A, reopen the database, and read it in a new thread B for the same user. B starts without A's transcript; a subsequent turn on A still sees A's history. Run `cargo test --locked -p ironweave-sqlite --test memory -- --exact separate_history --nocapture`. Evidence `E/task-10-happy.txt`.
@@ -256,7 +258,7 @@ Waves group dependency-ready tasks, not independent Git branches. A single integ
 
 - [ ] 16. Recover queued work safely across two PostgreSQL workers
   - Recommended task executor category: deep-high — Worker fencing, checkpoints and effect identity share a transaction boundary.
-  - Closes: GAP-2, GAP-6. Wave 5. Blocked by: 8. Blocks: 18.
+  - Closes: GAP-2, GAP-6. Wave 6. Blocked by: 8, 10. Blocks: 18.
   - References: G §§ Persistence adapters, Tool executor and application; A §§ Checkpoints and effects, Decisions; SQLx drivers. Write paths: `crates/ironweave-postgres`, `compose.yaml`, `crates/ironweave-postgres/migrations`.
   - Deliverable: Implement PostgreSQL checkpoint/effect/store and run queue adapters using SQLx migrations. Persist tenant/run, owner epoch, lease expiry and expected checkpoint revision. Claim work transactionally; each state transition verifies epoch and revision in the transaction. Make submission, terminal state and effect receipts idempotent within their scopes. Provide a test-only Postgres service with a health check and isolated disposable schemas. Drive expiry by fixture-controlled database timestamps. Qualify memory and checkpoint behavior using the shared storage contract.
   - Acceptance and happy-path QA: Use independent connections and subprocess workers against real PostgreSQL. Kill holder A at a dispatch barrier; advance the lease, B claims and completes. Public run state and receiver ledger show one terminal transition and one keyed mutation. Run `cargo test --locked -p ironweave-postgres --test leased_runs -- --exact worker_takeover --nocapture`. Evidence `E/task-16-happy.txt`.
@@ -274,7 +276,7 @@ Waves group dependency-ready tasks, not independent Git branches. A single integ
 
 - [ ] 18. Submit, reconnect to and authorize a durable remote run
   - Recommended task executor category: deep-high — A consistent tenant boundary spans queue, recovery and streaming.
-  - Closes: GAP-2, GAP-3, GAP-5, GAP-6. Wave 6. Blocked by: 16, 14, 10. Blocks: 19, 20.
+  - Closes: GAP-2, GAP-3, GAP-5, GAP-6. Wave 7. Blocked by: 16, 14, 10. Blocks: 19, 20.
   - References: G §§ Agent Server, Deployment; A §§ Runs and streams, Operations and privacy; S § Workspace. Write paths: `crates/ironweave-server`, `docs/protocol/v1.md`, `fixtures/server`.
   - Deliverable: Expose an Axum JSON/HTTP API under /v1 for threads, submit/get/cancel runs, events via SSE, interrupt decisions, thread memory, checkpoints and trace inspection. Use a host-provided bearer credential resolver with a static config-backed implementation for self-hosting; derive tenant from auth. Support tenant-scoped Idempotency-Key, immutable run/interrupt IDs, expected revision and run-local event cursors. Same key with conflicting body returns conflict. Persist committed events for reconnect; expired cursors return an explicit resync response and an authorized snapshot path. Host SQLx-backed workers separately from the HTTP request lifecycle; supply a self-hosted runbook and health/readiness endpoints.
   - Acceptance and happy-path QA: Drop the first submission reply after commit, retry, and see the same run ID. Disconnect the SSE client, restart the server, reconnect by cursor, see a pending approval once, and resume to the expected final state. Exercise expired-cursor resync. Run `cargo test --locked -p ironweave-server --test remote_runs -- --exact lost_reply_and_resume --nocapture`. Evidence `E/task-18-happy.txt`.
@@ -283,7 +285,7 @@ Waves group dependency-ready tasks, not independent Git branches. A single integ
 
 - [ ] 19. Operate the same remote run from Rust and the CLI
   - Recommended task executor category: unspecified-high — Exercises two client surfaces over the published protocol.
-  - Closes: GAP-6. Wave 7. Blocked by: 18. Blocks: 21.
+  - Closes: GAP-6. Wave 8. Blocked by: 18. Blocks: 21.
   - References: G § Deployment, SDK, CLI and studio; A § Server, CLI, and Studio. Write paths: `crates/ironweave-client`, `crates/ironweave-cli`.
   - Deliverable: Ship a reusable Rust HTTP client and a binary named ironweave. Provide run submit, status, watch, cancel and approve/edit/reject, with machine-readable JSON mode, stable exit status and caller-supplied endpoint/token. Support cursor resume through the client. Exercise a real CLI process against the fixture service. Document invocation and how to inject credentials outside arguments.
   - Acceptance and happy-path QA: Submit via Rust, inspect and approve via CLI, then await completion from the original client. CLI stdout contains the same durable ID and terminal state as the SDK. Run `cargo test --locked -p ironweave-cli --test remote_cli -- --exact sdk_then_cli --nocapture`. Evidence `E/task-19-happy.txt`.
@@ -292,17 +294,18 @@ Waves group dependency-ready tasks, not independent Git branches. A single integ
 
 - [ ] 20. Inspect and review a durable run in Studio
   - Recommended task executor category: visual-engineering — Requires browser interaction and real state across reconnects.
-  - Closes: GAP-5, GAP-6. Wave 7. Blocked by: 18, 17. Blocks: 21.
+  - Closes: GAP-5, GAP-6. Wave 8. Blocked by: 18, 17. Blocks: 21.
   - References: G § LangSmith Studio; A § Server, CLI, and Studio. Write paths: `studio`, `crates/ironweave-server/src/studio.rs`, `crates/ironweave-server/tests/studio_api.rs`.
   - Deliverable: Serve a same-origin browser client from the self-hosted server. Show graph, step history, event lag, trace detail, thread state, pending approvals, and experiment comparisons. Use browser-native HTML/ES modules and accessible controls, with a small read/run API for tenant-owned experiment and graph views. Make approve, edit, reject and reconnect accessible from the UI. Keep auth ephemeral in the fixture session and make remote state authoritative. Configure Playwright for the real service/DB fixture, including keyboard and narrow-viewport runs.
   - Acceptance and happy-path QA: Studio API returns the compiled graph, trace, pending edit and experiment comparison for A's run. In a real browser edit one argument, approve, reload and observe a single successful mutation and the same terminal ID. Run `cargo test --locked -p ironweave-server --test studio_api -- --exact inspect_pending --nocapture`. Evidence `E/task-20-happy.txt`.
   - Failure-path QA: A stale tab cannot replay approval. Reconnect an interrupted stream, display recovered state, and handle an unauthorized/expired session without exposing cached tenant data. Test server routes and real browser interactions. Run `cargo test --locked -p ironweave-server --test studio_api -- --exact stale_view --nocapture`. Evidence `E/task-20-failure.txt`.
+  - In `stale_view`, first confirm tenant A can read its graph and experiment comparison. With a valid tenant B credential, request both known A IDs and independently generated nonexistent IDs from the same routes. Compare HTTP status and public error content for each pair, and assert that neither protected graph labels nor experiment results appear. Record the paired responses in `E/task-20-failure.txt`.
   - Browser QA: from `studio/` run `npm ci` and `npx playwright test tests/review.spec.ts --project=chromium --trace on`. Include the cross-surface browser fixture, keyboard approval and a 390px viewport; retain the report and screenshots under `E/task-20-browser/`.
   - Commit: Y | `feat(studio): inspect and review a durable run in Studio`
 
 - [ ] 21. Qualify the full order-support workflow and publish the capability matrix
   - Recommended task executor category: unspecified-high — Reconciles every capability claim with executable cross-surface evidence.
-  - Closes: GAP-1, GAP-2, GAP-3, GAP-4, GAP-5, GAP-6. Wave 8. Blocked by: 4, 7, 9, 11, 12, 13, 15, 17, 19, 20. Blocks: F1–F4.
+  - Closes: GAP-1, GAP-2, GAP-3, GAP-4, GAP-5, GAP-6. Wave 9. Blocked by: 4, 7, 9, 11, 12, 13, 15, 17, 19, 20. Blocks: F1–F4.
   - References: L rows 1–16; A § Contracts; G § Proposed responsibilities; S § Workspace; T. Write paths: `docs/support-matrix.md`, `README.md`, `examples/order-support`, `qa/order-support`, `.github/workflows/ci.yml`.
   - Deliverable: Demonstrate the same synthetic support workflow embedded and remotely. Populate the 16-row support matrix per model, adapter and deployment, with outcome, date, source, exact reproducer and limits. Separate scripted/HTTP fixture coverage from a dated live run for a named provider/model. Include opt-in live smoke commands, record absent credentials as unverified, and document unsupported legacy/catalog coverage explicitly. Wire exact per-target checks, all-feature/minimal/MSRV builds, PostgreSQL and browser suites into CI; publish evidence from a clean run. Update the README with usable commands and honest supported scope.
   - Acceptance and happy-path QA: An SDK run looks up A-104, cites a policy, obtains approval, applies one change and emits a trace used in an experiment. Repeat remotely: SDK submits, Studio inspects the pending decision, CLI approves, and all three read the same run and end state. Run `cargo test --locked -p order-support --test qualified_flow -- --exact complete_order --nocapture`. Evidence `E/task-21-happy.txt`.
@@ -332,11 +335,11 @@ Use the local Markdown tracker under `.scratch/ironweave-platform/`. Keep `spec.
 | IS | Delivering todo(s) | Proving QA scenario | Evidence |
 | --- | --- | --- | --- |
 | IS-1 | 1, 2, 4–7, 15, 21 | Downstream invocation, bounded batch, two wire protocols, independently validated results and cache isolation | `E/task-1-happy.txt`, `E/task-5-failure.txt`, `E/task-7-happy.txt`, `E/task-15-failure.txt` |
-| IS-2 | 3, 6, 8, 16, 21 | Reverse branch order, correlate tool deltas, kill after receiver acknowledgment, reject a stale worker | `E/task-3-happy.txt`, `E/task-6-happy.txt`, `E/task-8-failure.txt`, `E/task-16-failure.txt` |
+| IS-2 | 3, 6, 8, 16, 21 | Reverse branch order, correlate tool deltas, kill or cancel after the receiver commits, reconcile without a second mutation, reject a stale worker | `E/task-3-happy.txt`, `E/task-6-happy.txt`, `E/task-8-failure.txt`, `E/task-16-failure.txt` |
 | IS-3 | 10, 11, 18 | Reopen conversation, see only scoped preferences, cite the correct policy through two retrieval paths | `E/task-10-happy.txt`, `E/task-10-failure.txt`, `E/task-11-happy.txt` |
 | IS-4 | 6–9, 12, 13, 15, 21 | Denied dispatch yields zero calls, MCP elicitation resumes correctly, specialist handoff narrows context | `E/task-9-failure.txt`, `E/task-12-happy.txt`, `E/task-13-happy.txt`, `E/F1-compliance.md` |
 | IS-5 | 14, 17, 20 | Inspect linked spans and known or unknown cost, promote a redacted failure and reproduce the regression | `E/task-14-happy.txt`, `E/task-14-failure.txt`, `E/task-17-happy.txt`, `E/task-20-browser/` |
-| IS-6 | 16, 18–21 | Lose a submit reply, reconnect by cursor, inspect in Studio and decide in CLI, deny a second tenant access | `E/task-18-happy.txt`, `E/task-18-failure.txt`, `E/task-21-cross-client/`, `E/F3-cross-client/` |
+| IS-6 | 16, 18–21 | Lose a submit reply, reconnect by cursor, inspect in Studio and decide in CLI, verify tenant isolation including graph and experiment reads | `E/task-18-happy.txt`, `E/task-18-failure.txt`, `E/task-20-failure.txt`, `E/task-21-cross-client/`, `E/F3-cross-client/` |
 
 **Framework qualification crosswalk.** The row IDs follow L in source order. Task 21 records observed results per capability, provider/model, and deployment. Use fixture-verified, live-verified (dated), unsupported, or outside baseline as appropriate. Group membership alone confers no support.
 

@@ -1,9 +1,10 @@
 ---
 slug: ironweave-platform
-status: plan-written
+status: native-review-approved
 intent: clear
-review_required: false
-pending-action: deliver .omo/plans/ironweave-platform.md and await execution or optional high-accuracy review
+review_required: true
+review_scope: native-and-local
+pending-action: await an explicit request to start implementation
 approach: SDK-first Rust platform with one graph executor, delivered in runnable vertical slices across the full capability map
 ---
 
@@ -74,6 +75,22 @@ The owner's explicit “yes” confirmed the order-support reference application
 
 ## Approval gate
 status: approved
-Plan authored at `.omo/plans/ironweave-platform.md`. Metis identified gaps in remote submission and reconnect, scale/spend evidence, uncertain writes and stale workers, provider qualification, and cross-client tenant isolation. Tasks 3, 5, 8, 12, 14, 16, 18 and 21 incorporate those findings. Approval covers planning; execution or the optional independent review is the next owner choice.
+Plan authored at `.omo/plans/ironweave-platform.md`. Metis identified gaps in remote submission and reconnect, scale/spend evidence, uncertain writes and stale workers, provider qualification, and cross-client tenant isolation. Tasks 3, 5, 8, 12, 14, 16, 18 and 21 incorporate those findings. The owner subsequently chose native review and local checks. Execution awaits a separate request.
 <!-- When exploration is exhausted and unknowns are answered, set status: awaiting-approval. -->
 <!-- That durable record is the loop guard: on a later turn read it and resume at the gate instead of re-running exploration. -->
+
+## Plan review
+
+The owner requested **native Momus review and local checks only** after the independent CLI network request was denied. The CLI produced no verdict. The review scope below reflects that choice.
+
+| Round | Reviewer | Plan SHA-256 | Result |
+| --- | --- | --- | --- |
+| 1 | Native Momus, `/root/momus_accuracy_r1` | `756a5bb97703a51964d987552a05157c6c430d86d2d8e2d93a626d5c292b26c9` | ITERATE. Accepted three findings: task 16 needs task 10, cancellation after an accepted write needs a recovery check, and Studio graph/experiment reads need cross-tenant coverage. |
+| 1 | Isolated Codex CLI, `gpt-5.6-sol`, xhigh, read-only, `exec:95485` | `756a5bb97703a51964d987552a05157c6c430d86d2d8e2d93a626d5c292b26c9` | Inconclusive. DNS failed inside the sandbox, automatic approval denied network escalation, and the owner chose native review only. |
+| 2 | Native Momus, `/root/momus_accuracy_r2` | `314752b9286f3a383dfc342efc8e8d1e1b94032cab49c3c1a2c425642b4e3d93` | OKAY. All three findings closed on the revised plan. |
+
+Round-one native receipt: round `ca612e34-786c-4db1-875d-d43d487742c1`, launch `64639d75-81e1-4bd4-8c36-594160ba61ca`. The CLI had a separate isolated workspace and runtime, launch `70ebe6d7-25ba-4151-bcbd-da2987d6a892`. It exited without a model response.
+
+Round two verified the three recorded fixes against `314752b9286f3a383dfc342efc8e8d1e1b94032cab49c3c1a2c425642b4e3d93`. Round `9abe8732-86b3-4200-a096-3ebb6cdadb50`, launch `881a709a-5ff2-4901-b267-c4802c27af13`, target `.omo/plans/ironweave-platform.md`, runtime home null. Native reviewer receipt `/root/momus_accuracy_r2`, verdict **OKAY**. All three findings were closed and no blockers remained.
+
+Local checks independently verified all 21 task IDs, 40 dependencies and their reverse links, the nine-wave schedule, 42 named QA commands, four final verifiers, six outcome rows, 16 capability rows, and seven local document references. The revised plan was read and hashed again after the verdict. These checks validate the plan; product tests run during implementation.
