@@ -1,0 +1,21 @@
+[package]
+name = "ironweave-eval"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ironweave-core.workspace = true
+ironweave-observe = { path = "../ironweave-observe" }
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+
+[dev-dependencies]
+ironweave-runtime.workspace = true
+ironweave-retrieval = { path = "../ironweave-retrieval" }
+
+[lints]
+workspace = true

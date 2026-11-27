@@ -1,0 +1,11 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+error[E0432]: unresolved import `ironweave_eval::ModelJudge`
+  --> crates/ironweave-eval/tests/experiment.rs:60:35
+   |
+60 |     use ironweave_eval::{Dataset, ModelJudge};
+   |                                   ^^^^^^^^^^ no `ModelJudge` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave-eval` (test "experiment") due to 1 previous error

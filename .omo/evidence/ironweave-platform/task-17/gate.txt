@@ -1,0 +1,28 @@
+recommendation APPROVE
+blockers []
+originalIntent / desiredOutcome: Pin a retrieval regression to one example, promote a reviewed failed run, and replay it.
+userOutcomeReview: Both public tests exercised real graph retrieval with separately maintained gold fixtures. Archive identities include tenant and experiment/dataset identity. Historic revisions survive conflict and reopen. Rate limit, low score and missing reference were independently observable.
+checkedArtifacts: crates/ironweave-eval/src/archive.rs, tests/experiment.rs and tests/support/mod.rs under that crate, fixtures/evals/order-support/v1.json, task-17/verification.md, archive and inspect.py.
+Programming / remove-ai-slops: The named cases exercise public outputs, recorded effects and independently authored fixture answers. No deletion-only, tautological, copied-implementation or source-text tests observed. Archive path component encoding has a concrete tenant/path isolation purpose.
+evidenceGaps: No separate code review artifact identifies the skill pass. Direct review completed. Live provider outside this criterion.
+
+running 1 test
+pinned revision=1 [{"example_id":"order-return","baseline":{"status":"scored","score":100},"candidate":{"status":"scored","score":100},"change":"unchanged"},{"example_id":"order-delivery","baseline":{"status":"scored","score":100},"candidate":{"status":"scored","score":0},"change":"regressed"}]
+sampled trace=a16e231c4dd19d6e794708b012a49b27 revision=2 examples=3 promoted=production-delivery score=Scored { score: Score(0) }
+test regression_detected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.04s
+
+
+running 1 test
+historic revision=1 examples=2 delivery score=Scored { score: Score(100) }; new revision=2 evaluator=Version { name: "reference-judge/fixture", version: "1" } results={"order-delivery":{"output":{"citation":{"chunk_id":"bytes-40-95","source_id":"delivery"},"quote":"Delivery note changes require approval before dispatch."},"assessment":{"status":"evaluator_error","reason":"provider rate limit reached"}},"order-return":{"output":{"citation":{"chunk_id":"bytes-60-98","source_id":"returns"},"quote":"Return labels expire after seven days."},"assessment":{"status":"scored","score":100}},"unreviewed":{"output":{"citation":{"chunk_id":"bytes-0-59","source_id":"returns"},"quote":"Unopened parcels qualify for a refund within fourteen days."},"assessment":{"status":"incomplete","reason":"missing reference"}}}
+test evaluation_failure ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.04s
+
+archive/73686f70/datasets/6f726465722d737570706f7274/1.json verified source bytes and redaction
+archive/73686f70/datasets/6f726465722d737570706f7274/2.json verified source bytes and redaction
+archive/73686f70/experiments/626173656c696e65.json verified source bytes and redaction
+archive/73686f70/experiments/63616e646964617465.json verified source bytes and redaction
+archive/73686f70/experiments/657870616e646564.json verified source bytes and redaction
+3 experiments, 2 dataset revisions, one regression (order-delivery), replay score 0

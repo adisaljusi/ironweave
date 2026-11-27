@@ -1,0 +1,27 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+error[E0432]: unresolved imports `ironweave_eval::Dataset`, `ironweave_eval::Example`, `ironweave_eval::TargetConfig`
+ --> crates/ironweave-eval/tests/support/mod.rs:1:22
+  |
+1 | use ironweave_eval::{Dataset, Example, TargetConfig};
+  |                      ^^^^^^^  ^^^^^^^  ^^^^^^^^^^^^ no `TargetConfig` in the root
+  |                      |        |
+  |                      |        no `Example` in the root
+  |                      no `Dataset` in the root
+
+error[E0432]: unresolved imports `ironweave_eval::Archive`, `ironweave_eval::Assessment`, `ironweave_eval::Change`, `ironweave_eval::ExactMatch`
+ --> crates/ironweave-eval/tests/experiment.rs:2:22
+  |
+2 | use ironweave_eval::{Archive, Assessment, Change, ExactMatch};
+  |                      ^^^^^^^  ^^^^^^^^^^  ^^^^^^  ^^^^^^^^^^ no `ExactMatch` in the root
+  |                      |        |           |
+  |                      |        |           no `Change` in the root
+  |                      |        no `Assessment` in the root
+  |                      no `Archive` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave-eval` (test "experiment") due to 2 previous errors

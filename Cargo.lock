@@ -985,6 +985,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "ironweave-eval"
+version = "0.1.0"
+dependencies = [
+ "ironweave-core",
+ "ironweave-observe",
+ "ironweave-retrieval",
+ "ironweave-runtime",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "ironweave-mcp"
 version = "0.1.0"
 dependencies = [

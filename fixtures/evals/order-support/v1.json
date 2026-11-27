@@ -1,0 +1,12 @@
+[
+  {
+    "id": "order-return",
+    "input": "return labels expire",
+    "reference": {"citation":{"source_id":"returns","chunk_id":"bytes-60-98"},"quote":"Return labels expire after seven days."}
+  },
+  {
+    "id": "order-delivery",
+    "input": "delivery note changes",
+    "reference": {"citation":{"source_id":"delivery","chunk_id":"bytes-40-95"},"quote":"Delivery note changes require approval before dispatch."}
+  }
+]

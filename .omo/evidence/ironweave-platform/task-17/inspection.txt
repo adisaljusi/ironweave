@@ -1,0 +1,7 @@
++zsh:38> python3 .omo/evidence/ironweave-platform/task-17/inspect.py
+archive/73686f70/datasets/6f726465722d737570706f7274/1.json verified source bytes and redaction
+archive/73686f70/datasets/6f726465722d737570706f7274/2.json verified source bytes and redaction
+archive/73686f70/experiments/626173656c696e65.json verified source bytes and redaction
+archive/73686f70/experiments/63616e646964617465.json verified source bytes and redaction
+archive/73686f70/experiments/657870616e646564.json verified source bytes and redaction
+3 experiments, 2 dataset revisions, one regression (order-delivery), replay score 0

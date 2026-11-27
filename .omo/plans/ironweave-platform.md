@@ -265,7 +265,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Release the paused A after B takes ownership. Stale checkpoint, approval and completion attempts are rejected. Concurrent starts with the same scoped request key return one run; an unkeyed unknown effect cannot be retried silently. Run `cargo test --locked -p ironweave-postgres --test leased_runs -- --exact stale_fence --nocapture`. Evidence `E/task-16-failure.txt`.
   - Commit: Y | `feat(workers): recover queued work safely across two PostgreSQL workers`
 
-- [ ] 17. Turn a failed support run into an offline regression experiment
+- [x] 17. Turn a failed support run into an offline regression experiment
   - Recommended task executor category: unspecified-high — Links observable traces, versioned examples and independent scores.
   - Closes: GAP-5. Wave 5. Blocked by: 14, 11. Blocks: 20, 21.
   - References: G § LangSmith Evaluation; A § Observability and evaluation. Write paths: `crates/ironweave-eval`, `fixtures/evals/order-support`.

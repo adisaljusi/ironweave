@@ -8,9 +8,11 @@ Let an operator score sampled runs without delaying completion, promote a redact
 
 ## Acceptance criteria
 
-- [ ] Comparing two targets on a pinned dataset identifies precisely the order example whose cited answer regressed. A sampled failure can be redacted, added to a new revision and rerun.
-- [ ] A missing reference or failed evaluator produces an explicit incomplete or error result. Historic experiment inputs and scores stay tied to the original dataset revision. The regression is reproducible offline.
+- [x] Comparing two targets on a pinned dataset identifies precisely the order example whose cited answer regressed. A sampled failure can be redacted, added to a new revision and rerun.
+- [x] A missing reference or failed evaluator produces an explicit incomplete or error result. Historic experiment inputs and scores stay tied to the original dataset revision. The regression is reproducible offline.
 
 [Spec](../spec.md) · [Plan task 17](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 17 evidence](../../../.omo/evidence/ironweave-platform/task-17/)

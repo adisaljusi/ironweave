@@ -1,0 +1,49 @@
+evaluation.rs std::cmp::Ordering::Less => Change::Regressed -> std::cmp::Ordering::Less => Change::Unchanged
+cargo test --locked -p ironweave-eval --test experiment -- --exact regression_detected --nocapture
+   Compiling ironweave-runtime v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-eval-sensitivity-ps9oxwsv/crates/ironweave-runtime)
+   Compiling ironweave-observe v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-eval-sensitivity-ps9oxwsv/crates/ironweave-observe)
+   Compiling ironweave-retrieval v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-eval-sensitivity-ps9oxwsv/crates/ironweave-retrieval)
+   Compiling ironweave-eval v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-eval-sensitivity-ps9oxwsv/crates/ironweave-eval)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.26s
+     Running tests/experiment.rs (/Users/adis.aljusi/repos/personal/ironweave/target/debug/deps/experiment-d00dcfe38ac0fb10)
+
+running 1 test
+
+thread 'regression_detected' (96861156) panicked at crates/ironweave-eval/tests/experiment.rs:33:5:
+assertion `left == right` failed
+  left: [("order-return", Unchanged), ("order-delivery", Unchanged)]
+ right: [("order-return", Unchanged), ("order-delivery", Regressed)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test regression_detected ... FAILED
+
+failures:
+
+failures:
+    regression_detected
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p ironweave-eval --test experiment`
+
+judge.rs Err(error) => Assessment::EvaluatorError -> Err(error) => Assessment::Incomplete
+cargo test --locked -p ironweave-eval --test experiment -- --exact evaluation_failure --nocapture
+   Compiling ironweave-eval v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-eval-sensitivity-ps9oxwsv/crates/ironweave-eval)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running tests/experiment.rs (/Users/adis.aljusi/repos/personal/ironweave/target/debug/deps/experiment-d00dcfe38ac0fb10)
+
+running 1 test
+
+thread 'evaluation_failure' (96861639) panicked at crates/ironweave-eval/tests/experiment.rs:177:5:
+assertion failed: matches!(run.results["order-delivery"].assessment, Assessment::EvaluatorError
+    { .. })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test evaluation_failure ... FAILED
+
+failures:
+
+failures:
+    evaluation_failure
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p ironweave-eval --test experiment`
