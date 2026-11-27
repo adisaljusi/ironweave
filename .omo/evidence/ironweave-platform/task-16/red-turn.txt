@@ -1,0 +1,32 @@
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.65s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-a79cf5dcfc91eb43)
+
+running 1 test
+spawned worker hold pid 24627
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 24628
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+recovered status Completed, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]")], notes: ["parcel desk"] }
+
+thread 'worker_takeover' (96759576) panicked at crates/ironweave-postgres/tests/leased_runs.rs:87:9:
+assertion failed: matches!(db.submit(&forged,None).await,Err(RecoveryError::Conflict))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test worker_takeover ... FAILED
+
+failures:
+
+failures:
+    worker_takeover
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.36s
+
+error: test failed, to rerun pass `-p ironweave-postgres --test leased_runs`

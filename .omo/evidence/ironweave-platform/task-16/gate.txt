@@ -1,0 +1,310 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.229
+   Compiling version_check v0.9.5
+   Compiling serde v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling autocfg v1.5.1
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.18
+   Compiling litemap v0.8.3
+   Compiling futures-core v0.3.34
+   Compiling writeable v0.6.4
+   Compiling icu_normalizer_data v2.1.1
+   Compiling icu_properties_data v2.1.2
+   Compiling zmij v1.0.23
+   Compiling subtle v2.6.1
+   Compiling generic-array v0.14.7
+   Compiling shlex v2.0.1
+   Compiling itoa v1.0.19
+   Compiling find-msvc-tools v0.1.16
+   Compiling once_cell v1.21.4
+   Compiling scopeguard v1.2.0
+   Compiling utf_types v1.0.0
+   Compiling parking_lot_core v0.9.12
+   Compiling cc v1.12.0
+   Compiling lock_api v0.4.14
+   Compiling percent-encoding v2.3.2
+   Compiling num-traits v0.2.19
+   Compiling utf8_iter v1.1.0
+   Compiling zerocopy v0.8.66
+   Compiling futures-sink v0.3.34
+   Compiling bytes v1.12.2
+   Compiling thiserror v2.0.21
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling getrandom v0.2.17
+   Compiling futures-io v0.3.34
+   Compiling zeroize v1.9.2
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling rustls-pki-types v1.16.0
+   Compiling serde_json v1.0.154
+   Compiling form_urlencoded v1.2.3
+   Compiling untrusted v0.9.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling equivalent v1.0.3
+   Compiling cpufeatures v0.2.17
+   Compiling rustls v0.23.46
+   Compiling allocator-api2 v0.2.22
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling foldhash v0.1.5
+   Compiling webpki-roots v1.0.12
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling tracing-core v0.1.36
+   Compiling crc-catalog v2.5.0
+   Compiling log v0.4.35
+   Compiling digest v0.10.7
+   Compiling ring v0.17.14
+   Compiling hashbrown v0.15.5
+   Compiling hashbrown v0.17.2
+   Compiling parking v2.2.1
+   Compiling webpki-roots v0.26.11
+   Compiling crc v3.4.0
+   Compiling event-listener v5.4.2
+   Compiling num-integer v0.1.47
+   Compiling ref-cast v1.0.27
+   Compiling getrandom v0.4.3
+   Compiling hashlink v0.10.0
+   Compiling crossbeam-queue v0.3.14
+   Compiling indexmap v2.14.2
+   Compiling base64 v0.22.1
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling ppv-lite86 v0.2.21
+   Compiling num-bigint v0.4.8
+   Compiling synstructure v0.14.0
+   Compiling futures-util v0.3.34
+   Compiling tokio v1.54.1
+   Compiling rand_core v0.6.4
+   Compiling futures-channel v0.3.34
+   Compiling aho-corasick v1.1.5
+   Compiling ahash v0.8.14
+   Compiling libsqlite3-sys v0.30.1
+   Compiling tinyvec v1.13.3
+   Compiling regex-syntax v0.8.12
+   Compiling tracing-attributes v0.1.31
+   Compiling serde_derive v1.0.229
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling futures-macro v0.3.34
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling tracing v0.1.44
+   Compiling regex-automata v0.4.19
+   Compiling num-rational v0.4.2
+   Compiling unicode-normalization v0.1.26
+   Compiling rand_chacha v0.3.1
+   Compiling num-iter v0.1.46
+   Compiling sha2 v0.10.9
+   Compiling num-complex v0.4.6
+   Compiling spin v0.9.9
+   Compiling ryu v1.0.23
+   Compiling borrow-or-share v0.2.4
+   Compiling unicode-properties v0.1.5
+   Compiling unicode-bidi v0.3.18
+   Compiling zerofrom v0.1.8
+   Compiling smallvec v1.16.6
+   Compiling either v1.19.0
+   Compiling bit-vec v0.8.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling fluent-uri v0.3.2
+   Compiling flume v0.11.1
+   Compiling num v0.4.3
+   Compiling yoke v0.8.4
+   Compiling stringprep v0.1.5
+   Compiling bit-set v0.8.0
+   Compiling rand v0.8.8
+   Compiling atoi v2.0.0
+   Compiling serde_derive_internals v0.30.0
+   Compiling hmac v0.12.1
+   Compiling uuid v1.26.1
+   Compiling home v0.5.11
+   Compiling parking_lot v0.12.5
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling lazy_static v1.5.1
+   Compiling outref v0.5.2
+   Compiling hex v0.4.3
+   Compiling futures-intrusive v0.5.0
+   Compiling byteorder v1.5.0
+   Compiling whoami v1.6.1
+   Compiling dotenvy v0.15.7
+   Compiling vsimd v0.8.0
+   Compiling fraction v0.15.4
+   Compiling tokio-stream v0.1.19
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling schemars_derive v1.2.3
+   Compiling referencing v0.33.0
+   Compiling regex v1.13.2
+   Compiling icu_collections v2.1.1
+   Compiling fancy-regex v0.16.2
+   Compiling hkdf v0.12.4
+   Compiling futures-executor v0.3.34
+   Compiling email_address v0.2.10
+   Compiling icu_locale_core v2.1.1
+   Compiling uuid-simd v0.8.0
+   Compiling md-5 v0.10.6
+   Compiling bitflags v2.13.2
+   Compiling bytecount v0.6.9
+   Compiling num-cmp v0.1.0
+   Compiling dyn-clone v1.0.20
+   Compiling heck v0.5.0
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling async-stream-impl v0.3.6
+   Compiling schemars v1.2.3
+   Compiling rustix v1.1.6
+   Compiling errno v0.3.15
+   Compiling fastrand v2.5.0
+   Compiling icu_provider v2.1.1
+   Compiling async-stream v0.3.6
+   Compiling icu_normalizer v2.1.1
+   Compiling icu_properties v2.1.2
+   Compiling rustls-webpki v0.103.17
+   Compiling tempfile v3.27.0
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling jsonschema v0.33.0
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling sqlx-core v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.27s
+     Running tests/leased_runs.rs (/private/tmp/ironweave-gate-task16/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+spawned worker hold pid 30712
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 30716
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.10s
+
+recovered status Completed, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]")], notes: ["parcel desk"] }
+test worker_takeover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.42s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.14s
+     Running tests/leased_runs.rs (/private/tmp/ironweave-gate-task16/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+spawned worker stale pid 30784
+
+running 1 test
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.10s
+
+spawned worker hold pid 30786
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 30794
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+recovered status Paused, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [None], notes: ["parcel desk"] }
+test stale_fence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.87s
+
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running tests/leased_runs.rs (/private/tmp/ironweave-gate-task16/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+test storage_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.16s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running tests/leased_runs.rs (/private/tmp/ironweave-gate-task16/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+spawned worker hold pid 31568
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 31577
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.13s
+
+recovered status Completed, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]")], notes: ["parcel desk"] }
+test worker_takeover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.45s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running tests/leased_runs.rs (/private/tmp/ironweave-gate-task16/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+spawned worker stale pid 31649
+
+running 1 test
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.12s
+
+spawned worker hold pid 31659
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 31660
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.09s
+
+recovered status Paused, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [None], notes: ["parcel desk"] }
+test stale_fence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.95s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.62s
+     Running tests/leased_runs.rs (/private/tmp/ironweave-gate-task16/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+test storage_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.18s
+
+APPROVE. The independent database tests ran against the final run-local cursor change. Holder and replacement PIDs differ. The independent receiver observed one mutation for the keyed replay and one for the unkeyed effect that paused for reconciliation. Source review verified transactional ownership and revision guards and tenant-scoped request-key comparison. The shared contract exercised checkpoint and namespace isolation. No blocking programming or overfit findings.

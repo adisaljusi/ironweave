@@ -17,6 +17,7 @@ jobs:
         toolchain: [stable, "1.85.0"]
     env:
       RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+      IRONWEAVE_TEST_POSTGRES_URL: postgres://ironweave:ironweave@127.0.0.1:55432/ironweave_test
       RUSTDOCFLAGS: -D warnings
     defaults:
       run:
@@ -33,6 +34,8 @@ jobs:
         run: |
           cargo fmt --all -- --check
           cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - name: Start disposable PostgreSQL
+        run: docker compose up -d --wait postgres
       - name: Build and test the workspace
         run: |
           cargo build --locked --workspace --all-features

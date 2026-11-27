@@ -1,0 +1,9 @@
+    Blocking waiting for file lock on artifact directory
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.37s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+test storage_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.17s

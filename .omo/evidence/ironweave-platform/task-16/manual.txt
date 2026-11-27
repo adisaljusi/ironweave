@@ -1,0 +1,30 @@
+CREATE SCHEMA
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling ironweave-postgres-consumer-check v0.1.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmp.6q4SbGfHy5)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.13s
+     Running `target/debug/ironweave-postgres-consumer-check`
+public run RunRecord { tenant: "manual-tenant", thread: "manual-thread", run: "demo", status: Completed, epoch: 1, revision: 2 }
+cursor=1 revision=1 event={"kind":"queued"}
+cursor=2 revision=2 event={"kind":"checkpoint"}
+cursor=3 revision=2 event={"kind":"completed"}
+ run  |  status   | revision | epoch | last_cursor
+------+-----------+----------+-------+-------------
+ demo | completed |        2 |     1 |           3
+(1 row)
+
+ revision |        state
+----------+----------------------
+        1 | {}
+        2 | {"answer": "stored"}
+(2 rows)
+
+NOTICE:  drop cascades to 6 other objects
+DETAIL:  drop cascades to table iw_demo_ea1b3afa47bd485ba31823402461bba5._sqlx_migrations
+drop cascades to table iw_demo_ea1b3afa47bd485ba31823402461bba5.iw_threads
+drop cascades to table iw_demo_ea1b3afa47bd485ba31823402461bba5.iw_checkpoints
+drop cascades to table iw_demo_ea1b3afa47bd485ba31823402461bba5.iw_runs
+drop cascades to table iw_demo_ea1b3afa47bd485ba31823402461bba5.iw_events
+drop cascades to table iw_demo_ea1b3afa47bd485ba31823402461bba5.iw_memory
+DROP SCHEMA

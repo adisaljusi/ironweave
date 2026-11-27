@@ -1,0 +1,30 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.61s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+spawned worker stale pid 30936
+
+running 1 test
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.12s
+
+spawned worker hold pid 30957
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 30961
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+recovered status Paused, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [None], notes: ["parcel desk"] }
+test stale_fence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.89s

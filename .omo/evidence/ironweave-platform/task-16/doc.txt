@@ -1,0 +1,3 @@
+ Documenting ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.01s
+   Generated /Users/adis.aljusi/repos/personal/ironweave/target/doc/ironweave_postgres/index.html

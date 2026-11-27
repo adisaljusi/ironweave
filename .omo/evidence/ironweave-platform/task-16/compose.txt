@@ -1,0 +1,2 @@
+NAME                   IMAGE                COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+ironweave-postgres-1   postgres:16-alpine   "docker-entrypoint.s…"   postgres   7 minutes ago   Up 7 minutes (healthy)   127.0.0.1:55432->5432/tcp

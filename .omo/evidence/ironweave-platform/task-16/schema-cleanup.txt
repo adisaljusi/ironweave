@@ -1,0 +1,4 @@
+ remaining_scenario_schemas
+----------------------------
+                          0
+(1 row)

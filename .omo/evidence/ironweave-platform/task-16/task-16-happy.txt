@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.86s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-bada214e1ca57062)
+
+running 1 test
+spawned worker hold pid 30903
+
+running 1 test
+worker hold epoch 1 revision 1
+spawned worker recover pid 30908
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.08s
+
+recovered status Completed, epoch 2, ledger Ledger { mutations: 1, followups: 0, reads: 0, keys: [Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]"), Some("[\"reference\",\"support\",\"support-1\",\"change-1\",3]")], notes: ["parcel desk"] }
+test worker_takeover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.38s

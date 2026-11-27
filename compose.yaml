@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    profiles: [test]
+    ports: ["127.0.0.1:55432:5432"]
+    environment:
+      POSTGRES_DB: ironweave_test
+      POSTGRES_USER: ironweave
+      POSTGRES_PASSWORD: ironweave
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ironweave -d ironweave_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 60

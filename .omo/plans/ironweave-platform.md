@@ -256,7 +256,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Change the tenant, tool schema or model config independently and observe a miss. Cancel a partial stream and retry: the receiver sees a fresh model call. Run `cargo test --locked -p ironweave --test model_cache -- --exact changed_scope --nocapture`. Evidence `E/task-15-failure.txt`.
   - Commit: Y | `feat(cache): cache equivalent model requests without sharing private results`
 
-- [ ] 16. Recover queued work safely across two PostgreSQL workers
+- [x] 16. Recover queued work safely across two PostgreSQL workers
   - Recommended task executor category: deep-high — Worker fencing, checkpoints and effect identity share a transaction boundary.
   - Closes: GAP-2, GAP-6. Wave 6. Blocked by: 8, 10. Blocks: 18.
   - References: G §§ Persistence adapters, Tool executor and application; A §§ Checkpoints and effects, Decisions; SQLx drivers. Write paths: `crates/ironweave-postgres`, `compose.yaml`, `crates/ironweave-postgres/migrations`.

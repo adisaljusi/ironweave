@@ -1,0 +1,22 @@
+[package]
+name = "ironweave-postgres"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ironweave-core.workspace = true
+ironweave-runtime.workspace = true
+sqlx = { workspace = true, features = ["postgres", "json", "migrate", "macros", "tls-rustls-ring-webpki"] }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+ironweave-testkit = { workspace = true, features = ["storage"] }
+tempfile.workspace = true
+order-support = { path = "../../examples/order-support" }
+tokio.workspace = true
+
+[lints]
+workspace = true
