@@ -1,0 +1,40 @@
+    Checking futures-task v0.3.34
+    Checking slab v0.4.12
+   Compiling syn v3.0.10
+    Checking tokio v1.54.1
+    Checking futures-util v0.3.34
+   Compiling synstructure v0.14.0
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+    Checking hyper v1.13.0
+    Checking tokio-rustls v0.26.6
+    Checking tower v0.5.3
+    Checking zerofrom v0.1.8
+    Checking thiserror v2.0.21
+    Checking hyper-util v0.1.21
+    Checking yoke v0.8.4
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking serde v1.0.229
+    Checking zerovec v0.11.9
+    Checking zerotrie v0.2.5
+    Checking hyper-rustls v0.27.10
+    Checking serde_urlencoded v0.7.1
+    Checking tinystr v0.8.5
+    Checking potential_utf v0.1.6
+    Checking icu_collections v2.1.1
+    Checking icu_locale_core v2.1.1
+    Checking icu_provider v2.1.1
+    Checking icu_normalizer v2.1.1
+    Checking icu_properties v2.1.2
+    Checking idna_adapter v1.2.1
+    Checking idna v1.1.0
+    Checking url v2.5.9
+    Checking tower-http v0.6.11
+    Checking reqwest v0.12.28
+ Documenting ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.84s
+   Generated /Users/adis.aljusi/repos/personal/ironweave/target/doc/ironweave_openai/index.html

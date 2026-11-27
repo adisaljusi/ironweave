@@ -1,0 +1,114 @@
+{
+  "id": "resp_fixture",
+  "object": "response",
+  "status": "completed",
+  "model": "gpt-4.1-2025-04-14",
+  "metadata": {
+    "scenario": "order-support"
+  },
+  "output": [
+    {
+      "type": "message",
+      "id": "msg_1",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Café order.",
+          "annotations": []
+        }
+      ]
+    },
+    {
+      "type": "function_call",
+      "id": "fc_1",
+      "call_id": "call_lookup",
+      "name": "lookup",
+      "status": "completed",
+      "arguments": "{\"order\":\"A-104\"}"
+    },
+    {
+      "type": "web_search_call",
+      "id": "ws_1",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "query": "shipping"
+      }
+    },
+    {
+      "type": "function_call",
+      "id": "fc_2",
+      "call_id": "call_track",
+      "name": "track",
+      "status": "completed",
+      "arguments": "{\"order\":\"A-104\"}"
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_1",
+      "summary": []
+    }
+  ],
+  "usage": {
+    "input_tokens": 41,
+    "output_tokens": 19,
+    "total_tokens": 60,
+    "input_tokens_details": {
+      "cached_tokens": 3
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 2
+    }
+  },
+  "created_at": 1730000000,
+  "parallel_tool_calls": true,
+  "tool_choice": "auto",
+  "tools": [
+    {
+      "type": "function",
+      "name": "lookup",
+      "description": "Look up an order",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    },
+    {
+      "type": "function",
+      "name": "track",
+      "description": "Track an order",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    },
+    {
+      "type": "web_search"
+    }
+  ],
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "temperature": 1,
+  "top_p": 1
+}

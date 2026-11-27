@@ -56,3 +56,6 @@ impl ModelAdapter for ScriptedModel {
         })
     }
 }
+
+#[cfg(feature = "http")]
+pub mod http;

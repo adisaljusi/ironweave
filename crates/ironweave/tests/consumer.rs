@@ -12,9 +12,11 @@ async fn customer_invokes_model() -> Result<(), ModelError> {
         ModelRequest {
             model: model.clone(),
             messages: vec![Message::user("Check order A-104")],
+            options: Default::default(),
         },
         ModelResponse {
             model: model.clone(),
+            provider_metadata: Default::default(),
             content: vec![
                 ContentBlock::text("A-104"),
                 ContentBlock::text("processing"),
@@ -28,6 +30,7 @@ async fn customer_invokes_model() -> Result<(), ModelError> {
     let mut request = ModelRequest {
         model,
         messages: vec![Message::user("Check order A-104")],
+        options: Default::default(),
     };
 
     let response = invoke(&fixture, &request).await?;
@@ -64,6 +67,7 @@ async fn unsupported_input() -> Result<(), ModelError> {
     let model = ModelId::from_config(Some("fixture-text"))?;
     let request = ModelRequest {
         model: model.clone(),
+        options: Default::default(),
         messages: vec![
             Message::user("Check order A-104"),
             Message {
@@ -82,6 +86,7 @@ async fn unsupported_input() -> Result<(), ModelError> {
         model,
         content: vec![ContentBlock::text("received")],
         usage: None,
+        provider_metadata: Default::default(),
     };
     let fixture = ScriptedModel::new(
         ModelCapabilities::text_only(),
@@ -106,6 +111,7 @@ async fn unsupported_input() -> Result<(), ModelError> {
     let multimodal = ScriptedModel::new(
         ModelCapabilities {
             input_kinds: vec![ContentKind::Text, ContentKind::Image],
+            ..ModelCapabilities::text_only()
         },
         request.clone(),
         reply,
@@ -120,6 +126,89 @@ async fn unsupported_input() -> Result<(), ModelError> {
             configured,
             Err(ModelError::MissingConfiguration { field: "model" })
         ));
+    }
+    Ok(())
+}
+
+#[test]
+fn streaming_requires_a_capable_model() -> Result<(), ModelError> {
+    let model = ModelId::from_config(Some("buffered"))?;
+    let request = ModelRequest {
+        model: model.clone(),
+        messages: vec![Message::user("Check order A-104")],
+        options: Default::default(),
+    };
+    let fixture = ScriptedModel::new(
+        ModelCapabilities::text_only(),
+        request.clone(),
+        ModelResponse {
+            model,
+            content: vec![],
+            usage: None,
+            provider_metadata: Default::default(),
+        },
+    );
+    assert!(matches!(
+        ironweave::stream(&fixture, &request),
+        Err(ModelError::UnsupportedOption {
+            option: "streaming"
+        })
+    ));
+    assert_eq!(fixture.invocations(), 0);
+    Ok(())
+}
+
+#[tokio::test]
+async fn unsupported_declarations_fail_before_model_dispatch() -> Result<(), ModelError> {
+    use ironweave::{ModelOptions, OutputSchema, ToolDefinition};
+
+    let model = ModelId::from_config(Some("plain-text"))?;
+    let schema = || r#"{"type":"object"}"#.parse().expect("valid JSON schema");
+    let tools = ModelOptions {
+        tools: vec![ToolDefinition {
+            name: "order_status".into(),
+            description: "Look up an order".into(),
+            parameters: schema(),
+            strict: true,
+        }],
+        ..Default::default()
+    };
+    let output_schema = ModelOptions {
+        output_schema: Some(OutputSchema {
+            name: "order".into(),
+            schema: schema(),
+            strict: true,
+        }),
+        ..Default::default()
+    };
+    for (options, expected) in [(tools, "tools"), (output_schema, "output_schema")] {
+        let request = ModelRequest {
+            model: model.clone(),
+            messages: vec![Message::user("Check order A-104")],
+            options,
+        };
+        let fixture = ScriptedModel::new(
+            ModelCapabilities {
+                streaming: true,
+                ..ModelCapabilities::text_only()
+            },
+            request.clone(),
+            ModelResponse {
+                model: model.clone(),
+                content: vec![ContentBlock::text("received")],
+                usage: None,
+                provider_metadata: Default::default(),
+            },
+        );
+        assert!(matches!(
+            invoke(&fixture, &request).await,
+            Err(ModelError::UnsupportedOption { option }) if option == expected
+        ));
+        assert!(matches!(
+            ironweave::stream(&fixture, &request),
+            Err(ModelError::UnsupportedOption { option }) if option == expected
+        ));
+        assert_eq!(fixture.invocations(), 0);
     }
     Ok(())
 }

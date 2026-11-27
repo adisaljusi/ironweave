@@ -12,9 +12,11 @@ fn order_fixture(model: &ModelId) -> ScriptedModel {
         ModelRequest {
             model: model.clone(),
             messages: vec![Message::user("What is the status of order A-104?")],
+            options: Default::default(),
         },
         ModelResponse {
             model: model.clone(),
+            provider_metadata: Default::default(),
             content: vec![
                 ContentBlock::text("Order A-104 is "),
                 ContentBlock::text("processing."),
@@ -29,6 +31,7 @@ async fn order_status(order: &str) -> Result<ModelResponse, ModelError> {
     let adapter = order_fixture(&model);
     let request = ModelRequest {
         model,
+        options: Default::default(),
         messages: vec![Message::user(format!(
             "What is the status of order {order}?"
         ))],
@@ -47,6 +50,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
         match block {
             ContentBlock::Text(text) => print!("{text}"),
             ContentBlock::Image { media_type, .. } => print!("[{media_type}]"),
+            ContentBlock::Refusal(reason) => print!("{reason}"),
+            ContentBlock::ToolCall { name, .. } => print!("[tool call: {name}]"),
+            ContentBlock::ToolResult { output, .. } => print!("{output}"),
+            ContentBlock::HostedTool { provider, kind, .. }
+            | ContentBlock::ProviderExtension { provider, kind, .. } => {
+                print!("[{provider}/{kind}]")
+            }
         }
     }
     println!();

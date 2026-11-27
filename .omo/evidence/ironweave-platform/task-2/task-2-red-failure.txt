@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.15s
+     Running tests/responses_wire.rs (target/debug/deps/responses_wire-bb9b8f0a0c8a0828)
+
+running 1 test
+
+thread 'broken_stream' (96372802) panicked at crates/ironweave-openai/tests/responses_wire.rs:62:51:
+called `Result::unwrap()` on an `Err` value: UnsupportedOption { option: "streaming" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test broken_stream ... FAILED
+
+failures:
+
+failures:
+    broken_stream
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave-openai --test responses_wire`

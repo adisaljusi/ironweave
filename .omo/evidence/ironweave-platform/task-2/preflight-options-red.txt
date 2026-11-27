@@ -1,0 +1,23 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests/consumer.rs (target/debug/deps/consumer-d2ec2046851acadc)
+
+running 1 test
+test unsupported_declarations_fail_before_model_dispatch ... FAILED
+
+failures:
+
+---- unsupported_declarations_fail_before_model_dispatch stdout ----
+
+thread 'unsupported_declarations_fail_before_model_dispatch' (96370544) panicked at crates/ironweave/tests/consumer.rs:200:9:
+assertion failed: matches!(invoke(&fixture, &request).await,
+    Err(ModelError::UnsupportedOption { option }) if option == expected)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    unsupported_declarations_fail_before_model_dispatch
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test consumer`

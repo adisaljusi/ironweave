@@ -1,0 +1,34 @@
+{
+  "id": "resp_refusal",
+  "object": "response",
+  "model": "gpt-4.1-2025-04-14",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "id": "msg_refusal",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+        {
+          "type": "refusal",
+          "refusal": "Unable to provide this information."
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7,
+    "output_tokens": 5,
+    "total_tokens": 12
+  },
+  "created_at": 1730000000,
+  "parallel_tool_calls": true,
+  "tool_choice": "auto",
+  "tools": [],
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "temperature": 1,
+  "top_p": 1
+}

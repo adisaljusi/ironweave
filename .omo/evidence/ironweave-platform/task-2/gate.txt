@@ -1,0 +1,20 @@
+recommendation: APPROVE
+blockers: []
+originalIntent: Use the public model contract for buffered and incremental OpenAI Responses calls.
+desiredOutcome: Send ordered multimodal requests and receive ordered blocks, identifiable calls, usage, typed failures and incremental delivery.
+userOutcomeReview: Both exact wire scenarios passed independently on the final code, each running one test with zero ignored. The fixture uses an ephemeral IPv4 loopback socket and a dummy bearer key.
+Checked original criteria: .scratch/ironweave-platform/issues/02-stream-an-openai-response-through-the-public-model-interface.md and .omo/plans/ironweave-platform.md task 2.
+Checked implementation: crates/ironweave-openai/src/{lib,request,response,framing,streaming}.rs, crates/ironweave-core/src/{lib,message,options,streaming}.rs, crates/ironweave-testkit/src/http.rs.
+Checked public witnesses: crates/ironweave-openai/tests/responses_wire.rs and tests/support/mod.rs, crates/ironweave/tests/consumer.rs, fixtures/providers/openai/{README.md,request.json,ordered.json,ordered.sse,disconnected.sse,refusal.json,pixel.gif}.
+Independent native commands (all final runs exit 0):
+  cargo test --locked -p ironweave-openai --test responses_wire -- --exact ordered_response --nocapture
+  cargo test --locked -p ironweave-openai --test responses_wire -- --exact broken_stream --nocapture
+  cargo test --locked -p ironweave --test consumer -- --nocapture (4 passed)
+  cargo tree --locked -p ironweave --no-default-features -e normal,build (core-only graph excludes HTTP and SQL)
+  cargo fmt --all -- --check
+  cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+The server releases final bytes only after the consumer sees the first text fragment. The independent expected request asserts JSON, auth, prior call/output, schemas, image and token limit. Public event assertions cover Unicode, CRLF, both interleaved call IDs and indices, hosted and extension blocks, refusal, usage and identical buffered/streamed completion. Accept, read, write and release waits have finite deadlines. Input and output capability declarations were verified against both dispatch paths. Invalid JSON, orphan deltas, disconnect, failed provider events, HTTP 429/401, transport failure and credential diagnostics were inspected.
+Observed regression under the previous implementation: the stream accepted a changed terminal call ID. The adversarial case failed independently at responses_wire.rs:195. Final implementation checks each observed index, item ID and call ID, and the exact broken_stream command passes. Executor red evidence: correlation-red.txt. Other inspected evidence: model-contracts.txt, task-2-red-happy.txt and task-2-red-failure.txt.
+Cross-checked the dated synthetic fixtures against generated types in the locally cached official openai Python SDK 3.35.1 (types/responses/{response,response_text_delta_event,response_function_call_arguments_delta_event,response_completed_event,response_output_item_added_event}.py). Independently parsed ordered.sse and ordered.json and verified completion equality and the official added response/text-delta fields.
+Direct programming and remove-ai-slops review: tests exercise the network/public contract, order, lifecycle and negative outcomes. No deletion-only, tautological, source-grep, requirement-removal or implementation-mirroring tests identified. Request translation, framing and correlation code serve these public behaviors. The evidence directory had no separate code-review report at review time; this independent pass covers those checks.
+Evidence limits: fixture-verified only. TCP can coalesce individual writes. The bounded incremental read-before-completion handshake proves streaming independent of that scheduling.

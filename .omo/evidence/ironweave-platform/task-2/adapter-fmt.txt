@@ -1,0 +1,1 @@
+cargo fmt -p ironweave-openai -p ironweave-testkit -- --check: exit 0

@@ -1,0 +1,17 @@
+{
+  "model": "gpt-4.1", "stream": false,
+  "input": [
+    {"role":"system","content":[{"type":"input_text","text":"Use order records."}]},
+    {"role":"assistant","content":[{"type":"input_text","text":"Looking up the order."}]},
+    {"type":"function_call","name":"lookup","call_id":"call_prior","arguments":"{\"order\":\"A-104\"}"},
+    {"type":"function_call_output","call_id":"call_prior","output":"found"},
+    {"role":"user","content":[{"type":"input_text","text":"Where is A-104?"},{"type":"input_image","image_url":"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==","detail":"auto"}]}
+  ],
+  "tools":[
+    {"type":"function","name":"lookup","description":"Look up an order","parameters":{"type":"object","properties":{"order":{"type":"string"}},"required":["order"],"additionalProperties":false},"strict":true},
+    {"type":"function","name":"track","description":"Track an order","parameters":{"type":"object","properties":{"order":{"type":"string"}},"required":["order"],"additionalProperties":false},"strict":true},
+    {"type":"web_search"}
+  ],
+  "text":{"format":{"type":"json_schema","name":"order_status","schema":{"type":"object","properties":{"status":{"type":"string"}},"required":["status"],"additionalProperties":false},"strict":true}},
+  "max_output_tokens":512, "store":false
+}

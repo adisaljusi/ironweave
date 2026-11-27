@@ -1,0 +1,43 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling thiserror v2.0.21
+   Compiling pin-project-lite v0.2.18
+   Compiling syn v3.0.10
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling ironweave-core v0.1.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmp.p7mtqBEICQ/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmp.p7mtqBEICQ/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/tmp.p7mtqBEICQ/crates/ironweave)
+error[E0425]: cannot find function `stream` in crate `ironweave`
+   --> crates/ironweave/tests/consumer.rs:146:20
+    |
+146 |         ironweave::stream(&fixture, &request),
+    |                    ^^^^^^ not found in `ironweave`
+
+error[E0560]: struct `ModelRequest` has no field named `options`
+   --> crates/ironweave/tests/consumer.rs:133:9
+    |
+133 |         options: Default::default(),
+    |         ^^^^^^^ `ModelRequest` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0560]: struct `ModelResponse` has no field named `provider_metadata`
+   --> crates/ironweave/tests/consumer.rs:142:13
+    |
+142 |             provider_metadata: Default::default(),
+    |             ^^^^^^^^^^^^^^^^^ `ModelResponse` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0599]: no variant named `UnsupportedOption` found for enum `ModelError`
+   --> crates/ironweave/tests/consumer.rs:147:25
+    |
+147 |         Err(ModelError::UnsupportedOption { option: "streaming" })
+    |                         ^^^^^^^^^^^^^^^^^ variant not found in `ModelError`
+
+Some errors have detailed explanations: E0425, E0560, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `ironweave` (test "consumer") due to 4 previous errors

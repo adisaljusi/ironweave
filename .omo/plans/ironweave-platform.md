@@ -129,7 +129,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: A text-only model receives an image request, returns UnsupportedCapability, and the scripted handler records zero invocations. Missing configuration returns a typed error. Run `cargo test --locked -p ironweave --test consumer -- --exact unsupported_input --nocapture`. Evidence `E/task-1-failure.txt`.
   - Commit: Y | `feat(sdk): call a scripted model from a downstream Rust application`
 
-- [ ] 2. Stream an OpenAI response through the public model interface
+- [x] 2. Stream an OpenAI response through the public model interface
   - Recommended task executor category: unspecified-high — Exercises a real wire format at the SDK boundary.
   - Closes: GAP-1. Wave 2. Blocked by: 1. Blocks: 5, 6.
   - References: S §§ Library choices, Public interfaces; L rows 1, 2, 8, 11; OpenAI Responses API. Write paths: `crates/ironweave-openai`, `fixtures/providers/openai`.
