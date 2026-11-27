@@ -1,0 +1,8 @@
+recommendation: APPROVE
+blockers: []
+originalIntent: Inspect and review a durable run from a browser.
+desiredOutcome: Reviewer can edit by keyboard and reopen the completed run. Foreign and expired sessions disclose no protected data.
+userOutcomeReview: Ran exact inspect_pending and stale_view. Fixture tenant B received identical 404 public errors for known and missing graph and experiment IDs. Stale decision returned 409 and receiver recorded one mutation. All three Chromium scenarios in studio/tests/review.spec.ts passed using an independent output directory and real API, PostgreSQL and worker. Captures include desktop and phone in both color schemes. The 390px browser asserted exact document width and focused approval. Revocation cleared protected data. Rejection made zero writes.
+checkedArtifacts: studio/{index.html,studio.css,studio.js,tests/fixture.ts,tests/review.spec.ts}, crates/ironweave-server/tests/studio_api.rs, task-20/verification.md, task-20-{happy,failure}.txt, task-20-browser/{report.json,results}, /private/tmp/ironweave-gate-if-browser/
+qualityReview: Direct programming and remove-ai-slops pass found behavioral assertions against independent protocol responses, persistent effects, or provider counts. No deletion-only, source-grep, tautological, implementation-mirroring tests or unnecessary production normalization affecting the criteria.
+evidenceGaps: No standalone reviewer report covering those skills was supplied. This independent pass covers them. Verification used local fixtures.

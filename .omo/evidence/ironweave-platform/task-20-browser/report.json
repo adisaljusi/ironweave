@@ -1,0 +1,274 @@
+{
+  "config": {
+    "configFile": "/Users/adis.aljusi/repos/personal/ironweave/studio/playwright.config.ts",
+    "rootDir": "/Users/adis.aljusi/repos/personal/ironweave/studio/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/ironweave-platform/task-20-browser/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/adis.aljusi/repos/personal/ironweave/studio/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/ironweave-platform/task-20-browser/report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "review.spec.ts",
+      "file": "review.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "edit with the keyboard, compare experiments, and reopen the completed run",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19028,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "buffer": "ICAgIEJsb2NraW5nIHdhaXRpbmcgZm9yIGZpbGUgbG9jayBvbiBidWlsZCBkaXJlY3RvcnkK"
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHJpbmcgdjAuMTcuMTQK"
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHJ1c3RscyB2MC4yMy40Ngo="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHJ1c3Rscy13ZWJwa2kgdjAuMTAzLjE3Cg=="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHNxbHgtY29yZSB2MC44LjYK"
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHRva2lvLXJ1c3RscyB2MC4yNi42Cg=="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIGh5cGVyLXJ1c3RscyB2MC4yNy4xMAo="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHJlcXdlc3QgdjAuMTIuMjgK"
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHNxbHgtc3FsaXRlIHYwLjguNgo="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHNxbHgtcG9zdGdyZXMgdjAuOC42Cg=="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHNxbHgtbWFjcm9zLWNvcmUgdjAuOC42Cg=="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHNxbHgtbWFjcm9zIHYwLjguNgo="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIHNxbHggdjAuOC42Cg=="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIGlyb253ZWF2ZS1zcWxpdGUgdjAuMS4wICgvVXNlcnMvYWRpcy5hbGp1c2kvcmVwb3MvcGVyc29uYWwvaXJvbndlYXZlL2NyYXRlcy9pcm9ud2VhdmUtc3FsaXRlKQo="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIGlyb253ZWF2ZS1wb3N0Z3JlcyB2MC4xLjAgKC9Vc2Vycy9hZGlzLmFsanVzaS9yZXBvcy9wZXJzb25hbC9pcm9ud2VhdmUvY3JhdGVzL2lyb253ZWF2ZS1wb3N0Z3JlcykK"
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIG9yZGVyLXN1cHBvcnQgdjAuMS4wICgvVXNlcnMvYWRpcy5hbGp1c2kvcmVwb3MvcGVyc29uYWwvaXJvbndlYXZlL2V4YW1wbGVzL29yZGVyLXN1cHBvcnQpCg=="
+                    },
+                    {
+                      "buffer": "ICAgQ29tcGlsaW5nIGlyb253ZWF2ZS1zZXJ2ZXIgdjAuMS4wICgvVXNlcnMvYWRpcy5hbGp1c2kvcmVwb3MvcGVyc29uYWwvaXJvbndlYXZlL2NyYXRlcy9pcm9ud2VhdmUtc2VydmVyKQo="
+                    },
+                    {
+                      "buffer": "ICAgIEZpbmlzaGVkIGB0ZXN0YCBwcm9maWxlIFt1bm9wdGltaXplZCArIGRlYnVnaW5mb10gdGFyZ2V0KHMpIGluIDE2LjQ4cwo="
+                    },
+                    {
+                      "buffer": "ICAgICBSdW5uaW5nIHRlc3RzL3N0dWRpb19hcGkucnMgKHRhcmdldC9kZWJ1Zy9kZXBzL3N0dWRpb19hcGktOThlYWZmNGQwMWY1NDViOCkK"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-11-27T22:52:06.189Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/ironweave-platform/task-20-browser/results/review-edit-with-the-keybo-41fd6-nd-reopen-the-completed-run-chromium/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-bc67872bb029f933454c",
+          "file": "review.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "stale tab receives a conflict, stream recovers a snapshot and revoked access clears the desk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "buffer": "ICAgIEJsb2NraW5nIHdhaXRpbmcgZm9yIGZpbGUgbG9jayBvbiBidWlsZCBkaXJlY3RvcnkK"
+                    },
+                    {
+                      "buffer": "ICAgIEZpbmlzaGVkIGB0ZXN0YCBwcm9maWxlIFt1bm9wdGltaXplZCArIGRlYnVnaW5mb10gdGFyZ2V0KHMpIGluIDEuODRzCg=="
+                    },
+                    {
+                      "buffer": "ICAgICBSdW5uaW5nIHRlc3RzL3N0dWRpb19hcGkucnMgKHRhcmdldC9kZWJ1Zy9kZXBzL3N0dWRpb19hcGktOThlYWZmNGQwMWY1NDViOCkK"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-11-27T22:52:25.443Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/ironweave-platform/task-20-browser/results/review-stale-tab-receives--6abf8-oked-access-clears-the-desk-chromium/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-9c0aff00041a9e8cfbe9",
+          "file": "review.spec.ts",
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "start a fresh thread from Studio and reject the proposed change",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1282,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "buffer": "ICAgIEZpbmlzaGVkIGB0ZXN0YCBwcm9maWxlIFt1bm9wdGltaXplZCArIGRlYnVnaW5mb10gdGFyZ2V0KHMpIGluIDAuMjVzCg=="
+                    },
+                    {
+                      "buffer": "ICAgICBSdW5uaW5nIHRlc3RzL3N0dWRpb19hcGkucnMgKHRhcmdldC9kZWJ1Zy9kZXBzL3N0dWRpb19hcGktOThlYWZmNGQwMWY1NDViOCkK"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-11-27T22:52:44.159Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/ironweave-platform/task-20-browser/results/review-start-a-fresh-threa-6b864--reject-the-proposed-change-chromium/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-64e4b896ebb8ed9baa34",
+          "file": "review.spec.ts",
+          "line": 127,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-27T22:52:05.920Z",
+    "duration": 39568.246,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

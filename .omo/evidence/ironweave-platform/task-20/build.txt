@@ -1,0 +1,17 @@
+    Checking sqlx-core v0.8.6
+    Checking sync_wrapper v1.0.2
+    Checking hyper v1.13.0
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+    Checking tower v0.5.3
+    Checking axum-core v0.5.6
+    Checking hyper-util v0.1.21
+    Checking axum v0.8.9
+    Checking sqlx-postgres v0.8.6
+    Checking sqlx-sqlite v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Checking ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.75s

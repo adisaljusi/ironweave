@@ -1,0 +1,11 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
+     Running tests/studio_api.rs (target/debug/deps/studio_api-98eaff4d01f545b8)
+
+running 1 test
+authorized tenant B: /v1/runs/c2e3c210-e1ff-4bc7-bd8f-d03dadf1fd9d/graph => 404 {"error":"not_found"}; /v1/runs/4bb5221c-7f1b-4253-9878-247e8452fc6d/graph => 404 {"error":"not_found"}
+authorized tenant B: /v1/experiments/compare?baseline=baseline&candidate=candidate => 404 {"error":"not_found"}; /v1/experiments/compare?baseline=4bb5221c-7f1b-4253-9878-247e8452fc6d&candidate=cc598edc-6612-4d42-a59f-4a9e0ee0363a => 404 {"error":"not_found"}
+stale approval = 409; independent receiver mutations = 1
+test stale_view ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.67s

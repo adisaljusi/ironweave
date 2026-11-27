@@ -1,0 +1,36 @@
+    Blocking waiting for file lock on build directory
+warning: unused imports: `Value` and `json`
+ --> crates/ironweave-server/tests/studio_api.rs:4:18
+  |
+4 | use serde_json::{Value, json};
+  |                  ^^^^^  ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `uuid::Uuid`
+ --> crates/ironweave-server/tests/studio_api.rs:5:5
+  |
+5 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: `ironweave-server` (test "studio_api") generated 2 warnings (run `cargo fix --test "studio_api" -p ironweave-server` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running tests/studio_api.rs (target/debug/deps/studio_api-b2f509b591392d1f)
+
+running 1 test
+
+thread 'inspect_pending' (96950511) panicked at crates/ironweave-server/tests/studio_api.rs:12:5:
+assertion `left == right` failed: public Studio document
+  left: 404
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test inspect_pending ... FAILED
+
+failures:
+
+failures:
+    inspect_pending
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+error: test failed, to rerun pass `-p ironweave-server --test studio_api`

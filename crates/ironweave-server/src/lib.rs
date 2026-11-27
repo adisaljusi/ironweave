@@ -1,6 +1,7 @@
 //! Authenticated HTTP serving and independent PostgreSQL graph workers.
 mod api;
 mod events;
+pub mod studio;
 pub mod worker;
 pub mod workload;
 use axum::{

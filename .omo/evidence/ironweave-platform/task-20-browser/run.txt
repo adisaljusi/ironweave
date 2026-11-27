@@ -1,0 +1,36 @@
+
+Running 3 tests using 1 worker
+
+(node:51924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+    Blocking waiting for file lock on build directory
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling sqlx-core v0.8.6
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling sqlx-sqlite v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.48s
+     Running tests/studio_api.rs (target/debug/deps/studio_api-98eaff4d01f545b8)
+  ✓  1 [chromium] › tests/review.spec.ts:4:1 › edit with the keyboard, compare experiments, and reopen the completed run (19.0s)
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.84s
+     Running tests/studio_api.rs (target/debug/deps/studio_api-98eaff4d01f545b8)
+  ✓  2 [chromium] › tests/review.spec.ts:76:1 › stale tab receives a conflict, stream recovers a snapshot and revoked access clears the desk (18.7s)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running tests/studio_api.rs (target/debug/deps/studio_api-98eaff4d01f545b8)
+  ✓  3 [chromium] › tests/review.spec.ts:127:1 › start a fresh thread from Studio and reject the proposed change (1.3s)
+
+  3 passed (39.6s)

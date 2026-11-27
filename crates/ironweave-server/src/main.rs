@@ -1,5 +1,7 @@
 use ironweave_postgres::PgStore;
-use ironweave_server::{Service, router, static_credentials, worker, workload::OrderSupport};
+use ironweave_server::{
+    Service, router, static_credentials, studio, worker, workload::OrderSupport,
+};
 use std::{env, error::Error, num::NonZeroU32, path::PathBuf, sync::Arc, time::Duration};
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
@@ -26,7 +28,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
             };
             let addr = env::var("IRONWEAVE_BIND").unwrap_or_else(|_| "127.0.0.1:8787".into());
             let listener = tokio::net::TcpListener::bind(addr).await?;
-            axum::serve(listener, router(s, axum::Router::new())).await?;
+            let api = router(s, studio::comparisons(directory.join("experiments")));
+            axum::serve(listener, api.merge(studio::assets())).await?;
         }
         "worker" => {
             std::fs::create_dir_all(directory)?;

@@ -8,11 +8,13 @@ Let a reviewer inspect a tenant-owned graph, trace, step history, stream lag, th
 
 ## Acceptance criteria
 
-- [ ] The authorized API returns the graph, trace, pending edit and experiment comparison. Edit one argument in a real browser, approve and reload. The same terminal run ID and exactly one receiver mutation are visible.
-- [ ] A stale tab cannot replay approval. Reconnect after a stream interruption to recover current state. Session expiry or denied access leaves no cached tenant data visible.
-- [ ] Verify tenant A can read its own graph and comparison. For tenant B compare status and public error content for known A IDs and nonexistent IDs on both routes. Each pair matches, without protected labels or results.
-- [ ] Exercise the real service from a browser, including keyboard approval, the cross-client fixture and a 390-pixel viewport. Retain the report, screenshots and trace.
+- [x] The authorized API returns the graph, trace, pending edit and experiment comparison. Edit one argument in a real browser, approve and reload. The same terminal run ID and exactly one receiver mutation are visible.
+- [x] A stale tab cannot replay approval. Reconnect after a stream interruption to recover current state. Session expiry or denied access leaves no cached tenant data visible.
+- [x] Verify tenant A can read its own graph and comparison. For tenant B compare status and public error content for known A IDs and nonexistent IDs on both routes. Each pair matches, without protected labels or results.
+- [x] Exercise the real service from a browser, including keyboard approval, the cross-client fixture and a 390-pixel viewport. Retain the report, screenshots and trace.
 
 [Spec](../spec.md) · [Plan task 20](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 20 evidence](../../../.omo/evidence/ironweave-platform/task-20/)

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ironweave Studio</title>
+    <link rel="stylesheet" href="/studio/studio.css" />
+    <script type="module" src="/studio/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">Ⅲ</span>Ironweave
+        <span class="slash">/</span> Studio
+      </div>
+      <button id="disconnect" hidden>Disconnect</button>
+    </header>
+    <main>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section id="login" class="login">
+        <h1>Connect to Studio</h1>
+        <p>Inspect a run or start a new thread on this server.</p>
+        <form id="connect">
+          <label
+            >Access token<input
+              type="password"
+              id="token"
+              autocomplete="off"
+              required
+          /></label>
+          <label
+            >Run ID <small>Optional</small
+            ><input id="run-input" autocomplete="off" spellcheck="false"
+          /></label>
+          <button class="primary">Connect</button>
+        </form>
+      </section>
+      <div id="workspace" hidden></div>
+    </main>
+    <template id="desk">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">Run inspector</p>
+          <h1 id="thread-title">Workspace</h1>
+          <code id="run-id"></code>
+        </div>
+        <div class="actions">
+          <button id="reconnect" hidden>Reconnect</button
+          ><button id="new-run">Start new run</button>
+        </div>
+      </div>
+      <div id="run-detail" hidden>
+        <div class="metrics">
+          <div><span>Status</span><strong id="run-status"></strong></div>
+          <div><span>Step</span><strong id="step"></strong></div>
+          <div><span>Revision</span><strong id="revision"></strong></div>
+          <div><span>Event lag</span><strong id="lag"></strong></div>
+        </div>
+        <div class="columns">
+          <div class="stack">
+            <section>
+              <h2>Workflow graph</h2>
+              <small id="graph-name"></small>
+              <ol id="nodes"></ol>
+            </section>
+            <section>
+              <h2>Step history</h2>
+              <ol id="steps"></ol>
+            </section>
+            <section>
+              <h2>Event history</h2>
+              <small id="stream-status"></small>
+              <ol id="events"></ol>
+            </section>
+          </div>
+          <div class="stack">
+            <section id="review-panel">
+              <h2>Approval</h2>
+              <p id="review-status"></p>
+              <form id="review" hidden>
+                <dl id="call"></dl>
+                <label
+                  >Tool arguments<textarea
+                    id="arguments"
+                    spellcheck="false"
+                    required
+                    rows="5"
+                  ></textarea>
+                </label>
+                <div class="actions">
+                  <button class="primary" id="approve">Approve</button
+                  ><button type="button" id="reject">Reject</button>
+                </div>
+              </form>
+            </section>
+            <section>
+              <h2>Thread state</h2>
+              <pre id="state"></pre>
+              <details>
+                <summary>Effect receipts</summary>
+                <pre id="receipts"></pre>
+              </details>
+            </section>
+            <section>
+              <h2>Trace detail</h2>
+              <div id="spans"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <section class="experiments">
+        <h2>Experiment comparison</h2>
+        <form id="compare">
+          <label>Baseline ID<input id="baseline" required /></label
+          ><label>Candidate ID<input id="candidate" required /></label
+          ><button>Compare</button>
+        </form>
+        <div id="comparison" aria-live="polite"></div>
+      </section>
+    </template>
+  </body>
+</html>
