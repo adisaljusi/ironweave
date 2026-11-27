@@ -1,0 +1,7 @@
+$ cargo run --locked -p order-support -- --scripted
+    Blocking waiting for file lock on build directory
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/order-support --scripted`
+Model: scripted-order-status
+Order A-104 is processing.
+exit_code=0

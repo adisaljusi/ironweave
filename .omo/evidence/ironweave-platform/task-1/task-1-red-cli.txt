@@ -1,0 +1,6 @@
+$ cargo run --locked -p order-support -- --scripted
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running `target/debug/order-support --scripted`
+exit_code=0
+status_line_present=false

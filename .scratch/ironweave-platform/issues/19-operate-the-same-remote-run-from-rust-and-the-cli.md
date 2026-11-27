@@ -1,0 +1,16 @@
+# 19. Operate the same remote run from Rust and the CLI
+
+Status: ready-for-agent
+
+Blocked by: 18
+
+Let a Rust application and an operator share a durable run through the remote client and CLI. Support submission, status, event watching, cancellation and review, with cursor resume, JSON output and credentials supplied outside command arguments.
+
+## Acceptance criteria
+
+- [ ] Submit through the Rust client, inspect and approve through a real CLI process, then await completion through the original client. The durable ID and terminal state agree across both clients.
+- [ ] An invalid edit exits nonzero and leaves the approval available for correction. Reusing a resolved interrupt causes no second write. Output and error text exclude the credential.
+
+[Spec](../spec.md) · [Plan task 19](../../../.omo/plans/ironweave-platform.md#todos)
+
+## Comments

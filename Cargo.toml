@@ -1,0 +1,23 @@
+[workspace]
+members = [
+    "crates/ironweave",
+    "crates/ironweave-core",
+    "crates/ironweave-testkit",
+    "examples/order-support",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+[workspace.dependencies]
+ironweave = { path = "crates/ironweave" }
+ironweave-core = { path = "crates/ironweave-core" }
+ironweave-testkit = { path = "crates/ironweave-testkit" }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

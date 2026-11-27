@@ -1,0 +1,16 @@
+# 06. Run the order lookup agent on the graph executor
+
+Status: ready-for-agent
+
+Blocked by: 02, 03
+
+Let the order-support agent look up an order using registered tools. The graph executor owns the model–tool loop. Hosts supply permissions privately, validate complete arguments before dispatch and correlate results by call ID.
+
+## Acceptance criteria
+
+- [ ] Two interleaved tool calls finish in reverse order. The receiver records each lookup once and the next model step sees the correct ID/result pairs. Invoke and stream end in the same state and agent events follow graph conventions.
+- [ ] Invalid or incomplete arguments, an unknown tool and a denied tool each produce zero handler invocations. An unending scripted sequence stops at the configured model-call budget.
+
+[Spec](../spec.md) · [Plan task 6](../../../.omo/plans/ironweave-platform.md#todos)
+
+## Comments

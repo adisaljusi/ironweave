@@ -1,0 +1,59 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, "1.85.0"]
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+      RUSTDOCFLAGS: -D warnings
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install toolchain
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+          rustc --version
+      - name: Check formatting and lints
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - name: Build and test the workspace
+        run: |
+          cargo build --locked --workspace --all-features
+          cargo test --locked --workspace
+          cargo test --locked --workspace --all-features
+          cargo doc --locked --workspace --all-features --no-deps
+      - name: Test the minimal SDK
+        run: |
+          cargo build --locked -p ironweave --no-default-features
+          cargo test --locked -p ironweave --no-default-features
+          cargo tree --locked -p ironweave --no-default-features --target all \
+            -e normal,build,features --prefix none | tee "$RUNNER_TEMP/sdk-tree"
+          if grep -E '^(reqwest|hyper|ureq|sqlx|diesel|rusqlite|libsqlite3-sys|postgres|tokio-postgres|opentelemetry-otlp)([ -])' "$RUNNER_TEMP/sdk-tree"; then
+            echo "The minimal SDK includes an HTTP client, SQL driver or telemetry exporter." >&2
+            exit 1
+          fi
+      - name: Verify each consumer contract executes
+        run: |
+          for scenario in customer_invokes_model unsupported_input; do
+            cargo test --locked -p ironweave --test consumer -- --exact "$scenario" --nocapture \
+              | tee "$RUNNER_TEMP/$scenario"
+            grep -Fx "test $scenario ... ok" "$RUNNER_TEMP/$scenario"
+            grep -F 'test result: ok. 1 passed; 0 failed; 0 ignored;' "$RUNNER_TEMP/$scenario"
+          done

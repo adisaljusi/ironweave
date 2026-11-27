@@ -1,0 +1,41 @@
+$ cargo test --locked -p ironweave --test consumer -- --exact customer_invokes_model --nocapture
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling thiserror v2.0.21
+   Compiling pin-project-lite v0.2.18
+   Compiling syn v3.0.10
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+error[E0432]: unresolved imports `ironweave::ContentBlock`, `ironweave::Message`, `ironweave::ModelCapabilities`, `ironweave::ModelError`, `ironweave::ModelId`, `ironweave::ModelRequest`, `ironweave::ModelResponse`, `ironweave::Usage`, `ironweave::invoke`
+ --> crates/ironweave/tests/consumer.rs:2:5
+  |
+2 |     ContentBlock, Message, ModelCapabilities, ModelError, ModelId, ModelRequest, ModelResponse,
+  |     ^^^^^^^^^^^^  ^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^ no `ModelResponse` in the root
+  |     |             |        |                  |           |        |
+  |     |             |        |                  |           |        no `ModelRequest` in the root
+  |     |             |        |                  |           no `ModelId` in the root
+  |     |             |        |                  no `ModelError` in the root
+  |     |             |        no `ModelCapabilities` in the root
+  |     |             no `Message` in the root
+  |     no `ContentBlock` in the root
+3 |     Usage, invoke,
+  |     ^^^^^  ^^^^^^ no `invoke` in the root
+  |     |
+  |     no `Usage` in the root
+
+error[E0432]: unresolved import `ironweave_testkit::ScriptedModel`
+ --> crates/ironweave/tests/consumer.rs:5:5
+  |
+5 | use ironweave_testkit::ScriptedModel;
+  |     ^^^^^^^^^^^^^^^^^^^-------------
+  |                        |
+  |                        no `ScriptedModel` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave` (test "consumer") due to 2 previous errors
+exit_code=101

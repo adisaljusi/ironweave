@@ -1,0 +1,86 @@
+Task 1 documentation verification
+
+Invocation (workspace root)
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+root = Path.cwd()
+plan = Path('.omo/plans/ironweave-platform.md').read_text()
+folder = Path('.scratch/ironweave-platform')
+files = sorted((folder/'issues').glob('*.md'))
+labels = Path('docs/agents/triage-labels.md').read_text()
+approved = set(re.findall(r'^\| `([^\x60]+)` \|',labels,re.M))
+titles = dict(re.findall(r'^- \[[ xX]\] (\d+)\. (.+)$',plan,re.M))
+matrix = plan.partition('### Dependency matrix')[2].partition('## Todos')[0]
+deps = {}
+for row in matrix.splitlines():
+    cols = [col.strip() for col in row.strip('|').split('|')]
+    if len(cols)==4 and cols[0].isdigit():
+        deps[int(cols[0])] = [int(x) for x in re.findall(r'(?:^|\), )(\d+) \(',cols[2])]
+assert list(deps) == list(range(1,22)) and len(files) == 21 and len(titles) == 21
+for n, p in enumerate(files,1):
+    doc = p.read_text()
+    assert p.name.startswith(f'{n:02}-') and doc.splitlines()[0] == f'# {n:02}. {titles[str(n)]}'
+    actual = re.search(r'^Blocked by: (.+)$',doc,re.M).group(1)
+    assert ([] if actual == 'None' else [int(k) for k in actual.split(', ')]) == deps[n]
+    status = re.search(r'^Status: (.+)$',doc,re.M).group(1)
+    assert status in approved and status=='ready-for-agent'
+    assert doc.count('- [ ] ') >= 2 and f'[Plan task {n}]' in doc and '## Comments' in doc
+    print(f'PASS {n:02} | {titles[str(n)]} | Blocked by {actual} | {status}')
+glossary = Path('GLOSSARY.md')
+adr = Path('docs/adr/0001-shared-graph-executor.md')
+spec = folder/'spec.md'
+anchors = lambda source: {re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-') for h in re.findall(r'^#+ (.*)$',source,re.M)}
+total = 0
+for p in [*files, spec, glossary, adr]:
+    for link in re.findall(r'\[[^\]]+\]\(([^)]+)\)',p.read_text()):
+        path, _, fragment = link.partition('#')
+        target = (p.parent/path).resolve()
+        assert target.is_relative_to(root) and target.is_file(), (p, target)
+        assert not fragment or fragment in anchors(target.read_text()), (p, link)
+        total += 1
+print(f'PASS {total} local links and their anchors resolved across 24 documents')
+glossary_terms = re.findall(r'^\*\*(.+?)\*\* —',glossary.read_text(),re.M)
+for term in ['Message','Content block','Model capability','Tool call','Agent','Workflow','Run','Thread','Step','Checkpoint','Interrupt','Approval','Effect','Effect receipt','Cross-thread memory','Citation','Trace','Experiment']:
+    assert term in glossary_terms
+print(f'PASS {len(glossary_terms)} glossary terms')
+architecture = Path('docs/architecture/README.md').read_text()
+assert 'compiles a model–tool loop' in architecture and 'direct model call bypasses the executor' in architecture
+for phrase in ['compile its model–tool loop','same graph executor','invoke it directly','commit order, cancellation, interrupts and checkpoint recovery','define state transitions and step boundaries early']:
+    assert phrase in adr.read_text()
+assert 'Planned capabilities' in Path('README.md').read_text()
+assert 'define planned behavior' in spec.read_text()
+print('PASS ADR records shared executor, direct call, recovery rationale and up-front step/state trade-off; spec frames scope as planned')
+for number, cases in {8:['before its reply','original key','two recovery attempts','exactly one mutation','zero invocations'],20:['known A IDs and nonexistent IDs','status and public error content','keyboard approval','390-pixel'],21:['before the CLI approves','real browser','independent receiver']}.items():
+    assert all(case in files[number-1].read_text() for case in cases)
+print('PASS additional acceptance scenarios in issues 08, 20 and 21')
+PY
+
+Observed stdout
+PASS 01 | Call a scripted model from a downstream Rust application | Blocked by None | ready-for-agent
+PASS 02 | Stream an OpenAI response through the public model interface | Blocked by 01 | ready-for-agent
+PASS 03 | Execute a deterministic stateful graph with bounded parallel branches | Blocked by 01 | ready-for-agent
+PASS 04 | Render, batch and parse a fixed prompt workflow | Blocked by 03, 01 | ready-for-agent
+PASS 05 | Qualify a second provider before stabilizing the model contract | Blocked by 02 | ready-for-agent
+PASS 06 | Run the order lookup agent on the graph executor | Blocked by 02, 03 | ready-for-agent
+PASS 07 | Return validated structured responses across both model strategies | Blocked by 05, 06 | ready-for-agent
+PASS 08 | Approve an order change and recover its outcome after a process crash | Blocked by 06 | ready-for-agent
+PASS 09 | Apply per-run middleware and typed decision policies | Blocked by 07, 06 | ready-for-agent
+PASS 10 | Keep conversation history and cross-thread memory independently | Blocked by 08 | ready-for-agent
+PASS 11 | Retrieve cited evidence from both an explicit workflow and an agent | Blocked by 04, 06 | ready-for-agent
+PASS 12 | Call a discovered MCP tool and answer its request for input | Blocked by 08 | ready-for-agent
+PASS 13 | Delegate to two specialists, then hand off the next turn | Blocked by 09 | ready-for-agent
+PASS 14 | Inspect a run and its cost without exposing payloads | Blocked by 06 | ready-for-agent
+PASS 15 | Cache equivalent model requests without sharing private results | Blocked by 05, 07 | ready-for-agent
+PASS 16 | Recover queued work safely across two PostgreSQL workers | Blocked by 08, 10 | ready-for-agent
+PASS 17 | Turn a failed support run into an offline regression experiment | Blocked by 14, 11 | ready-for-agent
+PASS 18 | Submit, reconnect to and authorize a durable remote run | Blocked by 16, 14, 10 | ready-for-agent
+PASS 19 | Operate the same remote run from Rust and the CLI | Blocked by 18 | ready-for-agent
+PASS 20 | Inspect and review a durable run in Studio | Blocked by 18, 17 | ready-for-agent
+PASS 21 | Qualify the full order-support workflow and publish the capability matrix | Blocked by 04, 07, 09, 11, 12, 13, 15, 17, 19, 20 | ready-for-agent
+PASS 46 local links and their anchors resolved across 24 documents
+PASS 18 glossary terms
+PASS ADR records shared executor, direct call, recovery rationale and up-front step/state trade-off; spec frames scope as planned
+PASS additional acceptance scenarios in issues 08, 20 and 21
+Exit code 0

@@ -1,0 +1,20 @@
+recommendation: APPROVE
+blockers: []
+originalIntent: Deliver platform task 1 as an independently runnable Rust consumer.
+desiredOutcome: Obtain the scripted A-104 order status through the public async SDK, with typed errors before generation for unsupported content.
+userOutcomeReview: The external example actually prints the model and order status. Both named acceptance commands executed one matching test, with the other test filtered. All commands below exited 0.
+cargo test --locked -p ironweave --test consumer -- --exact customer_invokes_model --nocapture
+  A-104 response: model fixture-status, ordered Text("A-104"), Text("processing"), Some(5 input / 2 output). 1 passed.
+cargo test --locked -p ironweave --test consumer -- --exact unsupported_input --nocapture
+  UnsupportedCapability(Image), handler invocations=0. None and whitespace both returned MissingConfiguration(model). 1 passed.
+cargo run --locked -p order-support -- --scripted
+  Model: scripted-order-status
+  Order A-104 is processing.
+cargo tree --locked -p ironweave --target all --no-default-features -e normal,build,features --prefix none
+  Only core, thiserror and its proc-macro dependencies. No HTTP client, SQL driver or telemetry exporter.
+cargo +1.85.0 build --locked --workspace --all-features
+  Compiled all four members successfully.
+Tracker: Independently compared the 21 local ticket IDs, titles and complete numeric blocker lists to the matching task text. All matched.
+Programming and remove-ai-slops: Retain both public integration tests. The happy test distinguishes a different order request and inspects the returned blocks in order. The failure test includes a later block in a later message, observes zero generation calls, then enables images for the same request and observes one dispatch with unknown usage. Both test contracts can fail independently. No deletion certificates, tautologies, implementation mirroring, unnecessary parsing or extraction found.
+Checked paths: Cargo.toml, Cargo.lock, crates/ironweave-core/src/lib.rs, crates/ironweave/src/lib.rs, crates/ironweave-testkit/src/lib.rs, crates/ironweave/tests/consumer.rs, examples/order-support/{Cargo.toml,src/main.rs}, .github/workflows/ci.yml, GLOSSARY.md, docs/adr/0001-shared-graph-executor.md, .scratch/ironweave-platform/{spec.md,issues/}, .omo/plans/ironweave-platform.md, .omo/evidence/ironweave-platform/task-1/{ci-workflow.txt,ci-1.85.0.txt,ci-1.100.0.txt,task-1-docs.txt}.
+Evidence gaps: No hosted CI run observed before push. No separate code-review report was present at inspection; direct criteria pass above. The plan defers additional fixtures until first use.

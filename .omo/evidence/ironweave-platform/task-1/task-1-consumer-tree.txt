@@ -1,0 +1,62 @@
+$ cargo tree --locked -p order-support -e normal,features
+order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+├── ironweave feature "default"
+│   └── ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+│       └── ironweave-core feature "default"
+│           └── ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+│               └── thiserror feature "default"
+│                   ├── thiserror v2.0.21
+│                   │   └── thiserror-impl feature "default"
+│                   │       └── thiserror-impl v2.0.21 (proc-macro)
+│                   │           ├── proc-macro2 feature "default"
+│                   │           │   ├── proc-macro2 v1.0.107
+│                   │           │   │   └── unicode-ident feature "default"
+│                   │           │   │       └── unicode-ident v1.0.27
+│                   │           │   └── proc-macro2 feature "proc-macro"
+│                   │           │       └── proc-macro2 v1.0.107 (*)
+│                   │           ├── quote feature "default"
+│                   │           │   ├── quote v1.0.47
+│                   │           │   │   └── proc-macro2 v1.0.107 (*)
+│                   │           │   └── quote feature "proc-macro"
+│                   │           │       ├── quote v1.0.47 (*)
+│                   │           │       └── proc-macro2 feature "proc-macro" (*)
+│                   │           └── syn feature "default"
+│                   │               ├── syn v3.0.10
+│                   │               │   ├── proc-macro2 v1.0.107 (*)
+│                   │               │   ├── quote v1.0.47 (*)
+│                   │               │   └── unicode-ident feature "default" (*)
+│                   │               ├── syn feature "clone-impls"
+│                   │               │   └── syn v3.0.10 (*)
+│                   │               ├── syn feature "derive"
+│                   │               │   └── syn v3.0.10 (*)
+│                   │               ├── syn feature "parsing"
+│                   │               │   └── syn v3.0.10 (*)
+│                   │               ├── syn feature "printing"
+│                   │               │   └── syn v3.0.10 (*)
+│                   │               └── syn feature "proc-macro"
+│                   │                   ├── syn v3.0.10 (*)
+│                   │                   ├── proc-macro2 feature "proc-macro" (*)
+│                   │                   └── quote feature "proc-macro" (*)
+│                   └── thiserror feature "std"
+│                       └── thiserror v2.0.21 (*)
+├── ironweave-testkit feature "default"
+│   └── ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+│       └── ironweave-core feature "default" (*)
+├── tokio feature "default"
+│   └── tokio v1.54.1
+│       ├── pin-project-lite feature "default"
+│       │   └── pin-project-lite v0.2.18
+│       └── tokio-macros feature "default"
+│           └── tokio-macros v2.7.2 (proc-macro)
+│               ├── proc-macro2 feature "default" (*)
+│               ├── quote feature "default" (*)
+│               ├── syn feature "default" (*)
+│               └── syn feature "full"
+│                   └── syn v3.0.10 (*)
+├── tokio feature "macros"
+│   ├── tokio v1.54.1 (*)
+│   └── tokio feature "tokio-macros"
+│       └── tokio v1.54.1 (*)
+└── tokio feature "rt"
+    └── tokio v1.54.1 (*)
+exit_code=0

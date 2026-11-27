@@ -120,7 +120,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
 ## Todos
 > Implementation + Test = ONE todo. Never separate.
 <!-- APPEND TASK BATCHES BELOW THIS LINE WITH edit/apply_patch - never rewrite the headers above. -->
-- [ ] 1. Call a scripted model from a downstream Rust application
+- [x] 1. Call a scripted model from a downstream Rust application
   - Recommended task executor category: unspecified-high — Establishes the consumer contract and the shared test foundation.
   - Closes: GAP-1. Wave 1. Blocked by: none. Blocks: 2, 3, 4.
   - References: A §§ Component ownership, Contracts; S §§ Library choices, Workspace; L rows 1–2; T. Write paths: `crates/ironweave-core`, `crates/ironweave`, `crates/ironweave-testkit`, `examples/order-support`, `Cargo.toml`, `Cargo.lock`, `.github/workflows/ci.yml`, `GLOSSARY.md`, `docs/adr`, `.scratch/ironweave-platform`.

@@ -1,0 +1,11 @@
+$ cargo test --locked -p ironweave --test consumer -- --exact customer_invokes_model --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/consumer.rs (target/debug/deps/consumer-8ffc6cb75603f8e8)
+
+running 1 test
+A-104 response: ModelResponse { model: ModelId("fixture-status"), content: [Text("A-104"), Text("processing")], usage: Some(Usage { input_tokens: 5, output_tokens: 2 }) }
+test customer_invokes_model ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+exit_code=0

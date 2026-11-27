@@ -1,0 +1,14 @@
+$ cargo test --locked -p ironweave --test consumer -- --exact unsupported_input --nocapture
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/consumer.rs (target/debug/deps/consumer-8ffc6cb75603f8e8)
+
+running 1 test
+image request: Err(UnsupportedCapability { kind: Image }), handler invocations=0
+model setting None: Err(MissingConfiguration { field: "model" })
+model setting Some("  "): Err(MissingConfiguration { field: "model" })
+test unsupported_input ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+exit_code=0

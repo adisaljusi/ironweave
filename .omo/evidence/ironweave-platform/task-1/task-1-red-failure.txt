@@ -1,0 +1,25 @@
+$ cargo test --locked -p ironweave --test consumer -- --exact unsupported_input --nocapture
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests/consumer.rs (target/debug/deps/consumer-8ffc6cb75603f8e8)
+
+running 1 test
+image request: Ok(ModelResponse { model: ModelId("fixture-text"), content: [Text("received")], usage: None }), handler invocations=1
+
+thread 'unsupported_input' (96341696) panicked at crates/ironweave/tests/consumer.rs:64:5:
+assertion failed: matches!(result,
+    Err(ModelError::UnsupportedCapability { kind: ContentKind::Image }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test unsupported_input ... FAILED
+
+failures:
+
+failures:
+    unsupported_input
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test consumer`
+exit_code=101

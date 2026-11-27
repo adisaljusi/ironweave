@@ -1,0 +1,16 @@
+{
+  "active_work_id": "ironweave-platform",
+  "works": {
+    "ironweave-platform": {
+      "work_id": "ironweave-platform",
+      "active_plan": ".omo/plans/ironweave-platform.md",
+      "plan_name": "ironweave-platform",
+      "session_ids": [
+        "codex:01a21df0-7716-70b1-9270-451bb0db05ed"
+      ],
+      "status": "active",
+      "worktree_path": null
+    }
+  },
+  "schema_version": 2
+}

@@ -1,0 +1,16 @@
+[package]
+name = "ironweave"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+ironweave-core.workspace = true
+
+[dev-dependencies]
+ironweave-testkit.workspace = true
+tokio.workspace = true
