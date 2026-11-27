@@ -1,0 +1,132 @@
+$ cargo +stable test --locked -p ironweave-sqlite -p ironweave-core -p ironweave-testkit --all-features
+    Blocking waiting for file lock on build directory
+    Blocking waiting for file lock on artifact directory
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.18s
+     Running unittests src/lib.rs (target/debug/deps/ironweave_core-dd297b460fe2a158)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_sqlite-e53895fa33685b2f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/memory.rs (target/debug/deps/memory-1b53528e7bf6d9ec)
+
+running 3 tests
+test in_memory_namespace_contract ... ok
+test isolated_memory ... ok
+test separate_history ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/migration.rs (target/debug/deps/migration-0c55a020fcc19575)
+
+running 2 tests
+test migrate_supported_file_and_preserve_future_bytes ... ok
+test memory_open_preserves_v3_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/order_recovery.rs (target/debug/deps/order_recovery-2c07a7d9d7d371f9)
+
+running 3 tests
+test process_worker ... ignored, child process entry point for the crash/restart scenarios
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test resume_after_kill ... ok
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+test uncertain_effect ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src/lib.rs (target/debug/deps/ironweave_testkit-4c72379ebecc28c5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_core
+
+running 2 tests
+test crates/ironweave-core/src/lib.rs - ModelAdapter (line 120) ... ok
+test crates/ironweave-core/src/store.rs - store::MemoryStore (line 56) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.63s; merged doctests compilation took 0.36s
+   Doc-tests ironweave_sqlite
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0

@@ -202,7 +202,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
   - Failure-path QA: Out-of-range scores/boxes or unknown categories fail validation. A denied tool and a mid-run disabled tool both record zero invocations. Retry only a documented transient failure within budget. Run `cargo test --locked -p ironweave --test policy -- --exact blocked_dispatch --nocapture`. Evidence `E/task-9-failure.txt`.
   - Commit: Y | `feat(middleware): apply per-run middleware and typed decision policies`
 
-- [ ] 10. Keep conversation history and cross-thread memory independently
+- [x] 10. Keep conversation history and cross-thread memory independently
   - Recommended task executor category: unspecified-high — Separates two storage contracts through user-visible queries.
   - Closes: GAP-3. Wave 5. Blocked by: 8. Blocks: 16, 18.
   - References: L row 9; G § LangGraph persistence; A § Memory and retrieval. Write paths: `crates/ironweave-core/src/store.rs`, `crates/ironweave-sqlite/src/store.rs`, `crates/ironweave-sqlite/tests/memory.rs`.

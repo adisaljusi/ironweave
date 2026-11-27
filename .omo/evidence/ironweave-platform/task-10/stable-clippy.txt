@@ -1,0 +1,15 @@
+$ cargo +stable clippy --locked -p ironweave-sqlite -p ironweave-core -p ironweave-testkit --all-targets --all-features -- -D warnings
+    Blocking waiting for file lock on build directory
+    Checking tokio v1.54.1
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking tokio-stream v0.1.19
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking sqlx-core v0.8.6
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking sqlx-sqlite v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.22s
+exit=0

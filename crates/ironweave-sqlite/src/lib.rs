@@ -1,11 +1,14 @@
-//! SQLite checkpoint history. Opening a v1 or v2 file migrates all revisions atomically
-//! to v3. An unknown database version is rejected before any schema or data write.
+//! SQLite checkpoint history and cross-thread memory. Opening an older supported file
+//! migrates its schema atomically to v4. An unknown database version is rejected before any schema or data write.
 use ironweave_runtime::{Checkpoint, CheckpointStore, RecoveryError, StoreResult, ThreadKey};
 use sqlx::{
     SqlitePool,
     sqlite::{SqliteConnectOptions, SqlitePoolOptions},
 };
 use std::path::Path;
+
+mod store;
+pub use store::SqliteMemoryStore;
 
 #[derive(Clone)]
 pub struct SqliteCheckpoints {
@@ -16,45 +19,56 @@ fn storage(err: impl std::error::Error + Send + Sync + 'static) -> RecoveryError
     RecoveryError::Storage(Box::new(err))
 }
 
+async fn open_pool(path: impl AsRef<Path>) -> StoreResult<SqlitePool> {
+    let options = SqliteConnectOptions::new()
+        .filename(path)
+        .create_if_missing(true);
+    let pool = SqlitePoolOptions::new()
+        .max_connections(4)
+        .connect_with(options)
+        .await
+        .map_err(storage)?;
+    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(storage)?;
+    let version: i64 = sqlx::query_scalar("PRAGMA user_version")
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(storage)?;
+    match version {
+        0..=4 => {}
+        unsupported => return Err(RecoveryError::Format(unsupported)),
+    }
+    if version == 0 {
+        sqlx::raw_sql(include_str!("../migrations/0001_checkpoints.sql"))
+            .execute(&mut *tx)
+            .await
+            .map_err(storage)?;
+    }
+    if version < 2 {
+        sqlx::raw_sql(include_str!("../migrations/0002_cancellation.sql"))
+            .execute(&mut *tx)
+            .await
+            .map_err(storage)?;
+    }
+    if version < 3 {
+        sqlx::raw_sql(include_str!("../migrations/0003_review_owner.sql"))
+            .execute(&mut *tx)
+            .await
+            .map_err(storage)?;
+    }
+    if version < 4 {
+        sqlx::raw_sql(include_str!("../migrations/0004_memory.sql"))
+            .execute(&mut *tx)
+            .await
+            .map_err(storage)?;
+    }
+    tx.commit().await.map_err(storage)?;
+    Ok(pool)
+}
 impl SqliteCheckpoints {
     pub async fn open(path: impl AsRef<Path>) -> StoreResult<Self> {
-        let options = SqliteConnectOptions::new()
-            .filename(path)
-            .create_if_missing(true);
-        let pool = SqlitePoolOptions::new()
-            .max_connections(4)
-            .connect_with(options)
-            .await
-            .map_err(storage)?;
-        let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(storage)?;
-        let version: i64 = sqlx::query_scalar("PRAGMA user_version")
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(storage)?;
-        match version {
-            0..=3 => {}
-            unsupported => return Err(RecoveryError::Format(unsupported)),
-        }
-        if version == 0 {
-            sqlx::raw_sql(include_str!("../migrations/0001_checkpoints.sql"))
-                .execute(&mut *tx)
-                .await
-                .map_err(storage)?;
-        }
-        if version < 2 {
-            sqlx::raw_sql(include_str!("../migrations/0002_cancellation.sql"))
-                .execute(&mut *tx)
-                .await
-                .map_err(storage)?;
-        }
-        if version < 3 {
-            sqlx::raw_sql(include_str!("../migrations/0003_review_owner.sql"))
-                .execute(&mut *tx)
-                .await
-                .map_err(storage)?;
-        }
-        tx.commit().await.map_err(storage)?;
-        Ok(Self { pool })
+        Ok(Self {
+            pool: open_pool(path).await?,
+        })
     }
     async fn read(&self, key: &ThreadKey, revision: Option<i64>) -> StoreResult<Checkpoint> {
         let row:Option<String>=sqlx::query_scalar("SELECT payload FROM checkpoints WHERE tenant=? AND thread=? AND (? IS NULL OR revision=?) ORDER BY revision DESC LIMIT 1")

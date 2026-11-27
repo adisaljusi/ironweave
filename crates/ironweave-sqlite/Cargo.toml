@@ -5,11 +5,14 @@ edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+ironweave-core.workspace = true
 ironweave-runtime.workspace = true
 serde_json.workspace = true
 sqlx = { workspace = true, features = ["sqlite"] }
 
 [dev-dependencies]
+ironweave-core = { workspace = true, features = ["tools"] }
+ironweave-testkit = { workspace = true, features = ["storage"] }
 tokio = { workspace = true, features = ["time"] }
 tempfile.workspace = true
 

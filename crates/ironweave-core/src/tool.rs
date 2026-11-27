@@ -1,5 +1,5 @@
 //! Host-owned tool declarations, private permissions and dispatch.
-use crate::{SchemaValidator, ToolDefinition};
+use crate::{MemoryHandle, SchemaValidator, ToolDefinition};
 use schemars::JsonSchema;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
@@ -32,6 +32,7 @@ pub enum ToolError {
 #[derive(Clone)]
 pub struct ToolContext {
     principal: Arc<str>,
+    memory: Option<MemoryHandle>,
     allowed: Arc<BTreeSet<String>>,
     external: Arc<BTreeMap<String, ExternalResult>>,
     progress: Option<Arc<dyn Fn(Value) + Send + Sync>>,
@@ -43,10 +44,19 @@ impl ToolContext {
     ) -> Self {
         Self {
             principal: principal.into(),
+            memory: None,
             allowed: Arc::new(allowed.into_iter().map(Into::into).collect()),
             external: Default::default(),
             progress: None,
         }
+    }
+    /// Grant this run access to the host-selected subject's cross-thread memory.
+    pub fn with_memory(mut self, memory: MemoryHandle) -> Self {
+        self.memory = Some(memory);
+        self
+    }
+    pub fn memory(&self) -> Option<&MemoryHandle> {
+        self.memory.as_ref()
     }
     /// Supply a result that is valid only for this call ID, tool and exact argument value.
     pub fn with_external_result(

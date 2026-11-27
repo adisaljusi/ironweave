@@ -1,0 +1,18 @@
+    Checking serde v1.0.229
+    Checking tokio v1.54.1
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+error[E0432]: unresolved imports `ironweave_core::MemoryHandle`, `ironweave_core::MemoryNamespace`, `ironweave_core::MemoryStore`, `ironweave_core::SubjectId`, `ironweave_core::TenantId`
+ --> crates/ironweave-testkit/src/storage_contract.rs:2:22
+  |
+2 | use ironweave_core::{MemoryHandle, MemoryNamespace, MemoryStore, SubjectId, TenantId};
+  |                      ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^ no `TenantId` in the root
+  |                      |             |                |            |
+  |                      |             |                |            no `SubjectId` in the root
+  |                      |             |                no `MemoryStore` in the root
+  |                      |             no `MemoryNamespace` in the root
+  |                      no `MemoryHandle` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `ironweave-testkit` (lib) due to 1 previous error

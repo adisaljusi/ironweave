@@ -840,7 +840,9 @@ dependencies = [
 name = "ironweave-sqlite"
 version = "0.1.0"
 dependencies = [
+ "ironweave-core",
  "ironweave-runtime",
+ "ironweave-testkit",
  "order-support",
  "serde_json",
  "sqlx",
@@ -861,6 +863,7 @@ version = "0.1.0"
 dependencies = [
  "futures-util",
  "ironweave-core",
+ "ironweave-runtime",
  "serde_json",
  "tokio",
 ]

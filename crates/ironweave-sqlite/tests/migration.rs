@@ -54,7 +54,7 @@ async fn migrate_supported_file_and_preserve_future_bytes() -> Result<(), Box<dy
     let format: i64 = sqlx::query_scalar("PRAGMA user_version")
         .fetch_one(&mut conn)
         .await?;
-    assert_eq!(format, 3);
+    assert_eq!(format, 4);
     sqlx::query("PRAGMA user_version=99")
         .execute(&mut conn)
         .await?;
@@ -65,5 +65,52 @@ async fn migrate_supported_file_and_preserve_future_bytes() -> Result<(), Box<dy
         Err(RecoveryError::Format(99))
     ));
     assert_eq!(std::fs::read(&path)?, before);
+    Ok(())
+}
+
+#[tokio::test]
+async fn memory_open_preserves_v3_checkpoint() -> Result<(), Box<dyn std::error::Error>> {
+    use ironweave_core::{MemoryHandle, MemoryNamespace, SubjectId, TenantId};
+    use ironweave_sqlite::SqliteMemoryStore;
+    use std::sync::Arc;
+
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("v3.sqlite");
+    let options = SqliteConnectOptions::new()
+        .filename(&path)
+        .create_if_missing(true);
+    let mut db = SqliteConnection::connect_with(&options).await?;
+    for sql in [
+        include_str!("fixtures/checkpoints-v1.sql"),
+        include_str!("../migrations/0002_cancellation.sql"),
+        include_str!("../migrations/0003_review_owner.sql"),
+    ] {
+        sqlx::raw_sql(sql).execute(&mut db).await?;
+    }
+    let format: i64 = sqlx::query_scalar("PRAGMA user_version")
+        .fetch_one(&mut db)
+        .await?;
+    assert_eq!(format, 3);
+    let raw: String = sqlx::query_scalar("SELECT payload FROM checkpoints")
+        .fetch_one(&mut db)
+        .await?;
+    let original: ironweave_runtime::Checkpoint = serde_json::from_str(&raw)?;
+    db.close().await?;
+    let scope = MemoryNamespace::new(TenantId::new("shop"), SubjectId::new("alice"));
+    let memory = MemoryHandle::new(
+        scope.clone(),
+        Arc::new(SqliteMemoryStore::open(&path).await?),
+    );
+    memory.put("delivery", &json!("desk")).await?;
+    drop(memory);
+    assert_eq!(
+        SqliteCheckpoints::open(&path)
+            .await?
+            .load_revision(&original.owner, original.revision)
+            .await?,
+        original
+    );
+    let memory = MemoryHandle::new(scope, Arc::new(SqliteMemoryStore::open(&path).await?));
+    assert_eq!(memory.get("delivery").await?, Some(json!("desk")));
     Ok(())
 }

@@ -9,10 +9,12 @@ publish = false
 workspace = true
 
 [dependencies]
+ironweave-runtime = { workspace = true, optional = true }
 ironweave-core.workspace = true
 futures-util = { workspace = true, optional = true }
 serde_json = { workspace = true, optional = true }
 tokio = { workspace = true, features = ["io-util", "net", "time"], optional = true }
 
 [features]
+storage = ["dep:serde_json", "dep:ironweave-runtime"]
 http = ["dep:tokio", "dep:futures-util", "dep:serde_json"]

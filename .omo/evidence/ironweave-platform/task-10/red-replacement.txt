@@ -1,0 +1,26 @@
+Isolated source-copy mutation: replace SQLite ON CONFLICT update with DO NOTHING
+$ cargo +stable test --offline -p ironweave-sqlite --test memory -- --exact isolated_memory --nocapture
+   Compiling ironweave-sqlite v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-task10-regression-j9fw2jch/crates/ironweave-sqlite)
+   Compiling order-support v0.1.0 (/private/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/ironweave-task10-regression-j9fw2jch/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.61s
+     Running tests/memory.rs (/Users/adis.aljusi/repos/personal/ironweave/target/debug/deps/memory-e461cd009490b012)
+
+running 1 test
+
+thread 'isolated_memory' (96640035) panicked at crates/ironweave-testkit/src/storage_contract.rs:31:5:
+assertion `left == right` failed
+  left: Some(String("door"))
+ right: Some(Object {"place": String("desk")})
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test isolated_memory ... FAILED
+
+failures:
+
+failures:
+    isolated_memory
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave-sqlite --test memory`
+
+exit=101

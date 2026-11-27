@@ -8,9 +8,11 @@ Let a new turn recover the history of its thread while sharing only explicitly w
 
 ## Acceptance criteria
 
-- [ ] After reopening SQLite, a second thread for the same subject reads an explicitly saved preference and starts without the first transcript. A new turn on the original thread sees its own committed history.
-- [ ] Another subject or tenant with the same key cannot read the preference. A stale checkpoint update affects neither thread nor the stored preference.
+- [x] After reopening SQLite, a second thread for the same subject reads an explicitly saved preference and starts without the first transcript. A new turn on the original thread sees its own committed history.
+- [x] Another subject or tenant with the same key cannot read the preference. A stale checkpoint update affects neither thread nor the stored preference.
 
 [Spec](../spec.md) · [Plan task 10](../../../.omo/plans/ironweave-platform.md#todos)
 
 ## Comments
+
+Verified through the public interface. [Task 10 evidence](../../../.omo/evidence/ironweave-platform/task-10/)

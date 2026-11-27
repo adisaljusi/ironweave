@@ -8,9 +8,14 @@ mod message;
 mod options;
 #[cfg(feature = "schema")]
 mod schema;
+mod store;
 mod streaming;
 #[cfg(feature = "schema")]
 pub use schema::{SchemaError, SchemaValidator};
+pub use store::{
+    InMemoryStore, MemoryError, MemoryFuture, MemoryHandle, MemoryNamespace, MemoryStore,
+    SubjectId, TenantId,
+};
 #[cfg(feature = "tools")]
 mod tool;
 #[cfg(feature = "tools")]

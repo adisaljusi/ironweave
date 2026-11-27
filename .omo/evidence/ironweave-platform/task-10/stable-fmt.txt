@@ -1,0 +1,2 @@
+$ cargo +stable fmt -p ironweave-sqlite -p ironweave-core -p ironweave-testkit -- --check
+exit=0

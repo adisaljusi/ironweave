@@ -62,3 +62,6 @@ pub mod http;
 
 #[cfg(feature = "http")]
 pub mod model_contract;
+
+#[cfg(feature = "storage")]
+pub mod storage_contract;
