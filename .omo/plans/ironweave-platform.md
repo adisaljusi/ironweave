@@ -49,7 +49,7 @@ Execution starts in the existing checkout when the owner requests it.
 - Use typed messages, refusal and usage metadata, provider capabilities, schemas, cancellation and fallible interfaces as specified in the Rust standards. Provider choices are a scripted model, OpenAI Responses and Anthropic Messages. Carry provider-specific data without claiming portability for it.
 - Use in-memory conformance, SQLite single-host recovery and PostgreSQL coordinated workers. Default cost and trace records to metadata. A missing price or usage yields unknown cost. Service authorization covers all objects under their tenant.
 - Qualify the dated LangChain framework baseline feature by feature and the separate graph/platform requirements. Ship the support example, embedded and served, and the validation entry points described below.
-- Follow the existing checkout/direct-to-main policy until revoked. OmO tracks execution, Matt Pocock's local spec and tickets capture behavior and blockers, and TDD verifies each slice through a public interface.
+- Work in the existing checkout and push verified changes directly to `origin/master`. OmO tracks execution, Matt Pocock's local spec and tickets capture behavior and blockers, and TDD verifies each slice through a public interface.
 ### Must NOT have (guardrails, anti-slop, scope boundaries)
 
 Exclude Python import or expression-language compatibility, wholesale legacy chain/catalog replication, a second agent scheduler, automatic paid provider calls, SaaS provisioning, automatic crate publication, firmware support and unapproved changes to GitHub’s default branch. No worktrees, PR routing, forced pushes or unrelated file staging.
@@ -326,7 +326,7 @@ Waves group dependency-ready tasks in the existing checkout. A single integrator
 
 ## Commit strategy
 
-Run from the existing Ironweave checkout. Use a single integrator for Git changes and one behavior-sized commit per green ticket with its tests. Review and stage only that slice's intended files. Before a direct push, refresh the remote refs and integrate any newer history while preserving local changes. Push with a normal fast-forward update to `origin/main`. If `main` is absent on the first delivery, create it from the current verified history in this checkout. Keep the GitHub default branch and existing `master` intact. Never create worktrees, force a push, or open a PR. The user's in-place workflow takes precedence over execution-tool defaults.
+Run from the existing Ironweave checkout on `master`. Use a single integrator for Git changes and one behavior-sized commit per green ticket with its tests. Review and stage only that slice's intended files. Before a direct push, refresh `origin/master` and integrate any newer history while preserving local changes. Push verified commits with a normal fast-forward update to `origin/master`. Never create worktrees, force a push, or open a PR. The user's in-place workflow takes precedence over execution-tool defaults.
 
 Use the local Markdown tracker under `.scratch/ironweave-platform/`. Keep `spec.md` focused on user stories, public-interface choices, observable outcomes and limits. Create one `issues/NN-<slug>.md` per numbered todo in dependency order from the approved plan; include `Blocked by:`, `Status: ready-for-agent` and behavior-based acceptance. Keep paths, executor hints and command details here, and reference the matching plan ID in the ticket. Add verification/commit references to ticket comments after delivery.
 

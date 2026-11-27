@@ -2,7 +2,7 @@
 
 ## Working in this repository
 
-Work in the existing checkout on `main`. Commit verified changes and push directly to `origin/main` with a fast-forward push. This applies even when a skill defaults to a separate worktree or pull request. When agents collaborate, one agent handles staging, commits, and pushes so each commit contains only its intended changes.
+Work in the existing checkout on `master`. Commit verified changes and push directly to `origin/master` with a fast-forward push. This applies even when a skill defaults to a separate worktree or pull request. When agents collaborate, one agent handles staging, commits, and pushes so each commit contains only its intended changes.
 
 ## Platform implementation
 

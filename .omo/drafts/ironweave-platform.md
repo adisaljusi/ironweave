@@ -57,7 +57,7 @@ approach: SDK-first Rust platform with one graph executor, delivered in runnable
 
 ## Decisions (with rationale)
 
-- Standing user direction for Ironweave until revoked: use this existing checkout for all work and push verified changes directly to `origin/main`. Do not create a worktree or route through a PR. Because remote main is currently absent, the first authorized delivery can create it from this checkout's history with a normal push. Leave changing the GitHub default branch or deleting master to a separate user request. Recheck the target immediately before pushing, integrate concurrent work, and preserve pre-existing changes.
+- Standing user direction for Ironweave: use this existing checkout and push verified changes directly to `origin/master`. The owner corrected the branch name after Task 1 landed on `main`. Carry that verified history forward to `master` by fast-forward. Recheck the target before pushing, integrate concurrent work, and preserve pre-existing changes.
 - OmO owns the execution plan, dependency ordering, exact paths, verification commands and evidence. Use Matt Pocock's domain modeling for stable vocabulary and material decisions, to-spec for user stories and the testing contract, to-tickets for demoable vertical slices and blocking edges, and TDD for public-interface checks. The planning phase writes only under .omo. During separately started execution, record reviewed specs and tickets in .scratch using docs/agents/issue-tracker.md. Use shared IDs and references to keep the plan and tracker aligned.
 
 ## Scope IN
