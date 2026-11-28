@@ -1,0 +1,10 @@
+cargo test --locked -p ironweave --test policy -- --exact resumed_middleware_uses_checkpoint_parent
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.74s
+     Running tests/policy.rs (target/debug/deps/policy-f863209e17c53c77)
+
+running 1 test
+test resumed_middleware_uses_checkpoint_parent ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

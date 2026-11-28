@@ -1,0 +1,31 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact incompatible_definition_stops_before_io --nocapture
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.04s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-b5a9ea2d4b561515)
+
+running 1 test
+start host pid 67016
+rate-limited first attempt; middleware retry streamed fragment before process termination
+child 67016 killed and joined (signal: 9 (SIGKILL))
+wrong-version host pid 67017
+wrong-version rejected before I/O; revision 3 intact
+wrong-schema host pid 67018
+wrong-schema rejected before I/O; revision 3 intact
+missing-binding host pid 67019
+missing-binding rejected before I/O; revision 3 intact
+inspect host pid 67020
+resume host pid 67021
+
+thread 'incompatible_definition_stops_before_io' (98550079) panicked at examples/reservation-agent/tests/acceptance/embedded.rs:133:5:
+terminal failure must be committed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test incompatible_definition_stops_before_io ... FAILED
+
+failures:
+
+failures:
+    incompatible_definition_stops_before_io
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.32s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

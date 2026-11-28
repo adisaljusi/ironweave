@@ -16,6 +16,8 @@ Ironweave’s vocabulary describes model calls, agent and workflow execution, an
 
 **Agent** — A model–tool loop in which the model can request tools and use their results to decide what to do next.
 
+**Agent definition** — The named, versioned model, tools and policies a host supplies to run an agent. Its state schema has a separate version.
+
 **Workflow** — A graph whose author specifies the steps, their connections and the rules for routing or merging work.
 
 **Run** — One invocation of an agent or workflow. A delegated run has its own identity and a parent run.

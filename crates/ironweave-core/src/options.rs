@@ -6,7 +6,7 @@ use serde_json::Value;
 pub type ProviderMetadata = BTreeMap<String, Value>;
 
 /// A model-facing declaration of a local tool.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ToolDefinition {
     pub name: String,
     pub description: String,
@@ -16,14 +16,14 @@ pub struct ToolDefinition {
 }
 
 /// A request for a schema-constrained response.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct OutputSchema {
     pub name: String,
     pub schema: Value,
     pub strict: bool,
 }
 
-#[derive(Debug, Default, Clone, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ModelOptions {
     pub tools: Vec<ToolDefinition>,
     pub output_schema: Option<OutputSchema>,

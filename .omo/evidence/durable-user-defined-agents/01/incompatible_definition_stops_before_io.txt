@@ -1,0 +1,34 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact incompatible_definition_stops_before_io --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-b5a9ea2d4b561515)
+
+running 1 test
+start host pid 67725
+rate-limited first attempt; middleware retry streamed fragment before process termination
+child 67725 killed and joined (signal: 9 (SIGKILL))
+wrong-version host pid 67726
+wrong-version rejected before I/O; revision 3 intact
+wrong-schema host pid 67727
+wrong-schema rejected before I/O; revision 3 intact
+missing-binding host pid 67728
+missing-binding rejected before I/O; revision 3 intact
+inspect host pid 67729
+resume host pid 67730
+resume host pid 67731
+fresh host with allowance 32 recovered original budget 2 spent before interruption; 2 provider requests, 0 receiver attempts
+start host pid 67732
+child 67732 killed and joined (signal: 9 (SIGKILL))
+wrong-version host pid 67733
+wrong-version rejected before I/O; revision 2 intact
+wrong-schema host pid 67734
+wrong-schema rejected before I/O; revision 2 intact
+missing-binding host pid 67735
+missing-binding rejected before I/O; revision 2 intact
+inspect host pid 67736
+resume host pid 67737
+resume host pid 67738
+fresh host with allowance 32 recovered original budget 1 spent before interruption; 1 provider requests, 0 receiver attempts
+test incompatible_definition_stops_before_io ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.50s
+

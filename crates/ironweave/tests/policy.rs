@@ -281,3 +281,11 @@ async fn dropped_handle_finishes_middleware() {
     .unwrap();
     assert_eq!(provider.invocations(), 0);
 }
+
+#[path = "policy/parent.rs"]
+mod parent;
+
+#[tokio::test]
+async fn resumed_middleware_uses_checkpoint_parent() {
+    parent::run().await;
+}

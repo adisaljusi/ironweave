@@ -14,6 +14,7 @@ pub(super) async fn step(
     policy_ctx: &PolicyContext,
     policies: &[Arc<dyn Middleware>],
 ) -> Result<NodeOutput<Value>, AgentError> {
+    policy_ctx.enter(node.step);
     let mut state = AgentOutcome::read(&node.state)?;
     let assistant = state.messages.last().ok_or(AgentError::State)?;
     let mut pending = Vec::new();
@@ -73,11 +74,15 @@ pub(super) async fn step(
         });
     }
     state.updates.extend(updates);
+    let mut writes = State::from([
+        ("messages".into(), json!(state.messages)),
+        ("updates".into(), json!(state.updates)),
+    ]);
+    if node.checkpoint.is_some() {
+        writes.insert("allowed_tools".into(), json!(policy_ctx.snapshot().tools));
+    }
     Ok(NodeOutput {
-        writes: State::from([
-            ("messages".into(), json!(state.messages)),
-            ("updates".into(), json!(state.updates)),
-        ]),
+        writes,
         next: vec!["model".into()],
     })
 }

@@ -41,7 +41,7 @@ impl Middleware for SummarizeHistory {
                 messages,
                 options: Default::default(),
             };
-            ctx.reserve_model()?;
+            ctx.reserve_model().await?;
             let response = invoke(self.target.1.as_ref(), &request).await?;
             if response.content.is_empty()
                 || !response

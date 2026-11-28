@@ -2,6 +2,7 @@
 members = [
     "crates/*",
     "examples/order-support",
+    "examples/reservation-agent",
 ]
 resolver = "3"
 

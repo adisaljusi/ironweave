@@ -1,4 +1,6 @@
 //! Ordered, invocation-local policy for the graph-backed agent.
+mod allowance;
+pub use allowance::PolicyContext;
 mod history;
 mod policies;
 use crate::{
@@ -11,10 +13,7 @@ pub use history::{RedactText, SummarizeHistory};
 use ironweave_runtime::NodeContext;
 pub use policies::*;
 use serde_json::Value;
-use std::{
-    collections::BTreeSet,
-    sync::{Arc, Mutex},
-};
+use std::sync::Arc;
 
 type Target = (ModelId, Arc<dyn ModelAdapter>);
 
@@ -30,104 +29,6 @@ pub struct ToolCall<'a> {
     pub name: &'a str,
     pub call_id: &'a str,
     pub arguments: &'a Value,
-}
-
-struct Allowance {
-    tools: BTreeSet<String>,
-    remaining_tools: u64,
-    model_calls: u64,
-}
-
-/// One instance per invocation, shared by that run's parallel operations.
-pub struct PolicyContext {
-    identity: RunIdentity,
-    model_budget: u64,
-    allowance: Mutex<Allowance>,
-}
-
-impl PolicyContext {
-    pub(crate) fn new(config: &agent::AgentConfig, tools: &[ToolDefinition]) -> Self {
-        Self {
-            identity: config.identity.clone(),
-            model_budget: config.model_call_budget,
-            allowance: Mutex::new(Allowance {
-                tools: tools.iter().map(|t| t.name.clone()).collect(),
-                remaining_tools: config.tool_call_budget,
-                model_calls: 0,
-            }),
-        }
-    }
-    pub fn identity(&self) -> &RunIdentity {
-        &self.identity
-    }
-    /// Restrict the rest of this invocation, including calls already queued.
-    pub fn retain_tools(&self, mut keep: impl FnMut(&str) -> bool) {
-        let mut retained = self.allowance.lock().expect("run allowance").tools.clone();
-        retained.retain(|name| keep(name));
-        self.allowance
-            .lock()
-            .expect("run allowance")
-            .tools
-            .retain(|name| retained.contains(name));
-    }
-    pub fn model_calls(&self) -> u64 {
-        self.allowance.lock().expect("run allowance").model_calls
-    }
-    pub(crate) fn reserve_model(&self) -> Result<(), AgentError> {
-        let mut allowance = self.allowance.lock().expect("run allowance");
-        if allowance.model_calls >= self.model_budget {
-            return Err(AgentError::ModelCallBudget);
-        }
-        allowance.model_calls += 1;
-        Ok(())
-    }
-    pub async fn decide(
-        &self,
-        model: &dyn DecisionModel,
-        input: DecisionInput<'_>,
-    ) -> Result<Decision, AgentError> {
-        self.reserve_model()?;
-        Ok(decisions::decide(model, input).await?)
-    }
-    pub(crate) fn apply_selection(&self, request: &mut ModelRequest) {
-        let mut allowance = self.allowance.lock().expect("run allowance");
-        let offered: BTreeSet<_> = request
-            .options
-            .tools
-            .iter()
-            .map(|t| t.name.as_str())
-            .collect();
-        allowance
-            .tools
-            .retain(|name| offered.contains(name.as_str()));
-        request
-            .options
-            .tools
-            .retain(|t| allowance.tools.contains(&t.name));
-    }
-    pub(crate) fn check_tool(&self, name: &str) -> Result<(), AgentError> {
-        if !self
-            .allowance
-            .lock()
-            .expect("run allowance")
-            .tools
-            .contains(name)
-        {
-            return Err(ToolError::Denied(name.into()).into());
-        }
-        Ok(())
-    }
-    fn reserve_tool(&self, name: &str) -> Result<(), AgentError> {
-        let mut allowance = self.allowance.lock().expect("run allowance");
-        if !allowance.tools.contains(name) {
-            return Err(ToolError::Denied(name.into()).into());
-        }
-        allowance.remaining_tools = allowance
-            .remaining_tools
-            .checked_sub(1)
-            .ok_or(AgentError::ToolCallBudget)?;
-        Ok(())
-    }
 }
 
 /// Run and model entry hooks execute in registration order. Exit hooks execute in reverse.
@@ -197,7 +98,8 @@ impl<'a> ModelNext<'a> {
             if let Some((layer, rest)) = self.rest.split_first() {
                 return layer.wrap_model(ctx, call, Self { rest, ..self }).await;
             }
-            ctx.reserve_model()?;
+            ctx.reserve_model().await?;
+            ctx.apply_selection(&mut call.request);
             Ok(invoke_once(self.node, &call).await?)
         })
     }
@@ -217,7 +119,7 @@ impl<'a> ToolNext<'a> {
             if let Some((layer, rest)) = self.rest.split_first() {
                 return layer.wrap_tool(ctx, self.call, Self { rest, ..self }).await;
             }
-            ctx.reserve_tool(self.call.name)?;
+            ctx.reserve_tool(self.call.name).await?;
             self.node
                 .progress
                 .emit(serde_json::json!({"kind":"tool_started","call_id":self.call.call_id}));

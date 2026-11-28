@@ -1,4 +1,7 @@
 //! Model and tool nodes compiled into the embedded graph executor.
+mod compiler;
+mod definition;
+pub use definition::{AgentDefinition, DurableAgentOutcome, DurableAgentRun};
 pub(crate) mod model;
 mod tools;
 use crate::middleware::*;
@@ -6,7 +9,7 @@ use ironweave_core::*;
 pub use ironweave_runtime::{
     EventKind, Observer, RunCancellation, RunIdentity, RunLimits, RunStatus,
 };
-use ironweave_runtime::{GraphBuilder, GraphError, Run, RunError, State};
+use ironweave_runtime::{GraphError, Run, RunError, State};
 use serde_json::{Value, json};
 use std::{
     collections::BTreeMap,
@@ -55,6 +58,8 @@ pub enum AgentError {
     ToolCallBudget,
     #[error(transparent)]
     Decision(#[from] crate::decisions::DecisionError),
+    #[error(transparent)]
+    Recovery(#[from] ironweave_runtime::RecoveryError),
     #[error("invalid agent state")]
     State,
     #[error("concurrent tool updates conflict on {0}")]
@@ -140,6 +145,18 @@ impl Agent {
         mut request: ModelRequest,
         config: AgentConfig,
     ) -> Result<(AgentRun, Observer<Value>), AgentError> {
+        self.prepare(&mut request, &config)?;
+        let initial = initial(&mut request);
+        let identity = config.identity.clone();
+        let limits = config.limits;
+        let version = ironweave_runtime::GraphVersion::new("agent-v1", "conversation-v1");
+        let ctx = Arc::new(PolicyContext::new(&config, &request.options.tools));
+        let (graph, failure) = self.compile(request, config, &version, ctx)?;
+        let (run, observer) = graph.start(identity, initial, limits);
+        Ok((AgentRun { run, failure }, observer))
+    }
+
+    fn prepare(&self, request: &mut ModelRequest, config: &AgentConfig) -> Result<(), AgentError> {
         if !request.options.tools.is_empty() {
             return Err(ModelError::InvalidRequest {
                 reason: "agent tool declarations come from the registry",
@@ -147,77 +164,17 @@ impl Agent {
             .into());
         }
         request.options.tools = self.tools.definitions(&config.context);
-        let initial = State::from([
-            (
-                "messages".into(),
-                json!(std::mem::take(&mut request.messages)),
-            ),
-            ("model_calls".into(), json!(0)),
-            ("updates".into(), json!({})),
-        ]);
-        let ctx = Arc::new(PolicyContext::new(&config, &request.options.tools));
-        let policies: Arc<[Arc<dyn Middleware>]> = self
-            .middleware
-            .iter()
-            .cloned()
-            .chain(config.middleware)
-            .collect();
-        let run_model = Arc::new(Mutex::new(ModelCall {
-            request,
-            adapter: self.model.clone(),
-        }));
-        let registry = self.tools.clone();
-        let failure = Failure::default();
-        let model_failure = failure.clone();
-        let mut plan = GraphBuilder::new("agent-v1", "conversation-v1");
-        if let Some(sink) = config.diagnostics {
-            plan.diagnostics(sink);
-        }
-        if !policies.is_empty() {
-            let policies = policies.clone();
-            let ctx = ctx.clone();
-            plan.on_finish(move |status| {
-                for layer in policies.iter().rev() {
-                    layer.after_run(&ctx, status);
-                }
-            });
-        }
-        let model_ctx = ctx.clone();
-        let model_policies = policies.clone();
-        plan.node("model", ["tools"], move |node| {
-            let run_model = run_model.clone();
-            let ctx = model_ctx.clone();
-            let policies = model_policies.clone();
-            let failure = model_failure.clone();
-            async move {
-                model::step(node, &run_model, &ctx, &policies)
-                    .await
-                    .map_err(|error| node_error(error, &failure))
-            }
-        })?;
-        let tool_failure = failure.clone();
-        plan.node("tools", ["model"], move |node| {
-            let tools = registry.clone();
-            let context = config.context.clone();
-            let ctx = ctx.clone();
-            let policies = policies.clone();
-            let failure = tool_failure.clone();
-            async move {
-                tools::step(
-                    node,
-                    tools,
-                    context,
-                    config.limits.concurrency,
-                    &ctx,
-                    &policies,
-                )
-                .await
-                .map_err(|error| node_error(error, &failure))
-            }
-        })?;
-        let (run, observer) = plan
-            .compile("model")?
-            .start(config.identity, initial, config.limits);
-        Ok((AgentRun { run, failure }, observer))
+        Ok(())
     }
+}
+
+fn initial(request: &mut ModelRequest) -> State<Value> {
+    State::from([
+        (
+            "messages".into(),
+            json!(std::mem::take(&mut request.messages)),
+        ),
+        ("model_calls".into(), json!(0)),
+        ("updates".into(), json!({})),
+    ])
 }

@@ -37,6 +37,32 @@ impl crate::Graph<Value> {
     ) -> StoreResult<(DurableRun<S>, crate::Observer<Value>)> {
         let graph = GraphVersion::new(&self.plan.graph_revision, &self.plan.schema_revision);
         let cp = store.resume(&key, &graph).await?;
+        self.start_checkpoint(store, key, limits, cp)
+    }
+
+    /// Start with the exact revision used to resolve the host's executable bindings.
+    pub async fn resume_checkpoint_at<S: CheckpointStore + 'static>(
+        &self,
+        store: std::sync::Arc<S>,
+        key: ThreadKey,
+        limits: crate::RunLimits,
+        expected: &Checkpoint,
+    ) -> StoreResult<(DurableRun<S>, crate::Observer<Value>)> {
+        let graph = GraphVersion::new(&self.plan.graph_revision, &self.plan.schema_revision);
+        let cp = store.resume(&key, &graph).await?;
+        if &cp != expected {
+            return Err(RecoveryError::Conflict);
+        }
+        self.start_checkpoint(store, key, limits, cp)
+    }
+
+    fn start_checkpoint<S: CheckpointStore + 'static>(
+        &self,
+        store: std::sync::Arc<S>,
+        key: ThreadKey,
+        limits: crate::RunLimits,
+        cp: Checkpoint,
+    ) -> StoreResult<(DurableRun<S>, crate::Observer<Value>)> {
         if cp.cancelled
             || cp.interrupt.is_some()
             || cp
@@ -56,6 +82,7 @@ impl crate::Graph<Value> {
         let store_handle = store.clone();
         let thread = key.clone();
         let run_id = cp.run.clone();
+        let graph = cp.graph.clone();
         let commit: crate::executor::CommitHook<Value> = Box::new(move |update| {
             let store = store_handle.clone();
             let key = thread.clone();
@@ -63,32 +90,48 @@ impl crate::Graph<Value> {
             let run_id = run_id.clone();
             Box::pin(async move {
                 let commit = async {
-                    let current = store.resume(&key, &graph).await?;
-                    if current.cancelled
-                        || current.run != run_id
-                        || current.next != update.nodes
-                        || current.step != update.step
-                        || current.state != *update.previous
-                    {
-                        return Err(RecoveryError::Conflict);
+                    let mut current = store.resume(&key, &graph).await?;
+                    loop {
+                        if current.cancelled
+                            || current.run != run_id
+                            || current.next != update.nodes
+                            || current.step != update.step
+                            || current.state != *update.previous
+                        {
+                            return Err(RecoveryError::Conflict);
+                        }
+                        let mut next = current.advance()?;
+                        next.state.clone_from(&update.state);
+                        next.next.clone_from(&update.targets);
+                        next.step = update.step.checked_add(1).ok_or(RecoveryError::Conflict)?;
+                        let proceed = next.interrupt.is_none()
+                            && !next
+                                .effects
+                                .values()
+                                .any(|e| matches!(e, Effect::Reconcile(_)));
+                        // The reviewer must see the revision carrying the committed graph state.
+                        if let Some(review) = next.interrupt.as_mut() {
+                            review.revision = next.revision;
+                        }
+                        match store.compare_and_swap(&key, current.revision, &next).await {
+                            Ok(()) => return Ok(proceed),
+                            Err(RecoveryError::Conflict) => {
+                                let latest = store.resume(&key, &graph).await?;
+                                if latest.revision <= current.revision
+                                    || latest.bookkeeping == current.bookkeeping
+                                {
+                                    return Err(RecoveryError::Conflict);
+                                }
+                                // Only a bookkeeping advance may race a node's commit.
+                                current.revision = latest.revision;
+                                current.bookkeeping.clone_from(&latest.bookkeeping);
+                                if current != latest {
+                                    return Err(RecoveryError::Conflict);
+                                }
+                            }
+                            Err(error) => return Err(error),
+                        }
                     }
-                    let mut next = current.advance()?;
-                    next.state = update.state;
-                    next.next = update.targets;
-                    next.step = update.step.checked_add(1).ok_or(RecoveryError::Conflict)?;
-                    let proceed = next.interrupt.is_none()
-                        && !next
-                            .effects
-                            .values()
-                            .any(|e| matches!(e, Effect::Reconcile(_)));
-                    // The reviewer must see the revision carrying the committed graph state.
-                    if let Some(review) = next.interrupt.as_mut() {
-                        review.revision = next.revision;
-                    }
-                    store
-                        .compare_and_swap(&key, current.revision, &next)
-                        .await?;
-                    Ok(proceed)
                 }
                 .await;
                 commit.map_err(|e: RecoveryError| crate::RunError::Node(e.to_string()))

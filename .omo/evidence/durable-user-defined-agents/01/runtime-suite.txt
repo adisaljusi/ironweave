@@ -1,0 +1,56 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.12s
+     Running unittests src/lib.rs (target/debug/deps/ironweave_runtime-78e6787fce1436f8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/agent_checkpoint.rs (target/debug/deps/agent_checkpoint-1b3e274097cb483b)
+
+running 2 tests
+test cancellation_fences_a_racing_model_reservation ... ok
+test commit_preserves_a_racing_model_charge ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/checkpoint_races.rs (target/debug/deps/checkpoint_races-0f157b359d93389b)
+
+running 4 tests
+test obsolete_handle_cannot_cancel_another_run ... ok
+test review_cannot_authorize_another_thread_or_tenant ... ok
+test late_receiver_reply_resolves_concurrent_uncertainty ... ok
+test stale_loop_snapshot_cannot_replace_committed_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/graph_execution.rs (target/debug/deps/graph_execution-76d3344087f9e6a0)
+
+running 3 tests
+test reducer_panic_terminates_run_at_previous_revision ... ok
+test conflict_and_cancel ... ok
+test parallel_join ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/progress.rs (target/debug/deps/progress-e23b8f51d77989de)
+
+running 1 test
+test progress_precedes_commit_and_expires_with_node ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/state_isolation.rs (target/debug/deps/state_isolation-11adda33b4a04a78)
+
+running 1 test
+test failed_structured_edit_preserves_committed_and_retained_revisions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ironweave_runtime
+
+running 1 test
+test crates/ironweave-runtime/src/value.rs - value::StateValue (line 16) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+

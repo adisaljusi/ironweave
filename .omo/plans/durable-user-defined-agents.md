@@ -87,7 +87,7 @@ Work in the existing checkout on `master`. One agent stages and pushes. Run 01, 
 
 ## Todos
 
-- [ ] 1. Run a versioned Rust agent in an embedded application
+- [x] 1. Run a versioned Rust agent in an embedded application
 
   [Ticket 01](../../.scratch/durable-user-defined-agents/issues/01-embedded-definition.md) · Wave 1 · No blockers · GAP-1, GAP-4
 

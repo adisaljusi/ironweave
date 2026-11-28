@@ -1,0 +1,22 @@
+[package]
+name = "reservation-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+ironweave.workspace = true
+ironweave-runtime.workspace = true
+ironweave-sqlite.workspace = true
+async-stream.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["time"] }
+
+[dev-dependencies]
+tempfile.workspace = true

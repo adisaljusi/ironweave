@@ -1,0 +1,22 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.23s
+     Running tests/policy.rs (target/debug/deps/policy-f863209e17c53c77)
+
+running 1 test
+test resumed_middleware_uses_checkpoint_parent ... FAILED
+
+failures:
+
+---- resumed_middleware_uses_checkpoint_parent stdout ----
+
+thread 'resumed_middleware_uses_checkpoint_parent' (98556208) panicked at crates/ironweave/tests/policy.rs:354:5:
+Failed("model adapter failed: request did not match the script")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resumed_middleware_uses_checkpoint_parent
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave --test policy`

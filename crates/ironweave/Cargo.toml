@@ -30,7 +30,7 @@ tokio = { workspace = true, features = ["test-util"] }
 [features]
 default = ["agent", "structured"]
 structured = ["dep:schemars", "dep:serde", "ironweave-core/schema"]
-agent = ["dep:ironweave-runtime", "ironweave-core/tools"]
+agent = ["dep:serde", "dep:ironweave-runtime", "ironweave-core/tools"]
 
 [[test]]
 name = "order_agent"

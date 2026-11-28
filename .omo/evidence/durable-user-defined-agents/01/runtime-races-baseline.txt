@@ -1,0 +1,12 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.23s
+     Running tests/checkpoint_races.rs (target/debug/deps/checkpoint_races-0f157b359d93389b)
+
+running 4 tests
+test obsolete_handle_cannot_cancel_another_run ... ok
+test late_receiver_reply_resolves_concurrent_uncertainty ... ok
+test review_cannot_authorize_another_thread_or_tenant ... ok
+test stale_loop_snapshot_cannot_replace_committed_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

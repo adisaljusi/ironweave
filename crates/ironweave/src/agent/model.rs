@@ -15,6 +15,7 @@ pub(super) async fn step(
     ctx: &PolicyContext,
     policies: &[Arc<dyn Middleware>],
 ) -> Result<NodeOutput<Value>, AgentError> {
+    ctx.enter(node.step);
     let mut state = AgentOutcome::read(&node.state)?;
     let mut call = run_model.lock().expect("run model").clone();
     call.request.messages = state.messages.clone();
@@ -60,13 +61,19 @@ pub(super) async fn step(
         role: Role::Assistant,
         content: response.content,
     });
-    Ok(NodeOutput {
-        writes: State::from([
-            ("messages".into(), json!(state.messages)),
-            ("model_calls".into(), json!(ctx.model_calls())),
-        ]),
-        next,
-    })
+    let mut writes = State::from([
+        ("messages".into(), json!(state.messages)),
+        ("model_calls".into(), json!(ctx.model_calls())),
+    ]);
+    if node.checkpoint.is_some() {
+        writes.insert("allowed_tools".into(), json!(ctx.snapshot().tools));
+        let template = run_model.lock().expect("run model");
+        writes.insert(
+            "request".into(),
+            super::definition::save_template(&template.request),
+        );
+    }
+    Ok(NodeOutput { writes, next })
 }
 
 pub(crate) async fn invoke_once(

@@ -1,0 +1,26 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact incompatible_definition_stops_before_io --nocapture
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.40s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-b5a9ea2d4b561515)
+
+running 1 test
+child 66253 killed and joined (signal: 9 (SIGKILL))
+wrong-version rejected before I/O; revision 1 intact
+wrong-schema rejected before I/O; revision 1 intact
+missing-binding rejected before I/O; revision 1 intact
+
+thread 'incompatible_definition_stops_before_io' (98543258) panicked at examples/reservation-agent/tests/acceptance/embedded.rs:102:5:
+assertion `left == right` failed: replacement exceeded the original model budget
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test incompatible_definition_stops_before_io ... FAILED
+
+failures:
+
+failures:
+    incompatible_definition_stops_before_io
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.50s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

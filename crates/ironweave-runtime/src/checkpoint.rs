@@ -5,6 +5,9 @@ use serde_json::Value;
 use std::{collections::BTreeMap, future::Future, sync::Mutex};
 use thiserror::Error;
 
+mod allowance;
+pub use allowance::*;
+
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct ThreadKey {
     pub tenant: String,
@@ -57,6 +60,9 @@ pub struct Checkpoint {
     pub graph: GraphVersion,
     pub step: u64,
     pub state: BTreeMap<String, Value>,
+    /// Run-local reservations made before external I/O, separate from committed node input.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bookkeeping: Option<AgentBookkeeping>,
     pub next: Vec<String>,
     pub completed: BTreeMap<String, Value>,
     pub interrupt: Option<Review>,
@@ -79,6 +85,7 @@ impl Checkpoint {
             next,
             step: 0,
             state: BTreeMap::new(),
+            bookkeeping: None,
             completed: BTreeMap::new(),
             interrupt: None,
             effects: BTreeMap::new(),

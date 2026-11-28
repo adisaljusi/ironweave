@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.89s
+     Running tests/order_agent.rs (target/debug/deps/order_agent-5c99fb7c0d28b24e)
+
+running 4 tests
+test live_text_reaches_observer_before_model_completion ... ok
+test host_supplies_external_result_for_the_registered_call ... ok
+test interleaved_tools ... ok
+test invalid_or_incomplete ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/policy.rs (target/debug/deps/policy-f863209e17c53c77)
+
+running 3 tests
+test dropped_handle_finishes_middleware ... ok
+test route_by_decision ... ok
+test blocked_dispatch ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
