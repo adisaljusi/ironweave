@@ -1,0 +1,68 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.52s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-353c24a1a912bd76)
+
+running 4 tests
+test process_worker ... ignored, worker process entry point spawned by the two leased-run tests
+test storage_contract ... ok
+
+running 1 test
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+
+running 1 test
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.07s
+
+test worker_takeover ... ok
+worker stale epoch 1 revision 1
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.09s
+
+
+running 1 test
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.09s
+
+test stale_fence ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.81s
+
+     Running tests/remote_runs.rs (target/debug/deps/remote_runs-cb0fdfa5e81fc082)
+
+running 3 tests
+test parked::worker_process ... ignored, child process entry point for cross_tenant_denied
+
+running 1 test
+test parked::worker_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.23s
+
+test lost_reply_and_resume ... ok
+test cross_tenant_denied ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.12s
+

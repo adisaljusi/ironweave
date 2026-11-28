@@ -11,13 +11,19 @@ workspace = true
 [dependencies]
 ironweave.workspace = true
 ironweave-runtime.workspace = true
+ironweave-client = { path = "../../crates/ironweave-client" }
+ironweave-postgres = { path = "../../crates/ironweave-postgres" }
+ironweave-server = { path = "../../crates/ironweave-server" }
+axum = "0.8"
 ironweave-sqlite.workspace = true
 async-stream.workspace = true
 schemars.workspace = true
-sqlx = { workspace = true, features = ["sqlite"] }
+sqlx = { workspace = true, features = ["sqlite", "postgres"] }
 serde.workspace = true
 serde_json.workspace = true
-tokio = { workspace = true, features = ["time"] }
+tokio = { workspace = true, features = ["time", "net", "rt-multi-thread"] }
 
 [dev-dependencies]
+reqwest.workspace = true
+futures-util.workspace = true
 tempfile.workspace = true

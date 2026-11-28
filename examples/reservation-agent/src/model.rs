@@ -107,6 +107,11 @@ impl ModelAdapter for Script {
                 yield completion(request, content);
                 return;
             }
+            if self.dir.join("hold-fragment").exists() {
+                while !self.dir.join("release-fragment").exists() {
+                    tokio::time::sleep(Duration::from_millis(5)).await;
+                }
+            }
             yield ModelEvent::TextDelta {
                 output_index: 0,
                 content_index: 0,

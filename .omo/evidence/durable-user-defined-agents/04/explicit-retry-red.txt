@@ -1,0 +1,45 @@
+   Compiling smallvec v1.16.6
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling tokio-rustls v0.26.6
+   Compiling jsonschema v0.33.0
+   Compiling sqlx-core v0.8.6
+   Compiling hyper-rustls v0.27.10
+   Compiling icu_normalizer v2.1.1
+   Compiling parking_lot_core v0.9.12
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling parking_lot v0.12.5
+   Compiling reqwest v0.12.28
+   Compiling idna_adapter v1.2.1
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling sqlx-postgres v0.8.6
+   Compiling sqlx-sqlite v0.8.6
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling url v2.5.9
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+error[E0599]: no method named `retry_delivery` found for reference `&PgStore` in the current scope
+   --> crates/ironweave-postgres/tests/leased_runs.rs:246:30
+    |
+246 |             let retried = db.retry_delivery(&parked).await;
+    |                              ^^^^^^^^^^^^^^ method not found in `&PgStore`
+
+error[E0599]: no method named `retry_delivery` found for reference `&PgStore` in the current scope
+   --> crates/ironweave-postgres/tests/leased_runs.rs:249:37
+    |
+249 |                 assert!(matches!(db.retry_delivery(&parked).await, Err(RecoveryError::Conflict)));
+    |                                     ^^^^^^^^^^^^^^ method not found in `&PgStore`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `ironweave-postgres` (test "leased_runs") due to 2 previous errors

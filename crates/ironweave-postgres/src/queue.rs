@@ -23,6 +23,10 @@ pub struct RunRecord {
     pub thread: String,
     pub run: String,
     pub status: RunStatus,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pause_reason: Option<String>,
     pub epoch: i64,
     pub revision: i64,
 }
@@ -56,6 +60,13 @@ pub(crate) async fn event(
     Ok(())
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum InputMode {
+    Exact,
+    Overlay,
+    Registered,
+}
+
 impl PgStore {
     /// The tenant-scoped request key identifies the submitted checkpoint input.
     /// The caller's candidate run ID may differ on retry. Unkeyed starts always require a new ID.
@@ -68,7 +79,14 @@ impl PgStore {
         body.as_object_mut()
             .ok_or(RecoveryError::Conflict)?
             .remove("run");
-        self.submit_inner(initial, request_key, body, false).await
+        self.submit_inner(initial, request_key, body, InputMode::Exact, |fresh| {
+            fresh.state.clone_from(&initial.state);
+            if fresh != initial {
+                return Err(RecoveryError::Conflict);
+            }
+            Ok(())
+        })
+        .await
     }
 
     /// Atomically bind the wire request (including its thread) before resolving a new turn.
@@ -79,15 +97,43 @@ impl PgStore {
         request_key: &str,
         request: Value,
     ) -> StoreResult<RunRecord> {
-        self.submit_inner(initial, Some(request_key), request, true)
-            .await
+        self.submit_inner(
+            initial,
+            Some(request_key),
+            request,
+            InputMode::Overlay,
+            |fresh| {
+                fresh.state.extend(initial.state.clone());
+                Ok(())
+            },
+        )
+        .await
+    }
+
+    /// Prepare host-owned input once, after idempotency and active-thread checks.
+    pub async fn submit_initialized(
+        &self,
+        initial: &Checkpoint,
+        request_key: &str,
+        request: Value,
+        initialize: impl FnOnce(&mut Checkpoint) -> StoreResult<()>,
+    ) -> StoreResult<RunRecord> {
+        self.submit_inner(
+            initial,
+            Some(request_key),
+            request,
+            InputMode::Registered,
+            initialize,
+        )
+        .await
     }
     async fn submit_inner(
         &self,
         initial: &Checkpoint,
         request_key: Option<&str>,
         body: Value,
-        overlay: bool,
+        mode: InputMode,
+        initialize: impl FnOnce(&mut Checkpoint) -> StoreResult<()>,
     ) -> StoreResult<RunRecord> {
         let key = &initial.owner;
         let mut tx = self.pool.begin().await.map_err(storage)?;
@@ -126,11 +172,18 @@ impl PgStore {
         if active {
             return Err(RecoveryError::Conflict);
         }
+        if mode == InputMode::Registered && expected > 0 {
+            let completed: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM iw_runs WHERE tenant=$1 AND thread=$2 AND revision=$3 AND status='completed')")
+                .bind(&key.tenant).bind(&key.thread).bind(rev(expected)?).fetch_one(&mut *tx).await.map_err(storage)?;
+            if !completed {
+                return Err(RecoveryError::Conflict);
+            }
+        }
         let mut fresh = if expected > 0 {
             checkpoint::read(&mut *tx, key, Some(expected))
                 .await
                 .map_err(|error| match error {
-                    RecoveryError::Missing if overlay => RecoveryError::Conflict,
+                    RecoveryError::Missing if mode != InputMode::Exact => RecoveryError::Conflict,
                     other => other,
                 })?
                 .new_turn(&initial.run, initial.next.clone())?
@@ -143,17 +196,10 @@ impl PgStore {
             )
         };
         // The host supplies input state. A new run cannot import decisions or effect receipts.
-        if overlay {
-            if fresh.graph != initial.graph {
-                return Err(RecoveryError::Incompatible);
-            }
-            fresh.state.extend(initial.state.clone());
-        } else {
-            fresh.state = initial.state.clone();
+        if mode != InputMode::Exact && fresh.graph != initial.graph {
+            return Err(RecoveryError::Incompatible);
         }
-        if !overlay && fresh != *initial {
-            return Err(RecoveryError::Conflict);
-        }
+        initialize(&mut fresh)?;
         checkpoint::append(&mut tx, key, expected, &fresh).await?;
         sqlx::query("UPDATE iw_threads SET managed=true WHERE tenant=$1 AND thread=$2")
             .bind(&key.tenant)

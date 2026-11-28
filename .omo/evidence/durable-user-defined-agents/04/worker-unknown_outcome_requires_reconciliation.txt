@@ -1,0 +1,27 @@
+RESERVATION_HOST=worker cargo test --locked -p reservation-agent --test acceptance -- --exact unknown_outcome_requires_reconciliation --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=worker
+serve pid 75857
+backend=worker run=ece3867d-782f-45ec-bfd2-e472800dda3c queued cursor=1; connected before first provider fragment
+worker pid 75858
+parked worker=75858 run=ece3867d-782f-45ec-bfd2-e472800dda3c revision=4 call=["ece3867d-782f-45ec-bfd2-e472800dda3c",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+reconnected after 1, durable cursor=5 status=paused revision=4
+worker 75858 killed and joined (signal: 9 (SIGKILL))
+worker pid 75859
+replacement=75859 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+before kill revision 6 effect Dispatched(Intent { operation_key: "[\"warehouse\",\"stock\",\"ece3867d-782f-45ec-bfd2-e472800dda3c\",\"[\\\"ece3867d-782f-45ec-bfd2-e472800dda3c\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"ece3867d-782f-45ec-bfd2-e472800dda3c\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: false }); receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"ece3867d-782f-45ec-bfd2-e472800dda3c\",\"[\\\"ece3867d-782f-45ec-bfd2-e472800dda3c\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"ece3867d-782f-45ec-bfd2-e472800dda3c\",\"[\\\"ece3867d-782f-45ec-bfd2-e472800dda3c\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "0a86d5a72252b4ac6210772fd8c983d7" }] }
+worker 75859 killed and joined (signal: 9 (SIGKILL))
+expired joined active worker 75859 lease epoch=3 revision=6 run=ece3867d-782f-45ec-bfd2-e472800dda3c
+worker pid 75862
+backend=worker original=75858 active=75859 replacement=75862 run=ece3867d-782f-45ec-bfd2-e472800dda3c call=["ece3867d-782f-45ec-bfd2-e472800dda3c",1,1,"proposal-7"]
+worker 75862 killed and joined (signal: 9 (SIGKILL))
+worker pid 75870
+reconnected after 5, durable cursor=10 status=paused revision=8
+worker 75870 killed and joined (signal: 9 (SIGKILL))
+test unknown_outcome_requires_reconciliation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.98s
+

@@ -64,6 +64,35 @@ impl Lease {
     }
     /// Park a run waiting for a decision, or record its terminal outcome once.
     pub async fn finish(&self, expected: u64, status: RunStatus) -> StoreResult<()> {
+        self.finish_outcome(expected, status, None).await
+    }
+    /// Publish a failed binding without changing the saved graph or dispatch history.
+    pub async fn incompatible(&self, cp: &Checkpoint) -> StoreResult<()> {
+        if cp.owner != self.key || cp.run != self.run {
+            return Err(RecoveryError::Conflict);
+        }
+        let uncertain = cp
+            .effects
+            .values()
+            .any(|effect| matches!(effect, Effect::Dispatched(_) | Effect::Reconcile(_)));
+        let status = if uncertain {
+            RunStatus::Paused
+        } else {
+            RunStatus::Failed
+        };
+        self.finish_outcome(
+            cp.revision,
+            status,
+            Some(json!({"kind":"incompatible_definition","graph":cp.graph})),
+        )
+        .await
+    }
+    async fn finish_outcome(
+        &self,
+        expected: u64,
+        status: RunStatus,
+        error: Option<Value>,
+    ) -> StoreResult<()> {
         let mut tx = self.store.pool.begin().await.map_err(storage)?;
         let prior:Option<RunStatus>=sqlx::query_scalar("SELECT status FROM iw_runs WHERE tenant=$1 AND run=$2 AND epoch=$3 AND worker=$4 AND revision=$5 FOR UPDATE")
             .bind(&self.key.tenant).bind(&self.run).bind(self.epoch).bind(&self.worker).bind(rev(expected)?)
@@ -89,11 +118,12 @@ impl Lease {
                         .all(|e| matches!(e, Effect::Receipt { .. }))
             }
             RunStatus::Paused => {
-                cp.interrupt.is_some()
-                    || cp
-                        .effects
-                        .values()
-                        .any(|e| matches!(e, Effect::Reconcile(_)))
+                !cp.cancelled
+                    && (cp.interrupt.is_some()
+                        || cp
+                            .effects
+                            .values()
+                            .any(|e| matches!(e, Effect::Reconcile(_) | Effect::Dispatched(_))))
             }
             RunStatus::Cancelled => cp.cancelled,
             RunStatus::Failed => true,
@@ -102,10 +132,27 @@ impl Lease {
         if !valid {
             return Err(RecoveryError::Conflict);
         }
-        sqlx::query("UPDATE iw_runs SET status=$3, expires=NULL WHERE tenant=$1 AND run=$2")
+        let pause_reason = if status != RunStatus::Paused {
+            None
+        } else if cp.interrupt.is_some() {
+            Some("awaiting_approval")
+        } else if error.is_some()
+            || cp.effects.values().any(|effect| match effect {
+                Effect::Reconcile(_) => true,
+                Effect::Dispatched(intent) => !intent.keyed,
+                Effect::Ready(_) | Effect::Receipt { .. } => false,
+            })
+        {
+            Some("reconciliation")
+        } else {
+            Some("retryable")
+        };
+        sqlx::query("UPDATE iw_runs SET status=$3, error=$4, pause_reason=$5, expires=NULL WHERE tenant=$1 AND run=$2")
             .bind(&self.key.tenant)
             .bind(&self.run)
             .bind(status)
+            .bind(&error)
+            .bind(pause_reason)
             .execute(&mut *tx)
             .await
             .map_err(storage)?;
@@ -114,7 +161,7 @@ impl Lease {
             &self.key.tenant,
             &self.run,
             revision,
-            json!({"kind":status}),
+            json!({"kind":status,"error":error,"pause_reason":pause_reason}),
         )
         .await?;
         tx.commit().await.map_err(storage)

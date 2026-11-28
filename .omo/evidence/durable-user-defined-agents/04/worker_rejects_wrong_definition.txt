@@ -1,0 +1,80 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact worker_rejects_wrong_definition --nocapture
+warning: method `crash_active` is never used
+   --> examples/reservation-agent/tests/acceptance/remote.rs:133:18
+    |
+ 39 | impl RemoteHost {
+    | --------------- method in this implementation
+...
+133 |     pub async fn crash_active(&mut self, cp: &Checkpoint, expected_pid: u32) -> Result<()> {
+    |                  ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: enum `Cut` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:19:6
+   |
+19 | enum Cut {
+   |      ^^^
+
+warning: function `recorded` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:25:14
+   |
+25 | pub async fn recorded() -> Result<()> {
+   |              ^^^^^^^^
+
+warning: function `keyed` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:28:14
+   |
+28 | pub async fn keyed() -> Result<()> {
+   |              ^^^^^
+
+warning: function `unknown` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:31:14
+   |
+31 | pub async fn unknown() -> Result<()> {
+   |              ^^^^^^^
+
+warning: function `evidence` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:35:4
+   |
+35 | fn evidence(name: &str, contents: &str) -> Result<()> {
+   |    ^^^^^^^^
+
+warning: function `capture` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:44:4
+   |
+44 | fn capture(label: &str, cp: &Checkpoint, ledger: &Ledger) -> Result<()> {
+   |    ^^^^^^^
+
+warning: function `replay` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:53:10
+   |
+53 | async fn replay(
+   |          ^^^^^^
+
+warning: function `run` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:95:10
+   |
+95 | async fn run(cut: Cut) -> Result<()> {
+   |          ^^^
+
+warning: `reservation-agent` (test "acceptance") generated 9 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 75336
+worker pid 75338
+wrong selector, caller control state, changed idempotent input and unregistered worker rejected; structured status {"graph":{"graph":"agent:[\"reservation\",\"1\"]","schema":"reservation-state-1"},"kind":"incompatible_definition"}, zero model/fallback/receiver I/O
+worker 75338 killed and joined (signal: 9 (SIGKILL))
+worker pid 75339
+worker 75339 killed and joined (signal: 9 (SIGKILL))
+backend=worker run=ffc7fd8b-1c63-40cb-9c93-0ed41501639c queued cursor=1; connected before first provider fragment
+worker pid 75342
+parked worker=75342 run=ffc7fd8b-1c63-40cb-9c93-0ed41501639c revision=4 call=["ffc7fd8b-1c63-40cb-9c93-0ed41501639c",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+tenant isolation verified for ["ffc7fd8b-1c63-40cb-9c93-0ed41501639c",1,1,"proposal-7"] on worker 75342
+worker 75342 killed and joined (signal: 9 (SIGKILL))
+test worker_rejects_wrong_definition ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.99s
+

@@ -61,6 +61,10 @@ pub struct RunRecord {
     pub thread: String,
     pub run: String,
     pub status: RunStatus,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pause_reason: Option<String>,
     pub revision: u64,
     pub epoch: u64,
 }
@@ -176,6 +180,21 @@ impl RemoteClient {
                 .json(&json!({"expected_revision":revision,"input":input})),
         )
         .await
+    }
+
+    /// Select an exact registered agent. The same request key binds the name, version and input.
+    pub async fn submit_agent(
+        &self,
+        thread: &str,
+        key: &str,
+        revision: u64,
+        name: &str,
+        version: &str,
+        input: Value,
+    ) -> Result<RunRecord, Error> {
+        let key = HeaderValue::from_str(key).map_err(|_| Error::InvalidRequest)?;
+        send(self.request(Method::POST, &["threads",thread,"runs"])?.header("Idempotency-Key",key)
+            .json(&json!({"agent":{"name":name,"version":version},"expected_revision":revision,"input":input}))).await
     }
 
     pub async fn status(&self, run: &str) -> Result<RunRecord, Error> {

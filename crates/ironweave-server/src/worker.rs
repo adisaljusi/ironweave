@@ -51,15 +51,7 @@ async fn supervise(lease: Arc<Lease>, work: &dyn Workload) -> StoreResult<()> {
     drop(graph);
     // Observe revocation even while a node is parked in host I/O. Revision may move
     // concurrently with a heartbeat, so renew against the current locked row.
-    let lost = async {
-        loop {
-            tokio::time::sleep(Duration::from_millis(150)).await;
-            if lease.heartbeat(LEASE).await.is_err() {
-                break;
-            }
-        }
-    };
-    let (result, ()) = tokio::join!(run.wait_until(lost), collector.collect(rx));
+    let (result, ()) = tokio::join!(run.wait_until(lease_lost(&lease)), collector.collect(rx));
     let cp = lease.load(key).await?;
     let mut spans = collector.spans().clone();
     // An executor invocation restarts its operation counter when a paused run resumes.
@@ -86,18 +78,129 @@ async fn supervise(lease: Arc<Lease>, work: &dyn Workload) -> StoreResult<()> {
 }
 /// Run one claimed job. False means this poll found no runnable work.
 pub async fn tick(store: &PgStore, work: &dyn Workload, worker: &str) -> StoreResult<bool> {
+    poll(store, None, Some(work), worker, |lease| lease).await
+}
+
+/// Claim one job and select the host by the checkpoint's pinned definition and schema.
+pub async fn tick_registered(
+    store: &PgStore,
+    registry: &crate::registry::Registry,
+    worker: &str,
+) -> StoreResult<bool> {
+    tick_registered_with(store, registry, worker, |lease| lease).await
+}
+
+/// Decorate the fenced checkpoint handle used by the registered agent. The original lease
+/// still owns heartbeats, cancellation, and final status.
+pub async fn tick_registered_with<S: CheckpointStore + 'static>(
+    store: &PgStore,
+    registry: &crate::registry::Registry,
+    worker: &str,
+    wrap: impl FnOnce(Arc<Lease>) -> Arc<S>,
+) -> StoreResult<bool> {
+    poll(
+        store,
+        Some(registry),
+        registry.default.as_deref(),
+        worker,
+        wrap,
+    )
+    .await
+}
+
+async fn poll<S: CheckpointStore + 'static>(
+    store: &PgStore,
+    registry: Option<&crate::registry::Registry>,
+    default: Option<&dyn Workload>,
+    worker: &str,
+    wrap: impl FnOnce(Arc<Lease>) -> Arc<S>,
+) -> StoreResult<bool> {
     let Some(lease) = store.claim(worker, LEASE).await? else {
         return Ok(false);
     };
     let lease = Arc::new(lease);
-    match supervise(lease.clone(), work).await {
-        Ok(()) | Err(RecoveryError::Conflict) => {}
-        Err(e) => {
-            if let Ok(cp) = lease.load(lease.thread()).await {
-                lease.finish(cp.revision, RunStatus::Failed).await?
-            }
-            return Err(e);
+    let result = async {
+        let cp = lease.load(lease.thread()).await?;
+        if let Some(host) = registry.and_then(|r| r.resolve(&cp.graph)) {
+            run_agent(host, &lease, wrap(lease.clone()), &cp).await
+        } else if let Some(work) =
+            default.filter(|w| cp.bookkeeping.is_none() && w.version() == cp.graph)
+        {
+            supervise(lease.clone(), work).await
+        } else {
+            Err(RecoveryError::Incompatible)
         }
     }
+    .await;
+    let resolution = async {
+        match result {
+            Ok(()) | Err(RecoveryError::Conflict) => Ok(()),
+            Err(RecoveryError::Incompatible) => {
+                let current = lease.load(lease.thread()).await?;
+                lease.incompatible(&current).await
+            }
+            Err(error) => {
+                let current = lease.load(lease.thread()).await?;
+                let unresolved = current
+                    .effects
+                    .values()
+                    .any(|effect| matches!(effect, Effect::Dispatched(_) | Effect::Reconcile(_)));
+                lease
+                    .finish(
+                        current.revision,
+                        if unresolved {
+                            RunStatus::Paused
+                        } else {
+                            RunStatus::Failed
+                        },
+                    )
+                    .await?;
+                Err(error)
+            }
+        }
+    }
+    .await;
+    match resolution {
+        Ok(()) | Err(RecoveryError::Conflict) => {}
+        Err(error) => return Err(error),
+    }
     Ok(true)
+}
+
+async fn run_agent<S: CheckpointStore + 'static>(
+    host: &crate::registry::Registered,
+    lease: &Arc<Lease>,
+    store: Arc<S>,
+    cp: &Checkpoint,
+) -> StoreResult<()> {
+    use ironweave::agent::DurableAgentOutcome;
+    let config = (host.config)(cp);
+    let run = host
+        .definition
+        .resume(store, cp.owner.clone(), config)
+        .await
+        .map_err(crate::registry::agent_error)?;
+    let outcome = run
+        .wait_until(lease_lost(lease))
+        .await
+        .map_err(crate::registry::agent_error)?;
+    let status = match outcome {
+        DurableAgentOutcome::Completed(_) => RunStatus::Completed,
+        DurableAgentOutcome::PendingApproval(_)
+        | DurableAgentOutcome::Reconciliation(_)
+        | DurableAgentOutcome::Retryable(_) => RunStatus::Paused,
+        DurableAgentOutcome::Cancelled => RunStatus::Cancelled,
+        DurableAgentOutcome::Failed(_) => RunStatus::Failed,
+    };
+    let current = lease.load(lease.thread()).await?;
+    lease.finish(current.revision, status).await
+}
+
+async fn lease_lost(lease: &Lease) {
+    loop {
+        tokio::time::sleep(Duration::from_millis(150)).await;
+        if lease.heartbeat(LEASE).await.is_err() {
+            break;
+        }
+    }
 }

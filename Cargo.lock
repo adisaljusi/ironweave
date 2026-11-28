@@ -1188,6 +1188,7 @@ version = "0.1.0"
 dependencies = [
  "async-stream",
  "axum",
+ "ironweave",
  "ironweave-core",
  "ironweave-eval",
  "ironweave-observe",
@@ -1920,9 +1921,15 @@ name = "reservation-agent"
 version = "0.1.0"
 dependencies = [
  "async-stream",
+ "axum",
+ "futures-util",
  "ironweave",
+ "ironweave-client",
+ "ironweave-postgres",
  "ironweave-runtime",
+ "ironweave-server",
  "ironweave-sqlite",
+ "reqwest",
  "schemars",
  "serde",
  "serde_json",

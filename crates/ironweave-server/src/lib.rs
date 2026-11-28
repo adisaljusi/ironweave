@@ -1,6 +1,7 @@
 //! Authenticated HTTP serving and independent PostgreSQL graph workers.
 mod api;
 mod events;
+pub mod registry;
 pub mod studio;
 pub mod worker;
 pub mod workload;
@@ -43,6 +44,58 @@ pub struct Service {
 pub struct Tenant(pub String);
 /// Add host-owned routes to the same authenticated namespace. Handlers receive `Extension<Tenant>`.
 pub fn router(service: Service, extensions: Router<Service>) -> Router {
+    let extensions = extensions.with_state(service.clone());
+    shared_router(
+        SharedService {
+            store: service.store,
+            resolver: service.resolver,
+            hosts: Hosts::Legacy(service.workload),
+            event_window: service.event_window,
+        },
+        extensions,
+    )
+}
+
+#[derive(Clone)]
+enum Hosts {
+    Legacy(Arc<dyn workload::Workload>),
+    Registered(Arc<registry::Registry>),
+}
+impl Hosts {
+    fn default_workload(&self) -> Result<&dyn workload::Workload, RecoveryError> {
+        match self {
+            Self::Legacy(w) => Ok(w.as_ref()),
+            Self::Registered(reg) => reg.default.as_deref().ok_or(RecoveryError::Incompatible),
+        }
+    }
+}
+#[derive(Clone)]
+struct SharedService {
+    store: PgStore,
+    resolver: Resolver,
+    hosts: Hosts,
+    event_window: std::num::NonZeroU32,
+}
+
+/// Serve registered agent definitions and the registry's optional default workload.
+pub fn registered_router(
+    store: PgStore,
+    resolver: Resolver,
+    registry: Arc<registry::Registry>,
+    event_window: std::num::NonZeroU32,
+) -> Router {
+    shared_router(
+        SharedService {
+            store,
+            resolver,
+            hosts: Hosts::Registered(registry),
+            event_window,
+        },
+        Router::new(),
+    )
+}
+
+fn shared_router(service: SharedService, extensions: Router<SharedService>) -> Router {
     let api = Router::new()
         .route("/threads", get(api::threads).post(api::create))
         .route("/threads/{thread}", get(api::thread))
@@ -70,14 +123,14 @@ pub fn router(service: Service, extensions: Router<Service>) -> Router {
         .route("/ready", get(ready))
         .with_state(service)
 }
-async fn ready(State(s): State<Service>) -> StatusCode {
+async fn ready(State(s): State<SharedService>) -> StatusCode {
     if s.store.ready().await.is_ok() {
         StatusCode::OK
     } else {
         StatusCode::SERVICE_UNAVAILABLE
     }
 }
-async fn auth(State(s): State<Service>, mut req: Request, next: Next) -> Response {
+async fn auth(State(s): State<SharedService>, mut req: Request, next: Next) -> Response {
     let token = req
         .headers()
         .get("authorization")
@@ -106,9 +159,8 @@ impl From<RecoveryError> for ApiError {
         let (code, msg) = match e {
             RecoveryError::Missing => (StatusCode::NOT_FOUND, "not_found"),
             RecoveryError::Invalid(_) => (StatusCode::BAD_REQUEST, "invalid_request"),
-            RecoveryError::Incompatible | RecoveryError::Conflict => {
-                (StatusCode::CONFLICT, "conflict")
-            }
+            RecoveryError::Incompatible => (StatusCode::CONFLICT, "incompatible_definition"),
+            RecoveryError::Conflict => (StatusCode::CONFLICT, "conflict"),
             RecoveryError::Storage(_) | RecoveryError::Receiver(_) | RecoveryError::Format(_) => {
                 (StatusCode::INTERNAL_SERVER_ERROR, "internal_error")
             }

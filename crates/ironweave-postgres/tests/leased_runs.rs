@@ -216,3 +216,77 @@ async fn stale_fence() {
     .await;
     crash(false).await
 }
+
+#[tokio::test]
+async fn explicit_retry_requeues_only_a_parked_keyed_delivery() {
+    for mode in ["keyed", "unkeyed", "review"] {
+        Fixture::scenario(async |f| {
+            let cp = input(mode);
+            let db = &f.store;
+            db.submit(&cp, None).await.unwrap();
+            let lease = db
+                .claim("first", Duration::from_secs(10))
+                .await
+                .unwrap()
+                .unwrap();
+            let call = ProposedCall {
+                id: "call".into(),
+                tool: "write".into(),
+                provider_call_id: None,
+                arguments: json!({"value":1}),
+                resource_version: None,
+            };
+            let next = if mode == "review" {
+                cp.request_review("review", call).unwrap()
+            } else {
+                let mut next = cp.advance().unwrap();
+                next.next = vec!["tools".into()];
+                next.effects.insert(
+                    call.id.clone(),
+                    Effect::Dispatched(Intent {
+                        operation_key: "same-operation".into(),
+                        call,
+                        keyed: mode == "keyed",
+                    }),
+                );
+                next
+            };
+            lease
+                .compare_and_swap(&cp.owner, cp.revision, &next)
+                .await
+                .unwrap();
+            lease
+                .finish(next.revision, RunStatus::Paused)
+                .await
+                .unwrap();
+            let parked = db.run(&cp.owner.tenant, mode).await.unwrap();
+            assert!(
+                db.claim("automatic", Duration::from_secs(10))
+                    .await
+                    .unwrap()
+                    .is_none()
+            );
+            let retried = db.retry_delivery(&parked).await;
+            if mode == "keyed" {
+                retried.unwrap();
+                assert!(matches!(
+                    db.retry_delivery(&parked).await,
+                    Err(RecoveryError::Conflict)
+                ));
+                let replacement = db
+                    .claim("replacement", Duration::from_secs(10))
+                    .await
+                    .unwrap()
+                    .unwrap();
+                let restored = replacement.load(&cp.owner).await.unwrap();
+                assert_eq!(restored.effects, next.effects);
+                assert_eq!(restored.next, next.next);
+                assert!(replacement.epoch() > lease.epoch());
+            } else {
+                assert!(matches!(retried, Err(RecoveryError::Conflict)));
+                assert_eq!(db.run(&cp.owner.tenant, mode).await.unwrap(), parked);
+            }
+        })
+        .await;
+    }
+}

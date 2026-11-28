@@ -147,7 +147,7 @@ Work in the existing checkout on `master`. One agent stages and pushes. Run 01, 
 
   Commit: `feat(agent): recover tool results across the receiver commit boundary`.
 
-- [ ] 4. Host and approve the same named agent on a worker
+- [x] 4. Host and approve the same named agent on a worker
 
   [Ticket 04](../../.scratch/durable-user-defined-agents/issues/04-host-on-worker.md) · Wave 3 · Blocked by 01 and 02 · GAP-1, GAP-2, GAP-3
 

@@ -1,0 +1,49 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact worker_runs_registered_definition --nocapture
+warning: fields `outsider`, `dir`, and `dsn` are never read
+  --> examples/reservation-agent/tests/acceptance/remote.rs:13:9
+   |
+11 | pub struct RemoteHost {
+   |            ---------- fields in this struct
+12 |     pub client: RemoteClient,
+13 |     pub outsider: RemoteClient,
+   |         ^^^^^^^^
+14 |     pub dir: PathBuf,
+   |         ^^^
+15 |     pub base: String,
+16 |     dsn: String,
+   |     ^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `start_worker` and `until` are never used
+   --> examples/reservation-agent/tests/acceptance/remote.rs:84:12
+    |
+ 34 | impl RemoteHost {
+    | --------------- methods in this implementation
+...
+ 84 |     pub fn start_worker(&mut self, version: &str) -> Result<u32> {
+    |            ^^^^^^^^^^^^
+...
+106 |     pub async fn until(&self, id: &str, expected: RunStatus) -> Result<Checkpoint> {
+    |                  ^^^^^
+
+warning: `reservation-agent` (test "acceptance") generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-f16f4d3a840ef9a4)
+
+running 1 test
+serve pid 72381
+
+thread 'worker_runs_registered_definition' (98612158) panicked at examples/reservation-agent/tests/acceptance/worker_cases.rs:11:5:
+registered definition submission returned 400 Bad Request
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test worker_runs_registered_definition ... FAILED
+
+failures:
+
+failures:
+    worker_runs_registered_definition
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.60s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

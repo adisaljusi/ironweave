@@ -1,0 +1,81 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact worker_runs_registered_definition --nocapture
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+warning: method `crash_active` is never used
+   --> examples/reservation-agent/tests/acceptance/remote.rs:133:18
+    |
+ 39 | impl RemoteHost {
+    | --------------- method in this implementation
+...
+133 |     pub async fn crash_active(&mut self, cp: &Checkpoint, expected_pid: u32) -> Result<()> {
+    |                  ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: enum `Cut` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:19:6
+   |
+19 | enum Cut {
+   |      ^^^
+
+warning: function `recorded` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:25:14
+   |
+25 | pub async fn recorded() -> Result<()> {
+   |              ^^^^^^^^
+
+warning: function `keyed` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:28:14
+   |
+28 | pub async fn keyed() -> Result<()> {
+   |              ^^^^^
+
+warning: function `unknown` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:31:14
+   |
+31 | pub async fn unknown() -> Result<()> {
+   |              ^^^^^^^
+
+warning: function `evidence` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:35:4
+   |
+35 | fn evidence(name: &str, contents: &str) -> Result<()> {
+   |    ^^^^^^^^
+
+warning: function `capture` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:44:4
+   |
+44 | fn capture(label: &str, cp: &Checkpoint, ledger: &Ledger) -> Result<()> {
+   |    ^^^^^^^
+
+warning: function `replay` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:53:10
+   |
+53 | async fn replay(
+   |          ^^^^^^
+
+warning: function `run` is never used
+  --> examples/reservation-agent/tests/acceptance/worker_recovery.rs:95:10
+   |
+95 | async fn run(cut: Cut) -> Result<()> {
+   |          ^^^
+
+warning: `reservation-agent` (test "acceptance") generated 9 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.61s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 75331
+backend=worker run=58dbeebc-6104-4071-b50c-07ae71efd964 queued cursor=1; connected before first provider fragment
+worker pid 75332
+parked worker=75332 run=58dbeebc-6104-4071-b50c-07ae71efd964 revision=4 call=["58dbeebc-6104-4071-b50c-07ae71efd964",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+worker 75332 killed and joined (signal: 9 (SIGKILL))
+worker pid 75333
+replacement=75333 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+completed run 58dbeebc-6104-4071-b50c-07ae71efd964 call ["58dbeebc-6104-4071-b50c-07ae71efd964",1,1,"proposal-7"] at revision 10, original opaque receipt 7a57ac2b6695bbd097eb3ca6c36d7428, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "7a57ac2b6695bbd097eb3ca6c36d7428" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"58dbeebc-6104-4071-b50c-07ae71efd964\",\"[\\\"58dbeebc-6104-4071-b50c-07ae71efd964\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"58dbeebc-6104-4071-b50c-07ae71efd964\",\"[\\\"58dbeebc-6104-4071-b50c-07ae71efd964\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "7a57ac2b6695bbd097eb3ca6c36d7428" }] }, logical tool charges 1
+worker 75333 killed and joined (signal: 9 (SIGKILL))
+test worker_runs_registered_definition ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 1.07s
+

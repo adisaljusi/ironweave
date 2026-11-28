@@ -1,4 +1,4 @@
-use crate::{Api, ApiError, Service, Tenant, api::load};
+use crate::{Api, ApiError, SharedService as Service, Tenant, api::load};
 use axum::{
     Extension, Json,
     extract::{Path, Query, State},
@@ -24,7 +24,7 @@ pub(super) async fn snapshot(
 ) -> Api<Json<Value>> {
     let (row, cursor) = s.store.run_cursor(&t.0, &run).await?;
     Ok(Json(
-        json!({"cursor":cursor,"status":row.status,"checkpoint":load(&s,&row,None).await?}),
+        json!({"cursor":cursor,"status":row.status,"error":row.error,"pause_reason":row.pause_reason,"checkpoint":load(&s,&row,None).await?}),
     ))
 }
 pub(super) async fn events(

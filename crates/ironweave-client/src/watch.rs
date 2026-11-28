@@ -18,6 +18,10 @@ pub struct Event {
 pub struct Snapshot {
     pub cursor: u64,
     pub status: RunStatus,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pause_reason: Option<String>,
     pub checkpoint: Value,
 }
 

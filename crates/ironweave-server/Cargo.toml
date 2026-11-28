@@ -14,6 +14,7 @@ tokio = { workspace = true, features = ["rt-multi-thread", "net", "time"] }
 serde.workspace = true
 serde_json.workspace = true
 async-stream.workspace = true
+ironweave = { workspace = true, features = ["agent"] }
 ironweave-runtime.workspace = true
 ironweave-core.workspace = true
 ironweave-postgres = { path = "../ironweave-postgres" }

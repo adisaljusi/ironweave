@@ -1,4 +1,4 @@
-use crate::{Api, ApiError, Service, Tenant};
+use crate::{Api, ApiError, Hosts, SharedService as Service, Tenant};
 use axum::{
     Extension, Json,
     extract::{Path, Query, State},
@@ -7,7 +7,7 @@ use axum::{
 use ironweave_core::{MemoryNamespace, MemoryStore, SubjectId, TenantId};
 use ironweave_postgres::RunRecord;
 use ironweave_runtime::{Checkpoint, CheckpointStore, Decision, RecoveryError, ThreadKey};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 use uuid::Uuid;
@@ -64,9 +64,10 @@ pub(super) async fn runs(
     s.store.thread_head(&key).await?;
     Ok(Json(s.store.runs(&key).await?))
 }
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Submission {
+    agent: Option<crate::registry::Selector>,
     #[serde(default)]
     input: BTreeMap<String, Value>,
     #[serde(default)]
@@ -87,19 +88,38 @@ pub(super) async fn submit(
         .filter(|s| !s.is_empty() && s.len() <= 256)
         .ok_or_else(invalid)?;
     let req: Submission = serde_json::from_value(body.clone()).map_err(|_| invalid())?;
-    let mut cp = Checkpoint::new_input(
-        key,
-        Uuid::new_v4().to_string(),
-        s.workload.version(),
-        vec![s.workload.entry().into()],
-    );
-    cp.revision = req.expected_revision.checked_add(1).ok_or_else(invalid)?;
+    let run = Uuid::new_v4().to_string();
+    let request = json!({"thread":thread,"body":body});
+    let revision = req.expected_revision.checked_add(1).ok_or_else(invalid)?;
+    if let Some(selector) = req.agent {
+        let Hosts::Registered(registry) = &s.hosts else {
+            return Err(RecoveryError::Incompatible.into());
+        };
+        let host = registry.select(&selector)?;
+        let input: crate::registry::Input =
+            serde_json::from_value(json!(req.input)).map_err(|_| invalid())?;
+        let mut cp = Checkpoint::new_input(
+            key,
+            run,
+            host.definition.graph_version().clone(),
+            vec!["model".into()],
+        );
+        cp.revision = revision;
+        return Ok(Json(
+            s.store
+                .submit_initialized(&cp, id, request, |fresh| {
+                    host.definition
+                        .initialize_input(fresh, input.messages, &host.model, &(host.config)(fresh))
+                        .map_err(crate::registry::agent_error)
+                })
+                .await?,
+        ));
+    }
+    let work = s.hosts.default_workload()?;
+    let mut cp = Checkpoint::new_input(key, run, work.version(), vec![work.entry().into()]);
+    cp.revision = revision;
     cp.state = req.input;
-    Ok(Json(
-        s.store
-            .submit_input(&cp, id, json!({"thread":thread,"body":body}))
-            .await?,
-    ))
+    Ok(Json(s.store.submit_input(&cp, id, request).await?))
 }
 pub(super) async fn run(
     State(s): State<Service>,
@@ -172,14 +192,31 @@ pub(super) async fn decide(
     let cp = load(&s, &row, None).await?;
     let review = cp
         .interrupt
+        .as_ref()
         .filter(|i| i.interrupt == id)
         .ok_or(RecoveryError::Conflict)?;
-    s.workload.allow_decision(&body.decision)?;
-    s.store
-        .decide(&row, &review, body.decision, |args| {
-            s.workload.validate(args)
-        })
-        .await?;
+    let registered = match &s.hosts {
+        Hosts::Registered(registry) => registry.resolve(&cp.graph),
+        Hosts::Legacy(_) => None,
+    };
+    if let Some(host) = registered {
+        s.store
+            .decide_with(&row, |current| {
+                host.definition
+                    .review_decision(&current, &(host.config)(&current), review, body.decision)
+                    .map_err(crate::registry::agent_error)
+            })
+            .await?;
+    } else {
+        let work = s.hosts.default_workload()?;
+        if cp.bookkeeping.is_some() || work.version() != cp.graph {
+            return Err(RecoveryError::Incompatible.into());
+        }
+        work.allow_decision(&body.decision)?;
+        s.store
+            .decide(&row, review, body.decision, |args| work.validate(args))
+            .await?;
+    }
     Ok(Json(s.store.run(&t.0, &run).await?))
 }
 pub(super) async fn graph(

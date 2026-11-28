@@ -4,6 +4,7 @@ use ironweave_runtime::{Checkpoint, CheckpointStore, GraphVersion, RecoveryError
 use serde::{Deserialize, Serialize};
 mod decision;
 mod run;
+mod submission;
 pub use run::{DurableAgentOutcome, DurableAgentRun};
 
 type Factory = dyn Fn(&ModelId) -> Result<Agent, AgentError> + Send + Sync;
@@ -116,12 +117,7 @@ impl AgentDefinition {
             self.graph.clone(),
             vec!["model".into()],
         );
-        cp.bookkeeping = Some(ironweave_runtime::AgentBookkeeping::V1(
-            PolicyContext::new(&config, &request.options.tools).snapshot(),
-        ));
-        cp.parent = config.identity.parent.clone();
-        cp.state = initial(&mut request);
-        cp.state.insert("request".into(), Template::save(&request));
+        submission::seed(&mut cp, &mut request, &config);
         store.compare_and_swap(&key, 0, &cp).await?;
         self.execute(store, cp, request, agent, config).await
     }
