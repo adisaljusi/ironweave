@@ -1,9 +1,10 @@
 ---
 slug: durable-user-defined-agents
-status: awaiting-approval
+status: plan-written
 intent: clear
 review_required: false
-pending-action: write .omo/plans/durable-user-defined-agents.md
+pending-action: await a separate request for execution or high-accuracy plan review
+plan_path: .omo/plans/durable-user-defined-agents.md
 approach: Compile one host-registered Rust agent definition for the shared executor, bind each run to its definition version, and use checkpointed proposals and effect receipts to resume it.
 ---
 
@@ -75,9 +76,9 @@ The completed platform plan is separate. Dynamic code upload, hosted deployments
 
 ## Open questions
 
-At the gate, confirm the host registration and live-output contracts, the test seams and the proposed slice boundaries. Explicit approval authorizes writing the separate plan. High-accuracy review is optional. Execution requires a separate request.
+The user accepted the host registration and live-output contracts, the test seams and the five slice boundaries. The written plan incorporates the gap review on policy allowances, per-call identity, atomic review publication, ambiguous replies, thread reuse and the difference between paused and completed outcomes.
 
 ## Approval gate
-status: awaiting-approval
+status: approved
 
-On approval, write `.omo/plans/durable-user-defined-agents.md` for this feature. Use the existing checkout on master and a fast-forward push to origin/master. The research baseline is commit `022722a`. The approval gate covers the plan only.
+The user replied “yes” to the planning brief at commit `7ce29d1`. The source baseline was `022722a`. The [feature plan](../plans/durable-user-defined-agents.md), [spec](../../.scratch/durable-user-defined-agents/spec.md) and [five tickets](../../.scratch/durable-user-defined-agents/issues) are ready. Approval covered planning. Implementation and optional high-accuracy review each require a separate request.
