@@ -1,5 +1,5 @@
 {
-  "active_work_id": "durable-user-defined-agents",
+  "active_work_id": null,
   "works": {
     "ironweave-platform": {
       "work_id": "ironweave-platform",
@@ -19,7 +19,7 @@
       "session_ids": [
         "codex:01a2221a-88b9-7893-af88-a3829f7bec86"
       ],
-      "status": "active",
+      "status": "completed",
       "worktree_path": "/Users/adis.aljusi/repos/personal/ironweave",
       "todos": {
         "01": "complete",
@@ -27,11 +27,12 @@
         "03": "complete",
         "04": "complete",
         "05": "complete",
-        "F1": "pending",
-        "F2": "pending",
-        "F3": "pending",
-        "F4": "pending"
-      }
+        "F1": "complete",
+        "F2": "complete",
+        "F3": "complete",
+        "F4": "complete"
+      },
+      "completed_at": "2026-11-28T13:18:55.533145+00:00"
     }
   },
   "schema_version": 2

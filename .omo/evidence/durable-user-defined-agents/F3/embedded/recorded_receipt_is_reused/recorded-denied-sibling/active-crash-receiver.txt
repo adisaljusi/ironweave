@@ -1,0 +1,19 @@
+Ledger {
+    attempts: [
+        Delivery {
+            key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]",
+            sku: "SKU-7",
+            quantity: 2,
+        },
+    ],
+    reservations: [
+        Reservation {
+            delivery: Delivery {
+                key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]",
+                sku: "SKU-7",
+                quantity: 2,
+            },
+            receipt: "0e15d3a9669a20f34e29e79822c2c3e0",
+        },
+    ],
+}

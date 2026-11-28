@@ -191,19 +191,19 @@ Work in the existing checkout on `master`. One agent stages and pushes. Run 01, 
 
 After all five implementation tickets land, run the following four verifications independently. Record each verdict and the commands, assertions and observations behind it under the feature evidence directory. All four must pass. Report the results and obtain the user's final execution signoff.
 
-- [ ] F1. Plan compliance audit
+- [x] F1. Plan compliance audit
 
   Compare all five tickets and their dependencies against the landed diff, the spec, and the four success rows. Open each named case log. Confirm exactly one executed test per invocation and matching positive/negative evidence. Inspect the saved process IDs, stable identities and barrier observations. Reject skipped database work, recreated runs and assertions derived from Ironweave's own receipt alone. Save `F1/audit.md`.
 
-- [ ] F2. Code quality review
+- [x] F2. Code quality review
 
   Run the workspace checks from `.github/workflows/ci.yml` on Rust stable and 1.85.0 with the disposable PostgreSQL service. Include `cargo fmt --all -- --check`, `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings`, default and all-feature workspace builds/tests, `cargo doc --locked --workspace --all-features --no-deps`, `bash qa/ci/member-features.sh` and `bash qa/ci/named-cases.sh`. Check driver-free minimal SDK dependencies, old single-workload inputs/old checkpoint decoding and forward migration against a database created by the prior revision. Inspect CAS, lease and tenant boundaries. Save `F2/review.md` with command logs.
 
-- [ ] F3. Real manual QA
+- [x] F3. Real manual QA
 
   Operate the shipping public APIs through the shared fixture as an external caller. In fresh directories run all three 03 cases using the exact commands above, once with `RESERVATION_HOST=embedded` and once with `RESERVATION_HOST=worker`. The fixture must report and assert the selected backend, original and replacement PIDs and the matching run, call and receipt or unknown state. Each branch includes the restart at pending approval. In the complete fixture, attach the applicable observer, block on a real pre-completion text fragment, and disconnect/reconnect the remote client through review and completion or reconciliation. The driver uses the same Rust definition for each run. Compare attempts, mutations, exact receipts, checkpoint state and recorded model inputs at each gate. Keep ledger extracts, durable cursor transitions and the six named logs under `F3/<host>/<case>/`. An additional attempt with a saved Ironweave receipt fails this check even if a keyed receiver masks the extra delivery.
 
-- [ ] F4. Ideal-state fidelity
+- [x] F4. Ideal-state fidelity
 
   Reconcile F3 observations against each IS row, then inspect failure evidence for version mismatch, stale approval, unkeyed uncertainty and expired cursors. Confirm a caller can distinguish a pending approval, a terminal answer and a paused unknown outcome from public responses alone. Mark each row with the specific artifact that proves it. Save `F4/fidelity.md`. Any unmet row becomes an actionable repair and a rerun of its proof before handoff.
 

@@ -1,0 +1,2 @@
+{"messages":[{"content":[{"Text":"Reserve two units of SKU-7"}],"role":"User"}],"model":"scripted-reservation"}
+{"messages":[{"content":[{"Text":"Reserve two units of SKU-7"}],"role":"User"},{"content":[{"Text":"Checking stock."},{"ToolCall":{"arguments":{"quantity":2,"sku":"SKU-7"},"call_id":"proposal-7","name":"reserve_stock"}}],"role":"Assistant"},{"content":[{"ToolResult":{"call_id":"proposal-7","output":"e0443b766638f152fad559c66ef35890"}}],"role":"Tool"}],"model":"scripted-reservation"}

@@ -1,0 +1,3 @@
+cargo tree --locked -p ironweave --no-default-features --target all -e normal,build,features --prefix none
+149 lines, sha256 abcd7f924792239d77e97d7d37665d00caa1a60b8ca9682080cedd6f6d543eea
+0 normal/build dependency matches (reqwest, hyper, ureq, sqlx, diesel, rusqlite, libsqlite3-sys, postgres, tokio-postgres, opentelemetry-otlp)

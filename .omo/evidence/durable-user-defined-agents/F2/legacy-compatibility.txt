@@ -1,0 +1,73 @@
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+   Compiling ironweave-server v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.56s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-353c24a1a912bd76)
+
+running 8 tests
+test process_worker ... ignored, worker process entry point spawned by the two leased-run tests
+test live_ring::unavailable_live_ring_leaves_durable_claim_finish_and_cursor_intact ... ok
+
+running 1 test
+test storage_contract ... ok
+test live_ring::live_ring_overflow_reports_gap_and_revocation_fences_writer ... ok
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.08s
+
+test worker_takeover ... ok
+
+running 1 test
+test live_ring::blocked_output_subscribers_release_durable_pool ... ok
+worker stale epoch 1 revision 1
+test explicit_retry_requeues_only_a_parked_keyed_delivery ... ok
+stale worker checkpoint, approval, event, terminal and renewal rejected at revision 2
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.10s
+
+
+running 1 test
+worker hold epoch 1 revision 1
+
+running 1 test
+worker recover epoch 2 revision 4
+test process_worker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.08s
+
+test stale_fence ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests/remote_runs.rs (target/debug/deps/remote_runs-6d0a7448548beb7b)
+
+running 3 tests
+test parked::worker_process ... ignored, child process entry point for cross_tenant_denied
+
+running 1 test
+test parked::worker_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.24s
+
+test lost_reply_and_resume ... ok
+test cross_tenant_denied ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.10s
+
+     Running tests/migration.rs (target/debug/deps/migration-5783cecfb26fe03e)
+
+running 2 tests
+test migrate_supported_file_and_preserve_future_bytes ... ok
+test memory_open_preserves_v3_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

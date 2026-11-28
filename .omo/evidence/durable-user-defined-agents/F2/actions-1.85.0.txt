@@ -1,0 +1,57 @@
+workspace (1.85.0)
+Run 46147992851, attempt 1, commit b1dd1fda6e727abb4fdfd017c790afef7d82937f
+https://github.com/adisaljusi/ironweave/actions/runs/46147992851/job/140988151279
+https://github.com/adisaljusi/ironweave/actions/runs/46147992851/artifacts/15263909466
+Downloaded qualification-1.85.0: 124050 bytes, sha256:d9387b20454206ddd4d9663f2f21965cf23bd84824b7222a82f567531f7e4aa6
+PASS 2026-11-28T13:07:03Z — 2026-11-28T13:07:04Z Set up job
+PASS 2026-11-28T13:07:04Z — 2026-11-28T13:07:05Z Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+PASS 2026-11-28T13:07:05Z — 2026-11-28T13:07:12Z Install toolchain
+PASS 2026-11-28T13:07:12Z — 2026-11-28T13:08:04Z Check formatting and lints
+PASS 2026-11-28T13:08:04Z — 2026-11-28T13:08:12Z Start disposable PostgreSQL
+PASS 2026-11-28T13:08:12Z — 2026-11-28T13:11:50Z Build and test defaults and combined features
+PASS 2026-11-28T13:11:50Z — 2026-11-28T13:14:59Z Check each minimal package and advertised feature
+PASS 2026-11-28T13:14:59Z — 2026-11-28T13:14:59Z Check minimal SDK dependency boundary
+PASS 2026-11-28T13:14:59Z — 2026-11-28T13:16:38Z Verify all 42 named qualification cases execute
+PASS 2026-11-28T13:16:38Z — 2026-11-28T13:17:04Z Verify durable agent cases and both recovery backends
+PASS 2026-11-28T13:17:04Z — 2026-11-28T13:17:05Z Stop disposable PostgreSQL
+PASS 2026-11-28T13:17:05Z — 2026-11-28T13:17:06Z Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+PASS 2026-11-28T13:17:06Z — 2026-11-28T13:17:06Z Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+PASS 2026-11-28T13:17:06Z — 2026-11-28T13:17:06Z Complete job
+executed: cargo fmt --all -- --check
+executed: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+executed: docker compose up -d --wait postgres
+executed: cargo build --locked --workspace
+executed: cargo test --locked --workspace
+executed: cargo build --locked --workspace --all-features
+executed: cargo test --locked --workspace --all-features
+executed: cargo doc --locked --workspace --all-features --no-deps
+executed: bash qa/ci/member-features.sh
+executed: cargo tree --locked -p ironweave --no-default-features --target all
+executed: bash qa/ci/named-cases.sh
+executed: bash qa/ci/durable-agent-cases.sh
+rustc 1.85.0 (4d91de4e4 2025-02-17)
+Finished `dev` profile [unoptimized] target(s) in 29.95s
+Finished `test` profile [unoptimized] target(s) in 40.93s
+Finished `dev` profile [unoptimized] target(s) in 23.49s
+Finished `test` profile [unoptimized] target(s) in 34.31s
+Finished `dev` profile [unoptimized] target(s) in 19.93s
+Generated /home/runner/work/ironweave/ironweave/target/doc/ironweave/index.html and 18 other files
+170 cargo harness result lines, all ok; 254 passed including repeated configurations/child processes; zero reported failures.
+Container ironweave-postgres-1 Healthy
+25 distinct minimal-package/advertised-feature invocations in member-matrix.tsv, each matched against job log.
+42 historical named results, each executed 1 passed, 0 failed, 0 ignored. customer_invokes_model, unsupported_input, isolated_memory, separate_history, cited_answers, empty_evidence, elicited_result, untrusted_result, restricted_child, specialist_handoff, failed_export, nested_trace, changed_scope, same_request, stale_fence, worker_takeover, evaluation_failure, regression_detected, cross_tenant_denied, lost_reply_and_resume, invalid_decision, sdk_then_cli, broken_stream, ordered_response, inspect_pending, stale_view, complete_order, release_boundaries, conflict_and_cancel, parallel_join, invalid_binding, ordered_batch, two_protocols, unsupported_or_truncated, interleaved_tools, invalid_or_incomplete, both_strategies, refusal_or_exhaustion, resume_after_kill, uncertain_effect, blocked_dispatch, route_by_decision
+PASS embedded embedded_definition_streams_and_resumes — 1 passed, 0 failed, 0 ignored
+PASS embedded incompatible_definition_stops_before_io — 1 passed, 0 failed, 0 ignored
+PASS embedded pending_review_survives_restart — 1 passed, 0 failed, 0 ignored
+PASS embedded stale_approval_cannot_dispatch — 1 passed, 0 failed, 0 ignored
+PASS embedded recorded_receipt_is_reused — 1 passed, 0 failed, 0 ignored
+PASS embedded keyed_retry_reuses_operation_key — 1 passed, 0 failed, 0 ignored
+PASS embedded unknown_outcome_requires_reconciliation — 1 passed, 0 failed, 0 ignored
+PASS worker recorded_receipt_is_reused — 1 passed, 0 failed, 0 ignored
+PASS worker keyed_retry_reuses_operation_key — 1 passed, 0 failed, 0 ignored
+PASS worker unknown_outcome_requires_reconciliation — 1 passed, 0 failed, 0 ignored
+PASS worker worker_runs_registered_definition — 1 passed, 0 failed, 0 ignored
+PASS worker worker_rejects_wrong_definition — 1 passed, 0 failed, 0 ignored
+PASS worker live_text_precedes_completion — 1 passed, 0 failed, 0 ignored
+PASS worker reconnect_recovers_committed_state — 1 passed, 0 failed, 0 ignored
+Raw log SHA-256 after stripping ANSI escape codes: 264d62dba643272a47c4d5d3944e9fc920c491f516f45ce4189d99df2540b745

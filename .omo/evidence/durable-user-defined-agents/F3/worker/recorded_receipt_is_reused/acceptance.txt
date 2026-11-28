@@ -1,0 +1,31 @@
+RESERVATION_HOST=worker RESERVATION_EVIDENCE_DIR=/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/durable-user-defined-agents/F3/worker/recorded_receipt_is_reused cargo test --locked -p reservation-agent --test acceptance -- --exact recorded_receipt_is_reused --nocapture
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=worker
+serve pid 83340
+backend=worker run=f57354ae-59c0-4cf1-b63d-e61bea6680fd durable subscription detached after queued cursor=1
+worker pid 83355
+client pid 83336 received output readiness epoch 1, then live frame Text { run: "f57354ae-59c0-4cf1-b63d-e61bea6680fd", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=83355 run=f57354ae-59c0-4cf1-b63d-e61bea6680fd revision=4 call=["f57354ae-59c0-4cf1-b63d-e61bea6680fd",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+reconnected after 1, durable cursor=5 status=paused revision=4
+worker 83355 killed and joined (signal: 9 (SIGKILL))
+worker pid 83361
+replacement=83361 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+before kill revision 7 effect Receipt { intent: Intent { operation_key: "[\"warehouse\",\"stock\",\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\",\"[\\\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: true }, result: Object {"output": String("e0443b766638f152fad559c66ef35890"), "updates": Object {"reserved_quantity": Number(2)}} }; receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\",\"[\\\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\",\"[\\\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "e0443b766638f152fad559c66ef35890" }] }
+worker 83361 killed and joined (signal: 9 (SIGKILL))
+expired joined active worker 83361 lease epoch=3 revision=7 run=f57354ae-59c0-4cf1-b63d-e61bea6680fd
+worker pid 83363
+backend=worker original=83355 active=83361 replacement=83363 run=f57354ae-59c0-4cf1-b63d-e61bea6680fd call=["f57354ae-59c0-4cf1-b63d-e61bea6680fd",1,1,"proposal-7"]
+completed run f57354ae-59c0-4cf1-b63d-e61bea6680fd call ["f57354ae-59c0-4cf1-b63d-e61bea6680fd",1,1,"proposal-7"] at revision 10, original opaque receipt e0443b766638f152fad559c66ef35890, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "e0443b766638f152fad559c66ef35890" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\",\"[\\\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\",\"[\\\"f57354ae-59c0-4cf1-b63d-e61bea6680fd\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "e0443b766638f152fad559c66ef35890" }] }, logical tool charges 1
+one tool message and one reservation update first became visible together at revision 8
+reconnected after 5, durable cursor=12 status=completed revision=10
+worker 83363 killed and joined (signal: 9 (SIGKILL))
+test recorded_receipt_is_reused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.18s
+

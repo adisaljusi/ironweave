@@ -1,0 +1,32 @@
+RESERVATION_HOST=worker RESERVATION_EVIDENCE_DIR=/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/durable-user-defined-agents/F3/worker/keyed_retry_reuses_operation_key cargo test --locked -p reservation-agent --test acceptance -- --exact keyed_retry_reuses_operation_key --nocapture
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=worker
+serve pid 83342
+backend=worker run=80cce22a-2eef-4701-a8b0-3c4a97a083c4 durable subscription detached after queued cursor=1
+worker pid 83356
+client pid 83341 received output readiness epoch 1, then live frame Text { run: "80cce22a-2eef-4701-a8b0-3c4a97a083c4", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=83356 run=80cce22a-2eef-4701-a8b0-3c4a97a083c4 revision=4 call=["80cce22a-2eef-4701-a8b0-3c4a97a083c4",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+reconnected after 1, durable cursor=5 status=paused revision=4
+worker 83356 killed and joined (signal: 9 (SIGKILL))
+worker pid 83360
+replacement=83360 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+before kill revision 6 effect Dispatched(Intent { operation_key: "[\"warehouse\",\"stock\",\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\",\"[\\\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: true }); receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\",\"[\\\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\",\"[\\\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "9c691340ead1bd6a2da3c816bb03725a" }] }
+worker 83360 killed and joined (signal: 9 (SIGKILL))
+expired joined active worker 83360 lease epoch=3 revision=6 run=80cce22a-2eef-4701-a8b0-3c4a97a083c4
+worker pid 83362
+backend=worker original=83356 active=83360 replacement=83362 run=80cce22a-2eef-4701-a8b0-3c4a97a083c4 call=["80cce22a-2eef-4701-a8b0-3c4a97a083c4",1,1,"proposal-7"]
+completed run 80cce22a-2eef-4701-a8b0-3c4a97a083c4 call ["80cce22a-2eef-4701-a8b0-3c4a97a083c4",1,1,"proposal-7"] at revision 10, original opaque receipt 9c691340ead1bd6a2da3c816bb03725a, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "9c691340ead1bd6a2da3c816bb03725a" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\",\"[\\\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, Delivery { key: "[\"warehouse\",\"stock\",\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\",\"[\\\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\",\"[\\\"80cce22a-2eef-4701-a8b0-3c4a97a083c4\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "9c691340ead1bd6a2da3c816bb03725a" }] }, logical tool charges 1
+one tool message and one reservation update first became visible together at revision 8
+reconnected after 5, durable cursor=12 status=completed revision=10
+worker 83362 killed and joined (signal: 9 (SIGKILL))
+test keyed_retry_reuses_operation_key ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.10s
+

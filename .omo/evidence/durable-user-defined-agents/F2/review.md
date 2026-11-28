@@ -1,0 +1,32 @@
+# F2 code quality and compatibility
+
+Reviewed feature commit `b1dd1fda6e727abb4fdfd017c790afef7d82937f` against `4b8a106de5d18df79b5ebf62d55471863d058df3`. **Verdict: PASS.** Both hosted Rust jobs completed successfully on attempt 1. The independent Chromium and cross-client job also passed. [Platform qualification run](https://github.com/adisaljusi/ironweave/actions/runs/46147992851)
+
+## Hosted workspace checks
+
+| Toolchain | Workspace commands | Package and feature matrix | Named case artifacts |
+| --- | --- | --- | --- |
+| Stable, Rust 1.100.1 | Formatting, Clippy with warnings denied, default and all-feature locked builds and tests, and documentation with warnings denied passed. PostgreSQL reported healthy. | All 25 minimal/feature invocations passed, as did the driver-free SDK check. | 42 historical cases and 14 durable-agent/backend cases passed. [Job command results](actions-stable.txt) · [Downloaded qualification archive](https://github.com/adisaljusi/ironweave/actions/runs/46147992851/artifacts/15263924113) |
+| MSRV, Rust 1.85.0 | The same formatting, lint, workspace, documentation and PostgreSQL checks passed. | All 25 minimal/feature invocations and the dependency check passed. | 42 historical cases and 14 durable-agent/backend cases passed. [Job command results](actions-1.85.0.txt) · [Downloaded qualification archive](https://github.com/adisaljusi/ironweave/actions/runs/46147992851/artifacts/15263909466) |
+
+Each downloaded archive matched the original 42-case manifest and the exact 14 feature/backend pairs, covering all 11 feature cases. Each log contained the named test's success line and a final Cargo result of one passed, zero failed, zero ignored. The command records include actual build output, healthy service status, toolchain version, job URLs and archive digests. GitHub emitted a Node runtime deprecation annotation for the pinned artifact-upload action. All three uploads succeeded. [Run and step metadata](actions-run.json)
+
+## Local compatibility
+
+| Scenario | Invocation | Observed result |
+| --- | --- | --- |
+| Upgrade a database initialized by the pre-feature implementation | Set `IRONWEAVE_TEST_POSTGRES_URL` to the disposable instance and run `python3 .omo/evidence/durable-user-defined-agents/F2/postgres-history.py` | The archived implementation installed migration 1 and wrote pending-review, uncertain-delivery and completed-receipt fixtures. Opening the same schema with the published implementation applied migrations 2 and 3. All six historical revision payloads retained their original digest. |
+| Read and act on prior data | Same two-process migration probe | The current client decoded all three serialized prior-version run records. The current store accepted approval at the original review revision with numeric resource version 7. The uncertain operation retained its original key and the completed call retained its original receipt. The prior paused runs received the appropriate pause reasons. The probe verified the new live table is unlogged and dropped its isolated schema. |
+| Serve existing unselected submissions | `cargo test --locked -p ironweave-server --test remote_runs -p ironweave-postgres --test leased_runs -p ironweave-sqlite --test migration` | The existing order API and separate worker passed lost-reply recovery and cross-tenant denial. PostgreSQL lease takeover, revoked-writer fencing and explicit retry ran against the disposable service. Both SQLite historical migration cases passed. Child-process entry points marked ignored by the outer harness executed in their spawned processes. |
+| Keep the minimal SDK driver-free | `cargo tree --locked -p ironweave --no-default-features --target all -e normal,build,features --prefix none` | The 149-line dependency tree contained zero HTTP clients, SQL drivers or OTLP exporters from the CI denylist. |
+
+The migration probe used a private PostgreSQL schema and independently built the archived and current implementations with their own workspace dependencies. [Migration transcript](postgres-history.txt) · [Reproduction driver](postgres-history.py) · [Database probe](postgres-history.rs) · [Compatibility tests](legacy-compatibility.txt) · [Minimal SDK tree check](minimal-sdk.txt)
+
+## Source review
+
+- The SDK compiles the embedded and durable definitions through the same graph builder. The model reservation completes before provider I/O. The counter returned by that reservation identifies emitted text even if another provider attempt begins. The step commit checks the owner, pinned graph, run, step, work list and committed input. A racing bookkeeping update can merge only when the remaining checkpoint fields match.
+- The SDK preflights unfinished siblings before dispatch. Durable identity includes the run, committed turn, block position and provider ID. The effect driver charges the logical tool and records its operation key in the same compare-and-swap. It records the complete receiver result before the graph advances the conversation. Saved receipts bypass handler execution. Reconciliation and explicit keyed retry retain the original intent.
+- The service resolves the pinned definition and schema before worker execution. The authenticated tenant selects the thread and run. Decision handling locks the observed row using its tenant, run, thread, epoch and revision, then consumes the reviewed checkpoint and requeues atomically. Lease-fenced writes verify active worker, epoch, expiry and expected revision. Submission idempotency binds the serialized selector and caller input before a new turn is initialized.
+- The relay writes bounded text batches to a separate unlogged table. Public reads filter by tenant, run and current lease epoch. Cleanup uses a savepoint, a nonblocking table lock and skipped locked rows. The durable claim/finish/replay test passed even with the live table removed. The worker awaits graph completion concurrently with the relay and heartbeat.
+
+Source locations include [checkpoint commit](../../../../crates/ironweave-runtime/src/checkpoint/run.rs), [agent tool preflight](../../../../crates/ironweave/src/agent/durable_tools/preflight.rs), [effect driver](../../../../crates/ironweave-runtime/src/effect.rs), [PostgreSQL control](../../../../crates/ironweave-postgres/src/control.rs), [worker lease](../../../../crates/ironweave-postgres/src/lease.rs) and [live ring](../../../../crates/ironweave-postgres/src/live.rs).

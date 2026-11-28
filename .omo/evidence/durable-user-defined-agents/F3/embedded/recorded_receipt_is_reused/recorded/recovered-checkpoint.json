@@ -1,0 +1,158 @@
+{
+  "owner": {
+    "tenant": "warehouse",
+    "thread": "stock"
+  },
+  "revision": 10,
+  "run": "reservation-1",
+  "graph": {
+    "graph": "agent:[\"reservation\",\"1\"]",
+    "schema": "reservation-state-1"
+  },
+  "step": 4,
+  "state": {
+    "allowed_tools": [
+      "reserve_stock"
+    ],
+    "messages": [
+      {
+        "content": [
+          {
+            "Text": "Reserve two units of SKU-7"
+          }
+        ],
+        "role": "User"
+      },
+      {
+        "content": [
+          {
+            "Text": "Checking stock."
+          },
+          {
+            "ToolCall": {
+              "arguments": {
+                "quantity": 2,
+                "sku": "SKU-7"
+              },
+              "call_id": "proposal-7",
+              "name": "reserve_stock"
+            }
+          }
+        ],
+        "role": "Assistant"
+      },
+      {
+        "content": [
+          {
+            "ToolResult": {
+              "call_id": "proposal-7",
+              "output": "8e29f6f121a34408e500ae1204ff8c71"
+            }
+          }
+        ],
+        "role": "Tool"
+      },
+      {
+        "content": [
+          {
+            "Text": "Reserved stock: 8e29f6f121a34408e500ae1204ff8c71"
+          }
+        ],
+        "role": "Assistant"
+      }
+    ],
+    "model_calls": 2,
+    "model_turn": 4,
+    "request": {
+      "model": "scripted-reservation",
+      "options": {
+        "max_output_tokens": null,
+        "output_schema": null,
+        "provider_options": {},
+        "tools": []
+      }
+    },
+    "updates": {
+      "reserved_quantity": 2
+    }
+  },
+  "bookkeeping": {
+    "version": "v1",
+    "allowance": {
+      "tools": [
+        "reserve_stock"
+      ],
+      "model_budget": 4,
+      "tool_budget": 2,
+      "model_calls": 2,
+      "tool_calls": 1
+    }
+  },
+  "charged_tools": [
+    "[\"reservation-1\",1,1,\"proposal-7\"]"
+  ],
+  "next": [],
+  "completed": {
+    "[\"reservation-1\",1,1,\"proposal-7\"]": {
+      "output": "8e29f6f121a34408e500ae1204ff8c71",
+      "updates": {
+        "reserved_quantity": 2
+      }
+    }
+  },
+  "interrupt": null,
+  "decisions": {
+    "[\"reservation-1\",1,1,\"proposal-7\"]": {
+      "review": {
+        "owner": {
+          "tenant": "warehouse",
+          "thread": "stock"
+        },
+        "run": "reservation-1",
+        "interrupt": "review/[\"reservation-1\",1,1,\"proposal-7\"]/3",
+        "revision": 4,
+        "call": {
+          "id": "[\"reservation-1\",1,1,\"proposal-7\"]",
+          "tool": "reserve_stock",
+          "arguments": {
+            "quantity": 2,
+            "sku": "SKU-7"
+          },
+          "provider_call_id": "proposal-7"
+        }
+      },
+      "decision": "Approve",
+      "effective_arguments": {
+        "quantity": 2,
+        "sku": "SKU-7"
+      }
+    }
+  },
+  "effects": {
+    "[\"reservation-1\",1,1,\"proposal-7\"]": {
+      "Receipt": {
+        "intent": {
+          "operation_key": "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]",
+          "call": {
+            "id": "[\"reservation-1\",1,1,\"proposal-7\"]",
+            "tool": "reserve_stock",
+            "arguments": {
+              "quantity": 2,
+              "sku": "SKU-7"
+            },
+            "provider_call_id": "proposal-7"
+          },
+          "keyed": true
+        },
+        "result": {
+          "output": "8e29f6f121a34408e500ae1204ff8c71",
+          "updates": {
+            "reserved_quantity": 2
+          }
+        }
+      }
+    }
+  },
+  "cancelled": false,
+  "parent": null
+}

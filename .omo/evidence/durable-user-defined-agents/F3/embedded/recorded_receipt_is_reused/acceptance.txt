@@ -1,0 +1,43 @@
+RESERVATION_HOST=embedded RESERVATION_EVIDENCE_DIR=/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/durable-user-defined-agents/F3/embedded/recorded_receipt_is_reused cargo test --locked -p reservation-agent --test acceptance -- --exact recorded_receipt_is_reused --nocapture
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.74s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=embedded
+backend=embedded sqlite checkpoint.db, independent receiver.db
+review host pid 83272
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 83272 killed and joined (signal: 9 (SIGKILL))
+reopen-review host pid 83292
+reopened identical review revision 4, receiver Ledger { attempts: [], reservations: [] }
+before kill revision 7 effect Receipt { intent: Intent { operation_key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: true }, result: Object {"output": String("8e29f6f121a34408e500ae1204ff8c71"), "updates": Object {"reserved_quantity": Number(2)}} }; receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "8e29f6f121a34408e500ae1204ff8c71" }] }
+child 83292 killed and joined (signal: 9 (SIGKILL))
+recover host pid 83296
+replacement pid 83296 loaded run reservation-1 revision 7
+recovery outcome Completed(AgentOutcome { messages: [Message { role: User, content: [Text("Reserve two units of SKU-7")] }, Message { role: Assistant, content: [Text("Checking stock."), ToolCall { call_id: "proposal-7", name: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")} }] }, Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "8e29f6f121a34408e500ae1204ff8c71" }] }, Message { role: Assistant, content: [Text("Reserved stock: 8e29f6f121a34408e500ae1204ff8c71")] }], updates: {"reserved_quantity": Number(2)}, model_calls: 2 })
+completed run reservation-1 call ["reservation-1",1,1,"proposal-7"] at revision 10, original opaque receipt 8e29f6f121a34408e500ae1204ff8c71, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "8e29f6f121a34408e500ae1204ff8c71" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "8e29f6f121a34408e500ae1204ff8c71" }] }, logical tool charges 1
+one tool message and one reservation update first became visible together at revision 8
+backend=embedded sqlite checkpoint.db, independent receiver.db
+review host pid 83299
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 83299 killed and joined (signal: 9 (SIGKILL))
+reopen-review host pid 83302
+reopened identical review revision 4, receiver Ledger { attempts: [], reservations: [] }
+before kill revision 7 effect Receipt { intent: Intent { operation_key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: true }, result: Object {"output": String("0e15d3a9669a20f34e29e79822c2c3e0"), "updates": Object {"reserved_quantity": Number(2)}} }; receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "0e15d3a9669a20f34e29e79822c2c3e0" }] }
+child 83302 killed and joined (signal: 9 (SIGKILL))
+recover-failed host pid 83305
+replacement pid 83305 loaded run reservation-1 revision 7
+recovery outcome Failed("tool permission denied: reserve_stock")
+recover-failed host pid 83307
+replacement pid 83307 loaded run reservation-1 revision 9
+recovery outcome Failed("tool permission denied: reserve_stock")
+second sibling denied on replacement, original receipt and one middleware invocation preserved across another reopen
+test recorded_receipt_is_reused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.69s
+

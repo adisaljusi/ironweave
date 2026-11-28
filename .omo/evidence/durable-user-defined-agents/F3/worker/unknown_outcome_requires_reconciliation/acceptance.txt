@@ -1,0 +1,28 @@
+RESERVATION_HOST=worker RESERVATION_EVIDENCE_DIR=/Users/adis.aljusi/repos/personal/ironweave/.omo/evidence/durable-user-defined-agents/F3/worker/unknown_outcome_requires_reconciliation cargo test --locked -p reservation-agent --test acceptance -- --exact unknown_outcome_requires_reconciliation --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=worker
+serve pid 83365
+backend=worker run=cf65de16-7310-4cb4-a37e-62c755ba2d9f durable subscription detached after queued cursor=1
+worker pid 83366
+client pid 83364 received output readiness epoch 1, then live frame Text { run: "cf65de16-7310-4cb4-a37e-62c755ba2d9f", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=83366 run=cf65de16-7310-4cb4-a37e-62c755ba2d9f revision=4 call=["cf65de16-7310-4cb4-a37e-62c755ba2d9f",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+reconnected after 1, durable cursor=5 status=paused revision=4
+worker 83366 killed and joined (signal: 9 (SIGKILL))
+worker pid 83376
+replacement=83376 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+before kill revision 6 effect Dispatched(Intent { operation_key: "[\"warehouse\",\"stock\",\"cf65de16-7310-4cb4-a37e-62c755ba2d9f\",\"[\\\"cf65de16-7310-4cb4-a37e-62c755ba2d9f\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"cf65de16-7310-4cb4-a37e-62c755ba2d9f\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: false }); receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"cf65de16-7310-4cb4-a37e-62c755ba2d9f\",\"[\\\"cf65de16-7310-4cb4-a37e-62c755ba2d9f\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"cf65de16-7310-4cb4-a37e-62c755ba2d9f\",\"[\\\"cf65de16-7310-4cb4-a37e-62c755ba2d9f\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "b579e8287cb656e9a62856c6cce86ac0" }] }
+worker 83376 killed and joined (signal: 9 (SIGKILL))
+expired joined active worker 83376 lease epoch=3 revision=6 run=cf65de16-7310-4cb4-a37e-62c755ba2d9f
+worker pid 83377
+backend=worker original=83366 active=83376 replacement=83377 run=cf65de16-7310-4cb4-a37e-62c755ba2d9f call=["cf65de16-7310-4cb4-a37e-62c755ba2d9f",1,1,"proposal-7"]
+worker 83377 killed and joined (signal: 9 (SIGKILL))
+worker pid 83378
+reconnected after 5, durable cursor=10 status=paused revision=8
+worker 83378 killed and joined (signal: 9 (SIGKILL))
+test unknown_outcome_requires_reconciliation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.04s
+

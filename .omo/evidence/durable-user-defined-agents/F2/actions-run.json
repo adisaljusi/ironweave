@@ -1,0 +1,349 @@
+{
+  "attempt": 1,
+  "conclusion": "success",
+  "createdAt": "2026-11-28T13:07:01Z",
+  "event": "push",
+  "headSha": "b1dd1fda6e727abb4fdfd017c790afef7d82937f",
+  "jobs": [
+    {
+      "completedAt": "2026-11-28T13:14:10Z",
+      "conclusion": "success",
+      "databaseId": 140988150967,
+      "name": "workspace (stable)",
+      "startedAt": "2026-11-28T13:07:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T13:07:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T13:07:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:07:05Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-28T13:07:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:07:14Z",
+          "conclusion": "success",
+          "name": "Install toolchain",
+          "number": 3,
+          "startedAt": "2026-11-28T13:07:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:07:55Z",
+          "conclusion": "success",
+          "name": "Check formatting and lints",
+          "number": 4,
+          "startedAt": "2026-11-28T13:07:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:08:04Z",
+          "conclusion": "success",
+          "name": "Start disposable PostgreSQL",
+          "number": 5,
+          "startedAt": "2026-11-28T13:07:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:10:25Z",
+          "conclusion": "success",
+          "name": "Build and test defaults and combined features",
+          "number": 6,
+          "startedAt": "2026-11-28T13:08:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:12:39Z",
+          "conclusion": "success",
+          "name": "Check each minimal package and advertised feature",
+          "number": 7,
+          "startedAt": "2026-11-28T13:10:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:12:39Z",
+          "conclusion": "success",
+          "name": "Check minimal SDK dependency boundary",
+          "number": 8,
+          "startedAt": "2026-11-28T13:12:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:13:45Z",
+          "conclusion": "success",
+          "name": "Verify all 42 named qualification cases execute",
+          "number": 9,
+          "startedAt": "2026-11-28T13:12:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:14:04Z",
+          "conclusion": "success",
+          "name": "Verify durable agent cases and both recovery backends",
+          "number": 10,
+          "startedAt": "2026-11-28T13:13:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:14:06Z",
+          "conclusion": "success",
+          "name": "Stop disposable PostgreSQL",
+          "number": 11,
+          "startedAt": "2026-11-28T13:14:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:14:08Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 12,
+          "startedAt": "2026-11-28T13:14:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:14:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 24,
+          "startedAt": "2026-11-28T13:14:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:14:08Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "startedAt": "2026-11-28T13:14:08Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/adisaljusi/ironweave/actions/runs/46147992851/job/140988150967"
+    },
+    {
+      "completedAt": "2026-11-28T13:09:26Z",
+      "conclusion": "success",
+      "databaseId": 140988151248,
+      "name": "browser",
+      "startedAt": "2026-11-28T13:07:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T13:07:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T13:07:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:07:06Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-28T13:07:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:08:31Z",
+          "conclusion": "success",
+          "name": "Prepare Studio and service binaries",
+          "number": 3,
+          "startedAt": "2026-11-28T13:07:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:08:50Z",
+          "conclusion": "success",
+          "name": "Start disposable PostgreSQL",
+          "number": 4,
+          "startedAt": "2026-11-28T13:08:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:09:12Z",
+          "conclusion": "success",
+          "name": "Operate Studio in Chromium",
+          "number": 5,
+          "startedAt": "2026-11-28T13:08:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:09:22Z",
+          "conclusion": "success",
+          "name": "Submit by SDK, inspect in Studio, approve by CLI",
+          "number": 6,
+          "startedAt": "2026-11-28T13:09:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:09:23Z",
+          "conclusion": "success",
+          "name": "Stop disposable PostgreSQL",
+          "number": 7,
+          "startedAt": "2026-11-28T13:09:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:09:24Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 8,
+          "startedAt": "2026-11-28T13:09:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:09:25Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 16,
+          "startedAt": "2026-11-28T13:09:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:09:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-28T13:09:25Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/adisaljusi/ironweave/actions/runs/46147992851/job/140988151248"
+    },
+    {
+      "completedAt": "2026-11-28T13:17:07Z",
+      "conclusion": "success",
+      "databaseId": 140988151279,
+      "name": "workspace (1.85.0)",
+      "startedAt": "2026-11-28T13:07:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T13:07:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T13:07:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:07:05Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-28T13:07:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:07:12Z",
+          "conclusion": "success",
+          "name": "Install toolchain",
+          "number": 3,
+          "startedAt": "2026-11-28T13:07:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:08:04Z",
+          "conclusion": "success",
+          "name": "Check formatting and lints",
+          "number": 4,
+          "startedAt": "2026-11-28T13:07:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:08:12Z",
+          "conclusion": "success",
+          "name": "Start disposable PostgreSQL",
+          "number": 5,
+          "startedAt": "2026-11-28T13:08:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:11:50Z",
+          "conclusion": "success",
+          "name": "Build and test defaults and combined features",
+          "number": 6,
+          "startedAt": "2026-11-28T13:08:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:14:59Z",
+          "conclusion": "success",
+          "name": "Check each minimal package and advertised feature",
+          "number": 7,
+          "startedAt": "2026-11-28T13:11:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:14:59Z",
+          "conclusion": "success",
+          "name": "Check minimal SDK dependency boundary",
+          "number": 8,
+          "startedAt": "2026-11-28T13:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:16:38Z",
+          "conclusion": "success",
+          "name": "Verify all 42 named qualification cases execute",
+          "number": 9,
+          "startedAt": "2026-11-28T13:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:17:04Z",
+          "conclusion": "success",
+          "name": "Verify durable agent cases and both recovery backends",
+          "number": 10,
+          "startedAt": "2026-11-28T13:16:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:17:05Z",
+          "conclusion": "success",
+          "name": "Stop disposable PostgreSQL",
+          "number": 11,
+          "startedAt": "2026-11-28T13:17:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:17:06Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 12,
+          "startedAt": "2026-11-28T13:17:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:17:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 24,
+          "startedAt": "2026-11-28T13:17:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T13:17:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "startedAt": "2026-11-28T13:17:06Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/adisaljusi/ironweave/actions/runs/46147992851/job/140988151279"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-11-28T13:17:08Z",
+  "url": "https://github.com/adisaljusi/ironweave/actions/runs/46147992851"
+}

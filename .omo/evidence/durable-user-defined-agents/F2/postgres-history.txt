@@ -1,0 +1,54 @@
+source revision 4b8a106de5d18df79b5ebf62d55471863d058df3 invocation cargo run --offline --manifest-path /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/iw-history-xh84414g/before/Cargo.toml --features before -- seed
+   Compiling ironweave-runtime v0.1.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/iw-history-xh84414g/old/crates/ironweave-runtime)
+   Compiling ironweave-core v0.1.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/iw-history-xh84414g/old/crates/ironweave-core)
+   Compiling sqlx-core v0.8.6
+   Compiling sqlx-postgres v0.8.6
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-postgres v0.1.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/iw-history-xh84414g/old/crates/ironweave-postgres)
+   Compiling ironweave-history-before v0.0.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/iw-history-xh84414g/before)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.21s
+     Running `target/debug/ironweave-history-before seed`
+schema=iw_f2_5a89ac439e7e4155b5908f011c23474f mode=seed actual_migrations=[1]
+old record=pending checkpoint_revision=2 status=Paused
+old record=unknown checkpoint_revision=2 status=Paused
+old record=complete checkpoint_revision=2 status=Completed
+historical snapshot payload digest in PostgreSQL=3662e654a3e5586309b357f6fe5e73d8
+source revision b1dd1fda6e727abb4fdfd017c790afef7d82937f invocation cargo run --offline --manifest-path /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/iw-history-xh84414g/after/Cargo.toml -- verify
+   Compiling form_urlencoded v1.2.3
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling sqlx-core v0.8.6
+   Compiling tower-http v0.6.11
+   Compiling reqwest v0.12.28
+   Compiling sqlx-postgres v0.8.6
+   Compiling ironweave-client v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-client)
+   Compiling sqlx-macros-core v0.8.6
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+   Compiling ironweave-history-after v0.0.0 (/var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/iw-history-xh84414g/after)
+warning: unused import: `time::Duration`
+ --> src/main.rs:5:49
+  |
+5 | use std::{env, error::Error, fs, path::PathBuf, time::Duration};
+  |                                                 ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ironweave-history-after` (bin "ironweave-history-after") generated 1 warning (run `cargo fix --bin "ironweave-history-after" -p ironweave-history-after` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.14s
+     Running `target/debug/ironweave-history-after verify`
+schema=iw_f2_5a89ac439e7e4155b5908f011c23474f mode=verify actual_migrations=[1, 2, 3]
+all six old checkpoint payloads unchanged; digest=3662e654a3e5586309b357f6fe5e73d8; live table persistence=u
+old wire reply decoded for pending; outcome=Paused; pause_reason=Some("awaiting_approval"); revision=2
+old wire reply decoded for unknown; outcome=Paused; pause_reason=Some("reconciliation"); revision=2
+old wire reply decoded for complete; outcome=Completed; pause_reason=None; revision=2
+approved original numeric-version review at displayed revision, retained uncertain operation key, recovered original receipt
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running `target/debug/ironweave-history-before drop`
+Dropped isolated test schema iw_f2_5a89ac439e7e4155b5908f011c23474f
