@@ -1,15 +1,16 @@
 ---
 slug: durable-user-defined-agents
-status: partial-review
+status: review-approved
 intent: clear
 review_required: true
-pending-action: await explicit authorization for the independent Codex CLI review
+pending-action: await a separate implementation request
 plan_path: .omo/plans/durable-user-defined-agents.md
 plan_sha256: 7b1cfb971bb68fc110a7e44838405a8a5357ad9dfc8fa702b144d4a6892da3af
 review_round_id: r1-LYduslZl
 review:
   momus: {status: approved, session: /root/momus_r1, result: OKAY, workspace_root: /Users/adis.aljusi/repos/personal/ironweave, runtime_home: null, launch_id: native-r1-LYduslZl}
-  independent: {status: blocked-before-launch, session: null, result: approval-review-rejected, workspace_root: /private/tmp/iw-plan-review.LYduslZl/workspace, runtime_home: /private/tmp/iw-plan-review.LYduslZl/runtime, launch_id: cli-r1-LYduslZl}
+  prior_cli: {status: blocked-before-launch, session: null, result: approval-review-rejected, workspace_root: /private/tmp/iw-plan-review.LYduslZl/workspace, runtime_home: /private/tmp/iw-plan-review.LYduslZl/runtime, launch_id: cli-r1-LYduslZl}
+  independent: {status: approved, result: OKAY-with-notes, session: /root/independent_plan_review, mode: in-chat-subagent, workspace_root: /Users/adis.aljusi/repos/personal/ironweave, runtime_home: null, launch_id: subagent-r1-independent}
 approach: Compile one host-registered Rust agent definition for the shared executor, bind each run to its definition version, and use checkpointed proposals and effect receipts to resume it.
 ---
 
@@ -92,4 +93,13 @@ The user replied “yes” to the planning brief at commit `7ce29d1`. The source
 
 Round 1 targeted the complete plan at commit `24a31d4` and the SHA-256 in the header. Native Momus returned **OKAY** with no blocking findings or notes. Its response echoed the target, hash, workspace, runtime, round and launch identity. The coordinator rechecked the plan digest using descriptor-relative reads after receiving the verdict.
 
-Automatic approval review rejected the independent `codex exec --ephemeral --skip-git-repo-check -s read-only -m gpt-5.6-sol` invocation with xhigh reasoning before launch. It requires explicit authorization to use the existing private Codex authentication and send planning material to the Codex model service for review. No CLI session or verdict was produced. The dual review is pending. No edits to the plan resulted from the native review.
+Automatic approval review rejected the independent `codex exec --ephemeral --skip-git-repo-check -s read-only -m gpt-5.6-sol` invocation with xhigh reasoning before launch. It requires explicit authorization to use the existing private Codex authentication and send planning material to the Codex model service for review. No CLI session or verdict was produced. The user then selected an independent subagent in this chat to complete the second review.
+
+The independent subagent reviewed the same plan digest with fresh context and returned **OKAY with notes**. It checked both crash gates against the effect driver, review identity against checkpoint CAS, and live output against the client's consecutive durable cursor contract. Both reviewers approved in round 1. There are no blockers or plan revisions.
+
+Two implementation notes apply to the worker acceptance fixture.
+
+- Establish live subscription readiness before the scripted model emits its first fragment. Holding only model completion leaves a race in which a subscriber can miss the fragment. Starting the worker after the client attaches is one deterministic sequence.
+- A parked approval has already released its active lease. Restart the worker and submit the decision to requeue that run. Force lease expiry only when the old worker died with an active lease at a crash gate.
+
+The coordinator verified the final plan digest against both reviews. Implementation awaits a separate request.
