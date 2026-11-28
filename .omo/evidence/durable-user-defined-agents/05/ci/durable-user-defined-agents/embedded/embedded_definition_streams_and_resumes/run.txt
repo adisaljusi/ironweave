@@ -1,0 +1,14 @@
+RESERVATION_HOST=embedded cargo test --locked -p reservation-agent --test acceptance -- --exact embedded_definition_streams_and_resumes --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.57s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+start host pid 82478
+viewer received "Checking stock." with model turn uncommitted
+child 82478 killed and joined (signal: 9 (SIGKILL))
+inspect host pid 82479
+replacement reopened revision 3 graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, next ["tools"], proposal proposal-7; 1 provider request, 0 receiver attempts
+test embedded_definition_streams_and_resumes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.32s
+

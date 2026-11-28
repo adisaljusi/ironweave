@@ -1,0 +1,40 @@
+RESERVATION_HOST=embedded cargo test --locked -p reservation-agent --test acceptance -- --exact recorded_receipt_is_reused --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=embedded
+backend=embedded sqlite checkpoint.db, independent receiver.db
+review host pid 82551
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 82551 killed and joined (signal: 9 (SIGKILL))
+reopen-review host pid 82560
+reopened identical review revision 4, receiver Ledger { attempts: [], reservations: [] }
+before kill revision 7 effect Receipt { intent: Intent { operation_key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: true }, result: Object {"output": String("9d83b71e6a71b25f61c00e99b6842769"), "updates": Object {"reserved_quantity": Number(2)}} }; receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "9d83b71e6a71b25f61c00e99b6842769" }] }
+child 82560 killed and joined (signal: 9 (SIGKILL))
+recover host pid 82561
+replacement pid 82561 loaded run reservation-1 revision 7
+recovery outcome Completed(AgentOutcome { messages: [Message { role: User, content: [Text("Reserve two units of SKU-7")] }, Message { role: Assistant, content: [Text("Checking stock."), ToolCall { call_id: "proposal-7", name: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")} }] }, Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "9d83b71e6a71b25f61c00e99b6842769" }] }, Message { role: Assistant, content: [Text("Reserved stock: 9d83b71e6a71b25f61c00e99b6842769")] }], updates: {"reserved_quantity": Number(2)}, model_calls: 2 })
+completed run reservation-1 call ["reservation-1",1,1,"proposal-7"] at revision 10, original opaque receipt 9d83b71e6a71b25f61c00e99b6842769, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "9d83b71e6a71b25f61c00e99b6842769" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "9d83b71e6a71b25f61c00e99b6842769" }] }, logical tool charges 1
+one tool message and one reservation update first became visible together at revision 8
+backend=embedded sqlite checkpoint.db, independent receiver.db
+review host pid 82562
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 82562 killed and joined (signal: 9 (SIGKILL))
+reopen-review host pid 82563
+reopened identical review revision 4, receiver Ledger { attempts: [], reservations: [] }
+before kill revision 7 effect Receipt { intent: Intent { operation_key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: true }, result: Object {"output": String("f12f71730a23b4a21bb365876fcb3199"), "updates": Object {"reserved_quantity": Number(2)}} }; receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "f12f71730a23b4a21bb365876fcb3199" }] }
+child 82563 killed and joined (signal: 9 (SIGKILL))
+recover-failed host pid 82564
+replacement pid 82564 loaded run reservation-1 revision 7
+recovery outcome Failed("tool permission denied: reserve_stock")
+recover-failed host pid 82565
+replacement pid 82565 loaded run reservation-1 revision 9
+recovery outcome Failed("tool permission denied: reserve_stock")
+second sibling denied on replacement, original receipt and one middleware invocation preserved across another reopen
+test recorded_receipt_is_reused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.56s
+

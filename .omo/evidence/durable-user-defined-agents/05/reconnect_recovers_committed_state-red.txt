@@ -1,0 +1,23 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact reconnect_recovers_committed_state --nocapture
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.80s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 79891
+backend=worker run=088b9aec-21a1-420e-9ba5-0b4c700b6e52 durable subscription detached after queued cursor=1
+worker pid 79894
+client pid 79874 received output readiness epoch 1, then live frame Text { run: "088b9aec-21a1-420e-9ba5-0b4c700b6e52", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=79894 run=088b9aec-21a1-420e-9ba5-0b4c700b6e52 revision=4 call=["088b9aec-21a1-420e-9ba5-0b4c700b6e52",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+worker 79894 killed and joined (signal: 9 (SIGKILL))
+Error: "expired cursor 1 must replace the local checkpoint, got Event(Event { cursor: 2, revision: 2, payload: Object {\"kind\": String(\"checkpoint\")} })"
+test reconnect_recovers_committed_state ... FAILED
+
+failures:
+
+failures:
+    reconnect_recovers_committed_state
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.07s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

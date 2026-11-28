@@ -62,6 +62,8 @@ jobs:
           fi
       - name: Verify all 42 named qualification cases execute
         run: bash qa/ci/named-cases.sh
+      - name: Verify durable agent cases and both recovery backends
+        run: bash qa/ci/durable-agent-cases.sh
       - name: Stop disposable PostgreSQL
         if: always()
         run: docker compose --profile test down

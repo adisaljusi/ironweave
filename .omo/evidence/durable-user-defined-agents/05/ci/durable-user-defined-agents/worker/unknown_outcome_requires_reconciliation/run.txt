@@ -1,0 +1,28 @@
+RESERVATION_HOST=worker cargo test --locked -p reservation-agent --test acceptance -- --exact unknown_outcome_requires_reconciliation --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=worker
+serve pid 82700
+backend=worker run=cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d durable subscription detached after queued cursor=1
+worker pid 82707
+client pid 82699 received output readiness epoch 1, then live frame Text { run: "cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=82707 run=cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d revision=4 call=["cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+reconnected after 1, durable cursor=5 status=paused revision=4
+worker 82707 killed and joined (signal: 9 (SIGKILL))
+worker pid 82712
+replacement=82712 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+before kill revision 6 effect Dispatched(Intent { operation_key: "[\"warehouse\",\"stock\",\"cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d\",\"[\\\"cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: false }); receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d\",\"[\\\"cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d\",\"[\\\"cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "58576222354f0fcafed17ece82305519" }] }
+worker 82712 killed and joined (signal: 9 (SIGKILL))
+expired joined active worker 82712 lease epoch=3 revision=6 run=cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d
+worker pid 82713
+backend=worker original=82707 active=82712 replacement=82713 run=cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d call=["cca0c0f1-9b3b-4f69-92e0-2a4545c9f81d",1,1,"proposal-7"]
+worker 82713 killed and joined (signal: 9 (SIGKILL))
+worker pid 82714
+reconnected after 5, durable cursor=10 status=paused revision=8
+worker 82714 killed and joined (signal: 9 (SIGKILL))
+test unknown_outcome_requires_reconciliation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.07s
+

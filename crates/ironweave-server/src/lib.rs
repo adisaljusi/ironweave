@@ -1,6 +1,7 @@
 //! Authenticated HTTP serving and independent PostgreSQL graph workers.
 mod api;
 mod events;
+mod output;
 pub mod registry;
 pub mod studio;
 pub mod worker;
@@ -108,6 +109,7 @@ fn shared_router(service: SharedService, extensions: Router<SharedService>) -> R
         .route("/runs/{run}/checkpoint", get(api::checkpoint))
         .route("/runs/{run}/snapshot", get(events::snapshot))
         .route("/runs/{run}/events", get(events::events))
+        .route("/runs/{run}/output", get(output::output))
         .route("/runs/{run}/trace", get(api::trace))
         .route("/runs/{run}/graph", get(api::graph))
         .route("/runs/{run}/cancel", post(api::cancel))

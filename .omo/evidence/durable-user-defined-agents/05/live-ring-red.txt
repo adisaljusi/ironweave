@@ -1,0 +1,23 @@
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.44s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-ca873663fda193b2)
+
+running 2 tests
+test live_ring::unavailable_live_ring_leaves_durable_claim_finish_and_cursor_intact ... FAILED
+test live_ring::live_ring_overflow_reports_gap_and_revocation_fences_writer ... ok
+
+failures:
+
+---- live_ring::unavailable_live_ring_leaves_durable_claim_finish_and_cursor_intact stdout ----
+
+thread 'live_ring::unavailable_live_ring_leaves_durable_claim_finish_and_cursor_intact' (98680497) panicked at crates/ironweave-postgres/tests/leased_runs/live_ring.rs:45:65:
+called `Result::unwrap()` on an `Err` value: Storage(Database(PgDatabaseError { severity: Error, code: "42P01", message: "relation \"iw_live_frames\" does not exist", detail: None, hint: None, position: Some(Original(13)), where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("parse_relation.c"), line: Some(1449), routine: Some("parserOpenTable") }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    live_ring::unavailable_live_ring_leaves_durable_claim_finish_and_cursor_intact
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.19s
+
+error: test failed, to rerun pass `-p ironweave-postgres --test leased_runs`

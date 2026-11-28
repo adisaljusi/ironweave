@@ -11,7 +11,7 @@ pub fn input() -> Value {
     json!({"messages":[Message::user("Reserve two units of SKU-7")]})
 }
 
-pub async fn pending(host: &mut RemoteHost) -> Result<(String, Checkpoint, u64, u32)> {
+pub async fn begin(host: &mut RemoteHost) -> Result<(String, u64, u32)> {
     fs::write(host.dir.join("hold-fragment"), [])?;
     host.client.create_thread(Some("stock")).await?;
     let submit = host
@@ -28,20 +28,24 @@ pub async fn pending(host: &mut RemoteHost) -> Result<(String, Checkpoint, u64, 
         host.checkpoint(&id).await?.graph,
         *definition(&host.dir, VERSION, SCHEMA).graph_version()
     );
-    let client = host.client.clone();
-    let ready = client.watch(&id, 0);
-    pin_mut!(ready);
-    let first = tokio::time::timeout(Duration::from_secs(5), ready.next())
-        .await?
-        .ok_or("no queued event")??;
-    assert!(matches!(&first,Update::Event(e) if e.payload["kind"]=="queued"));
-    let cursor = first.cursor();
-    println!(
-        "backend=worker run={id} queued cursor={cursor}; connected before first provider fragment"
-    );
+    let cursor = {
+        let ready = host.client.watch(&id, 0);
+        pin_mut!(ready);
+        let first = tokio::time::timeout(Duration::from_secs(5), ready.next())
+            .await?
+            .ok_or("no queued event")??;
+        assert!(matches!(&first,Update::Event(e) if e.payload["kind"]=="queued"));
+        first.cursor()
+    };
+    println!("backend=worker run={id} durable subscription detached after queued cursor={cursor}");
     let pid = host.start_worker(VERSION)?;
     host.gate("model.jsonl").await?;
-    fs::write(host.dir.join("release-fragment"), [])?;
+    Ok((id, cursor, pid))
+}
+
+pub async fn pending(host: &mut RemoteHost) -> Result<(String, Checkpoint, u64, u32)> {
+    let (id, cursor, pid) = begin(host).await?;
+    super::output::observe_first(host, &id).await?;
     fs::write(host.dir.join("complete-model"), [])?;
     let cp = host.until(&id, RunStatus::Paused).await?;
     let review = cp.interrupt.as_ref().ok_or("missing reservation review")?;
@@ -55,7 +59,7 @@ pub async fn pending(host: &mut RemoteHost) -> Result<(String, Checkpoint, u64, 
         "parked worker={pid} run={id} revision={} call={} ledger={ledger:?}",
         cp.revision, review.call.id
     );
-    Ok((id.clone(), cp, cursor, pid))
+    Ok((id, cp, cursor, pid))
 }
 
 pub async fn approve_after_restart(

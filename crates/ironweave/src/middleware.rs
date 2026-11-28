@@ -98,9 +98,9 @@ impl<'a> ModelNext<'a> {
             if let Some((layer, rest)) = self.rest.split_first() {
                 return layer.wrap_model(ctx, call, Self { rest, ..self }).await;
             }
-            ctx.reserve_model().await?;
+            let attempt = ctx.reserve_model().await?;
             ctx.apply_selection(&mut call.request);
-            Ok(invoke_once(self.node, &call).await?)
+            Ok(invoke_once(self.node, &call, attempt).await?)
         })
     }
 }

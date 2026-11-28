@@ -1,0 +1,26 @@
+RESERVATION_HOST=embedded cargo test --locked -p reservation-agent --test acceptance -- --exact stale_approval_cannot_dispatch --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+review host pid 82538
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 82538 killed and joined (signal: 9 (SIGKILL))
+stale revision and substituted logical call rejected; original review and zero receiver attempts preserved
+replacement retained zero tool allowance from approval; receiver Ledger { attempts: [], reservations: [] }
+invalid sibling failed before review or any receiver attempt
+review host pid 82539
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 82539 killed and joined (signal: 9 (SIGKILL))
+revoked grant denied review and post-approval dispatch; receiver Ledger { attempts: [], reservations: [] }
+review host pid 82540
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 82540 killed and joined (signal: 9 (SIGKILL))
+reused provider call ID proposal-7 required a fresh review and original decision remained consumed; ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",4,0,\\\"proposal-7\\\"]\",12]", sku: "SKU-7", quantity: 1 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "7dfb71d87c1589732125ef38fef4f917" }, Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",4,0,\\\"proposal-7\\\"]\",12]", sku: "SKU-7", quantity: 1 }, receipt: "4eaafb3ff34c7ae6aba72c9872536a8d" }] }
+test stale_approval_cannot_dispatch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.51s
+

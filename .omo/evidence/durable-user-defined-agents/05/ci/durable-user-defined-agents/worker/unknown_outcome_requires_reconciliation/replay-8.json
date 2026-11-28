@@ -1,0 +1,44 @@
+[
+  {
+    "cursor": 6,
+    "payload": {
+      "kind": "control"
+    },
+    "revision": 5,
+    "type": "event"
+  },
+  {
+    "cursor": 7,
+    "payload": {
+      "kind": "checkpoint"
+    },
+    "revision": 6,
+    "type": "event"
+  },
+  {
+    "cursor": 8,
+    "payload": {
+      "kind": "checkpoint"
+    },
+    "revision": 7,
+    "type": "event"
+  },
+  {
+    "cursor": 9,
+    "payload": {
+      "kind": "checkpoint"
+    },
+    "revision": 8,
+    "type": "event"
+  },
+  {
+    "cursor": 10,
+    "payload": {
+      "error": null,
+      "kind": "paused",
+      "pause_reason": "reconciliation"
+    },
+    "revision": 8,
+    "type": "event"
+  }
+]

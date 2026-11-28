@@ -263,12 +263,17 @@ impl PgStore {
     }
     pub async fn claim(&self, worker: &str, duration: Duration) -> StoreResult<Option<Lease>> {
         let millis = lease_ms(duration)?;
+        let mut tx = self.pool.begin().await.map_err(storage)?;
         let row:Option<RunRecord>=sqlx::query_as("WITH candidate AS (
           SELECT tenant,run FROM iw_runs WHERE status='queued' OR (status='running' AND expires<=clock_timestamp())
           ORDER BY queued_at,tenant,run FOR UPDATE SKIP LOCKED LIMIT 1)
           UPDATE iw_runs r SET status='running', worker=$1,epoch=epoch+1,expires=clock_timestamp()+$2::bigint*interval '1 millisecond'
           FROM candidate c WHERE (r.tenant,r.run)=(c.tenant,c.run) RETURNING r.*")
-            .bind(worker).bind(millis).fetch_optional(&self.pool).await.map_err(storage)?;
+            .bind(worker).bind(millis).fetch_optional(&mut *tx).await.map_err(storage)?;
+        if let Some(row) = &row {
+            crate::live::clear(&mut tx, &row.tenant, &row.run).await?;
+        }
+        tx.commit().await.map_err(storage)?;
         Ok(row.map(|r| Lease::new(self.clone(), r, worker)))
     }
 }

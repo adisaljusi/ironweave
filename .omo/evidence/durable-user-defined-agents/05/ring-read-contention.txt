@@ -1,0 +1,10 @@
+cargo test --locked -p ironweave-postgres --test leased_runs -- --exact live_ring::blocked_output_subscribers_release_durable_pool --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-ca873663fda193b2)
+
+running 1 test
+eight contended head/poll reads timed out while the ring remained locked; durable cursor read succeeded through the four-connection pool
+test live_ring::blocked_output_subscribers_release_durable_pool ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.47s
+

@@ -167,7 +167,7 @@ Work in the existing checkout on `master`. One agent stages and pushes. Run 01, 
 
   Commit: `feat(server): host versioned Rust agent definitions on leased workers`.
 
-- [ ] 5. Stream live worker text and recover committed progress
+- [x] 5. Stream live worker text and recover committed progress
 
   [Ticket 05](../../.scratch/durable-user-defined-agents/issues/05-stream-and-reconnect.md) · Wave 4 · Blocked by 04 · GAP-4
 

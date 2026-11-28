@@ -50,7 +50,7 @@ fn capture(label: &str, cp: &Checkpoint, ledger: &Ledger) -> Result<()> {
     Ok(())
 }
 
-async fn replay(
+pub async fn replay(
     host: &RemoteHost,
     id: &str,
     after: u64,
@@ -65,7 +65,11 @@ async fn replay(
         let update = tokio::time::timeout(Duration::from_secs(8), stream.next())
             .await?
             .ok_or("stream ended before checkpoint")??;
-        assert!(update.cursor() > cursor);
+        assert_eq!(
+            update.cursor(),
+            cursor + 1,
+            "retained durable journal must have consecutive cursors"
+        );
         cursor = update.cursor();
         entries.push(serde_json::to_value(&update)?);
         let matched = match update {
@@ -75,7 +79,9 @@ async fn replay(
                 assert_eq!(&record.run, id);
                 e.payload["kind"] == status && &record == cp
             }
-            Update::Snapshot(s) => s.checkpoint == serde_json::to_value(cp)?,
+            Update::Snapshot(_) => {
+                return Err("unexpected snapshot during retained-cursor replay".into());
+            }
         };
         if matched {
             break;
@@ -160,6 +166,13 @@ async fn run(cut: Cut) -> Result<()> {
         replay(&host, &id, cursor, &end, "paused").await?;
     } else {
         completed(dir, &end, review, &ledger)?;
+        let mut history = Vec::new();
+        for revision in 1..=end.revision {
+            history.push(serde_json::from_value(
+                host.client.checkpoint(&id, revision).await?,
+            )?);
+        }
+        super::review::one_result_commit(&history)?;
         replay(&host, &id, cursor, &end, "completed").await?;
     }
     evidence("model.jsonl", &fs::read_to_string(dir.join("model.jsonl"))?)?;

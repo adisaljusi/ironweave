@@ -104,7 +104,7 @@ impl PolicyContext {
     pub fn model_calls(&self) -> u64 {
         self.allowance.lock().expect("run allowance").model_calls
     }
-    pub(crate) async fn reserve_model(&self) -> Result<(), AgentError> {
+    pub(crate) async fn reserve_model(&self) -> Result<u64, AgentError> {
         if let Some(reserve) = &self.reserve {
             let saved = reserve(
                 self.step.load(Ordering::Relaxed),
@@ -113,14 +113,15 @@ impl PolicyContext {
             )
             .await?;
             self.merge(&saved);
+            Ok(saved.model_calls)
         } else {
             let mut a = self.allowance.lock().expect("run allowance");
             if a.model_calls >= a.model_budget {
                 return Err(AgentError::ModelCallBudget);
             }
             a.model_calls += 1;
+            Ok(a.model_calls)
         }
-        Ok(())
     }
     pub async fn decide(
         &self,

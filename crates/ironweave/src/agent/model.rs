@@ -80,6 +80,7 @@ pub(super) async fn step(
 pub(crate) async fn invoke_once(
     node: &NodeContext<Value>,
     call: &ModelCall,
+    attempt: u64,
 ) -> Result<ModelResponse, ModelError> {
     let mut timer = node
         .diagnostics
@@ -87,7 +88,7 @@ pub(crate) async fn invoke_once(
             model: call.request.model.as_str().into(),
             usage: None,
         });
-    let result = provider_response(node, call).await;
+    let result = provider_response(node, call, attempt).await;
     if let Ok(response) = &result {
         timer.model_response(
             response.model.as_str(),
@@ -104,12 +105,13 @@ pub(crate) async fn invoke_once(
 async fn provider_response(
     node: &NodeContext<Value>,
     call: &ModelCall,
+    attempt: u64,
 ) -> Result<ModelResponse, ModelError> {
     let model = call.adapter.as_ref();
     let request = &call.request;
     let mut fragments = BTreeMap::new();
     let response = if model.capabilities(&request.model)?.streaming {
-        finish_stream(model, request, &node.progress, &mut fragments).await?
+        finish_stream(model, request, &node.progress, attempt, &mut fragments).await?
     } else {
         invoke(model, request).await?
     };
@@ -138,6 +140,7 @@ async fn finish_stream(
     model: &dyn ModelAdapter,
     request: &ModelRequest,
     progress: &Progress,
+    attempt: u64,
     fragments: &mut BTreeMap<String, String>,
 ) -> Result<ModelResponse, ModelError> {
     let mut stream = ironweave_core::stream(model, request)?;
@@ -154,7 +157,7 @@ async fn finish_stream(
                 content_index,
                 delta,
             } => {
-                json!({"kind":"text_delta","output_index":output_index,"content_index":content_index,"delta":delta})
+                json!({"kind":"text_delta","attempt":attempt,"output_index":output_index,"content_index":content_index,"delta":delta})
             }
             ModelEvent::RefusalDelta {
                 output_index,

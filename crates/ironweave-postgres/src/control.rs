@@ -26,6 +26,7 @@ impl PgStore {
         if changed.rows_affected() != 1 {
             return Err(RecoveryError::Conflict);
         }
+        crate::live::clear(&mut tx, &seen.tenant, &seen.run).await?;
         queue::event(
             &mut tx,
             &seen.tenant,
@@ -71,6 +72,7 @@ impl PgStore {
             return Err(RecoveryError::Conflict);
         }
         checkpoint::append(&mut tx, &key, revision, &next).await?;
+        crate::live::clear(&mut tx, &seen.tenant, &seen.run).await?;
         queue::event(
             &mut tx,
             &key.tenant,

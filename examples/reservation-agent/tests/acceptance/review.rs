@@ -144,10 +144,18 @@ pub async fn survives_restart() -> Result<()> {
 }
 
 pub async fn result_commit(store: &SqliteCheckpoints, revision: u64) -> Result<()> {
+    let mut history = Vec::new();
+    for at in 1..=revision {
+        history.push(store.load_revision(&thread(), at).await?);
+    }
+    one_result_commit(&history)
+}
+
+pub fn one_result_commit(history: &[Checkpoint]) -> Result<()> {
     let mut published = Vec::new();
     let mut previous_count = 0;
-    for revision in 1..=revision {
-        let cp = store.load_revision(&thread(), revision).await?;
+    for cp in history {
+        let revision = cp.revision;
         let messages: Vec<Message> = serde_json::from_value(cp.state["messages"].clone())?;
         let results = messages.iter().filter(|m| m.role == Role::Tool).count();
         if results != previous_count {

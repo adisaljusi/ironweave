@@ -1,0 +1,19 @@
+Ledger {
+    attempts: [
+        Delivery {
+            key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]",
+            sku: "SKU-7",
+            quantity: 2,
+        },
+    ],
+    reservations: [
+        Reservation {
+            delivery: Delivery {
+                key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]",
+                sku: "SKU-7",
+                quantity: 2,
+            },
+            receipt: "98444160a1b606acb056ace9040456df",
+        },
+    ],
+}

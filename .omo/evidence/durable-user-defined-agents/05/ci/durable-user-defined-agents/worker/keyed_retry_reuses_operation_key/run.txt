@@ -1,0 +1,28 @@
+RESERVATION_HOST=worker cargo test --locked -p reservation-agent --test acceptance -- --exact keyed_retry_reuses_operation_key --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+backend=worker
+serve pid 82673
+backend=worker run=aa722e53-9463-4d91-8a51-a6dfbab77971 durable subscription detached after queued cursor=1
+worker pid 82681
+client pid 82672 received output readiness epoch 1, then live frame Text { run: "aa722e53-9463-4d91-8a51-a6dfbab77971", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=82681 run=aa722e53-9463-4d91-8a51-a6dfbab77971 revision=4 call=["aa722e53-9463-4d91-8a51-a6dfbab77971",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+reconnected after 1, durable cursor=5 status=paused revision=4
+worker 82681 killed and joined (signal: 9 (SIGKILL))
+worker pid 82686
+replacement=82686 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+before kill revision 6 effect Dispatched(Intent { operation_key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]", call: ProposedCall { id: "[\"aa722e53-9463-4d91-8a51-a6dfbab77971\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None }, keyed: true }); receiver Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "98444160a1b606acb056ace9040456df" }] }
+worker 82686 killed and joined (signal: 9 (SIGKILL))
+expired joined active worker 82686 lease epoch=3 revision=6 run=aa722e53-9463-4d91-8a51-a6dfbab77971
+worker pid 82687
+backend=worker original=82681 active=82686 replacement=82687 run=aa722e53-9463-4d91-8a51-a6dfbab77971 call=["aa722e53-9463-4d91-8a51-a6dfbab77971",1,1,"proposal-7"]
+completed run aa722e53-9463-4d91-8a51-a6dfbab77971 call ["aa722e53-9463-4d91-8a51-a6dfbab77971",1,1,"proposal-7"] at revision 10, original opaque receipt 98444160a1b606acb056ace9040456df, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "98444160a1b606acb056ace9040456df" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, Delivery { key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"aa722e53-9463-4d91-8a51-a6dfbab77971\",\"[\\\"aa722e53-9463-4d91-8a51-a6dfbab77971\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "98444160a1b606acb056ace9040456df" }] }, logical tool charges 1
+one tool message and one reservation update first became visible together at revision 8
+reconnected after 5, durable cursor=12 status=completed revision=10
+worker 82687 killed and joined (signal: 9 (SIGKILL))
+test keyed_retry_reuses_operation_key ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.10s
+

@@ -1,0 +1,17 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact live_text_precedes_completion --nocapture
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.56s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 81593
+backend=worker run=7adb169a-480e-41cd-9383-3bac96a34cc1 durable subscription detached after queued cursor=1
+worker pid 81594
+client pid 81592 received output readiness epoch 1, then live frame Text { run: "7adb169a-480e-41cd-9383-3bac96a34cc1", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+foreign tenant denied; second run 8f6923b7-e61b-4866-8448-2a2ff943122b observed no text through cancellation
+worker 81594 parked at review revision 4 after viewer detached and second viewer stopped polling; authenticated raw frame {"attempt":1,"content_index":0,"delta":"Checking stock.","epoch":1,"kind":"text","output_index":0,"run":"7adb169a-480e-41cd-9383-3bac96a34cc1"}, no SSE id
+worker 81594 killed and joined (signal: 9 (SIGKILL))
+test live_text_precedes_completion ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.02s
+

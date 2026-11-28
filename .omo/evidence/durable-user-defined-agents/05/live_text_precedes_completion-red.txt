@@ -1,0 +1,22 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact live_text_precedes_completion --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 77614
+
+thread 'live_text_precedes_completion' (98666762) panicked at examples/reservation-agent/tests/acceptance/output.rs:13:5:
+assertion `left == right` failed: live subscriber must attach before the worker releases its first fragment
+  left: 404
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test live_text_precedes_completion ... FAILED
+
+failures:
+
+failures:
+    live_text_precedes_completion
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.51s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

@@ -1,4 +1,6 @@
 //! Asynchronous client for the v1 Agent Server protocol.
+mod output;
+pub use output::LiveOutput;
 mod watch;
 pub use watch::{Event, Snapshot, Update};
 

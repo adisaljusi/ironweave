@@ -1,0 +1,17 @@
+RESERVATION_HOST=embedded cargo test --locked -p reservation-agent --test acceptance -- --exact pending_review_survives_restart --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+review host pid 82523
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 82523 killed and joined (signal: 9 (SIGKILL))
+reopen-review host pid 82529
+replacement recovered identical checkpoint revision 4, still 1 model request and 0 delivery attempts
+one tool message and one reservation update first became visible together at revision 8
+approved RecordedDecision { review: Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, decision: Approve, effective_arguments: Some(Object {"quantity": Number(2), "sku": String("SKU-7")}) }; independent ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "436c62fbcf1587d2baba4c266cc08ef8" }] }; one correlated tool result, final message Some(Message { role: Assistant, content: [Text("Reserved stock: 436c62fbcf1587d2baba4c266cc08ef8")] })
+test pending_review_survives_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.39s
+

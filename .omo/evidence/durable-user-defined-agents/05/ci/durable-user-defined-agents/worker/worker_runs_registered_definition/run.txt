@@ -1,0 +1,19 @@
+RESERVATION_HOST=worker cargo test --locked -p reservation-agent --test acceptance -- --exact worker_runs_registered_definition --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 82724
+backend=worker run=9dc65a32-b525-4163-8c7f-939705be72a8 durable subscription detached after queued cursor=1
+worker pid 82728
+client pid 82723 received output readiness epoch 1, then live frame Text { run: "9dc65a32-b525-4163-8c7f-939705be72a8", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=82728 run=9dc65a32-b525-4163-8c7f-939705be72a8 revision=4 call=["9dc65a32-b525-4163-8c7f-939705be72a8",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+worker 82728 killed and joined (signal: 9 (SIGKILL))
+worker pid 82738
+replacement=82738 accepted approval at revision 4, before delivery ledger=Ledger { attempts: [], reservations: [] }
+completed run 9dc65a32-b525-4163-8c7f-939705be72a8 call ["9dc65a32-b525-4163-8c7f-939705be72a8",1,1,"proposal-7"] at revision 10, original opaque receipt 4f1f1ade841f788ff26808121226382a, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "4f1f1ade841f788ff26808121226382a" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"9dc65a32-b525-4163-8c7f-939705be72a8\",\"[\\\"9dc65a32-b525-4163-8c7f-939705be72a8\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"9dc65a32-b525-4163-8c7f-939705be72a8\",\"[\\\"9dc65a32-b525-4163-8c7f-939705be72a8\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "4f1f1ade841f788ff26808121226382a" }] }, logical tool charges 1
+worker 82738 killed and joined (signal: 9 (SIGKILL))
+test worker_runs_registered_definition ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.02s
+

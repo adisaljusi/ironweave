@@ -34,3 +34,5 @@ async fn stale_approval_cannot_dispatch() -> driver::Result<()> {
 include!("acceptance/recovery_cases.rs");
 
 include!("acceptance/worker_cases.rs");
+
+include!("acceptance/output_cases.rs");

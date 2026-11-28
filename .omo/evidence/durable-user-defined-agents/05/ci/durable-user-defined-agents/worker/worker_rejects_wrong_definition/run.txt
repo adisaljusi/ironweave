@@ -1,0 +1,21 @@
+RESERVATION_HOST=worker cargo test --locked -p reservation-agent --test acceptance -- --exact worker_rejects_wrong_definition --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.44s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 82770
+worker pid 82795
+wrong selector, caller control state, changed idempotent input and unregistered worker rejected; structured status {"graph":{"graph":"agent:[\"reservation\",\"1\"]","schema":"reservation-state-1"},"kind":"incompatible_definition"}, zero model/fallback/receiver I/O
+worker 82795 killed and joined (signal: 9 (SIGKILL))
+worker pid 82796
+worker 82796 killed and joined (signal: 9 (SIGKILL))
+backend=worker run=483e5e34-8c86-480e-8761-0bd81d30b7c8 durable subscription detached after queued cursor=1
+worker pid 82797
+client pid 82769 received output readiness epoch 1, then live frame Text { run: "483e5e34-8c86-480e-8761-0bd81d30b7c8", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=82797 run=483e5e34-8c86-480e-8761-0bd81d30b7c8 revision=4 call=["483e5e34-8c86-480e-8761-0bd81d30b7c8",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+tenant isolation verified for ["483e5e34-8c86-480e-8761-0bd81d30b7c8",1,1,"proposal-7"] on worker 82797
+worker 82797 killed and joined (signal: 9 (SIGKILL))
+test worker_rejects_wrong_definition ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.14s
+

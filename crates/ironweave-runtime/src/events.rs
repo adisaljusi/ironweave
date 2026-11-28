@@ -67,6 +67,16 @@ impl<V: Clone> Observer<V> {
             Err(broadcast::error::RecvError::Lagged(n)) => Err(Lagged(n)),
         }
     }
+    /// Consume an already buffered event when batching a best-effort observer.
+    pub fn try_recv(&mut self) -> Result<Option<Event<V>>, Lagged> {
+        match self.events.try_recv() {
+            Ok(e) => Ok(Some(e)),
+            Err(broadcast::error::TryRecvError::Lagged(n)) => Err(Lagged(n)),
+            Err(broadcast::error::TryRecvError::Empty | broadcast::error::TryRecvError::Closed) => {
+                Ok(None)
+            }
+        }
+    }
     /// Read the latest committed state and restart observation after its sequence.
     pub fn resync(&mut self) -> Snapshot<V> {
         let guard = self.current.lock().expect("snapshot lock");

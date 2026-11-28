@@ -28,7 +28,7 @@ pub async fn schema_pool(schema: &str) -> PgPool {
 pub struct Fixture {
     pub schema: String,
     pub store: PgStore,
-    pool: PgPool,
+    pub(super) pool: PgPool,
     admin: PgPool,
     pub dir: tempfile::TempDir,
 }

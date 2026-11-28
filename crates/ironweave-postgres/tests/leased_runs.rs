@@ -1,5 +1,7 @@
 #[path = "leased_runs/fixture.rs"]
 mod fixture;
+#[path = "leased_runs/live_ring.rs"]
+mod live_ring;
 #[path = "leased_runs/worker.rs"]
 mod worker;
 use fixture::{Fixture, barrier};

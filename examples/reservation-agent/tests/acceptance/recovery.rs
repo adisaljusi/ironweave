@@ -1,7 +1,10 @@
+#[path = "embedded_evidence.rs"]
+mod embedded_evidence;
 use super::{
     driver::{Host, Result},
     review::{pending, requests, result_commit},
 };
+use embedded_evidence::capture;
 use ironweave_runtime::{Checkpoint, CheckpointStore, Effect, Review};
 use ironweave_sqlite::SqliteCheckpoints;
 use reservation_agent::{
@@ -10,7 +13,7 @@ use reservation_agent::{
 };
 use std::{fs, path::Path};
 
-async fn approved(dir: &Path) -> Result<(Host, Review)> {
+async fn approved(dir: &Path, scenario: &str) -> Result<(Host, Review)> {
     println!("backend=embedded sqlite checkpoint.db, independent receiver.db");
     let (mut proposer, cp, review) = pending(dir).await?;
     proposer.kill_and_join()?;
@@ -23,6 +26,7 @@ async fn approved(dir: &Path) -> Result<(Host, Review)> {
     let ledger = Receiver::open(dir).await?.audit().await?;
     assert!(ledger.attempts.is_empty() && ledger.reservations.is_empty());
     assert_eq!(requests(dir)?.len(), 1);
+    capture(dir, scenario, "pending", &cp, &ledger)?;
     println!(
         "reopened identical review revision {}, receiver {ledger:?}",
         review.revision
@@ -46,7 +50,12 @@ async fn recorded_at_receipt(sibling: bool) -> Result<()> {
     if sibling {
         fs::write(dir.join("second-sibling"), [])?;
     }
-    let (mut active, review) = approved(dir).await?;
+    let scenario = if sibling {
+        "recorded-denied-sibling"
+    } else {
+        "recorded"
+    };
+    let (mut active, review) = approved(dir, scenario).await?;
     active.gate(&dir.join("receipt-committed")).await?;
     let store = SqliteCheckpoints::open(dir.join("checkpoint.db")).await?;
     let cp = store.load(&thread()).await?;
@@ -57,6 +66,7 @@ async fn recorded_at_receipt(sibling: bool) -> Result<()> {
     assert_eq!(intent.call, review.call);
     assert_eq!(result["output"], ledger.reservations[0].receipt);
     assert_cut(&cp, &review, &ledger, true);
+    capture(dir, scenario, "active-crash", &cp, &ledger)?;
     active.kill_and_join()?;
     assert_eq!(cp, store.load(&thread()).await?);
     assert_eq!(ledger, Receiver::open(dir).await?.audit().await?);
@@ -81,6 +91,7 @@ async fn recorded_at_receipt(sibling: bool) -> Result<()> {
         println!(
             "second sibling denied on replacement, original receipt and one middleware invocation preserved across another reopen"
         );
+        capture(dir, scenario, "recovered", &failed, &ledger)?;
         return Ok(());
     }
     Host::launch(dir, "recover")?.finish().await?;
@@ -93,6 +104,7 @@ async fn recorded_at_receipt(sibling: bool) -> Result<()> {
         [CALL]
     );
     super::recovery_result::completed(dir, &end, &review, &ledger)?;
+    capture(dir, scenario, "recovered", &end, &ledger)?;
     result_commit(&store, end.revision).await?;
     assert_eq!(requests(dir)?.len(), 2);
     Ok(())
@@ -136,12 +148,18 @@ async fn redeliver(live_loss: bool) -> Result<()> {
     let temp = tempfile::tempdir()?;
     let dir = temp.path();
     fs::write(dir.join("hold-reply"), [])?;
-    let (mut active, review) = approved(dir).await?;
+    let scenario = if live_loss {
+        "keyed-live-loss"
+    } else {
+        "keyed"
+    };
+    let (mut active, review) = approved(dir, scenario).await?;
     active.gate(&dir.join("receiver-committed")).await?;
     let store = SqliteCheckpoints::open(dir.join("checkpoint.db")).await?;
     let receiver = Receiver::open(dir).await?;
     let crashed = store.load(&thread()).await?;
     let original = receiver.audit().await?;
+    capture(dir, scenario, "active-crash", &crashed, &original)?;
     assert_cut(&crashed, &review, &original, false);
     assert_eq!(requests(dir)?.len(), 1);
     if live_loss {
@@ -172,6 +190,7 @@ async fn redeliver(live_loss: bool) -> Result<()> {
     };
     assert_eq!(result["output"], ledger.reservations[0].receipt);
     super::recovery_result::completed(dir, &end, &review, &ledger)?;
+    capture(dir, scenario, "recovered", &end, &ledger)?;
     result_commit(&store, end.revision).await?;
     assert_eq!(requests(dir)?.len(), 2);
     println!("same-key redelivery recovered original receipt, final ledger {ledger:?}");
@@ -214,12 +233,14 @@ async fn uncertain(mode: Interruption) -> Result<()> {
     if matches!(mode, Interruption::Killed | Interruption::LostReply) {
         fs::write(dir.join("unkeyed"), [])?;
     }
-    let (mut active, review) = approved(dir).await?;
+    let scenario = format!("unknown-{mode:?}");
+    let (mut active, review) = approved(dir, &scenario).await?;
     active.gate(&dir.join("receiver-committed")).await?;
     let store = SqliteCheckpoints::open(dir.join("checkpoint.db")).await?;
     let receiver = Receiver::open(dir).await?;
     let crashed = store.load(&thread()).await?;
     let original = receiver.audit().await?;
+    capture(dir, &scenario, "active-crash", &crashed, &original)?;
     assert_cut(&crashed, &review, &original, false);
     let Effect::Dispatched(intent) = &crashed.effects[&review.call.id] else {
         panic!("no dispatched intent")
@@ -258,6 +279,7 @@ async fn uncertain(mode: Interruption) -> Result<()> {
     assert_eq!(paused, store.load(&thread()).await?);
     assert_eq!(receiver.audit().await?, original);
     assert_eq!(requests(dir)?.len(), 1);
+    capture(dir, &scenario, "recovered", &paused, &original)?;
     println!(
         "{mode:?}: reconciliation revision {} remained parked with unknown outcome {:?}, receiver {original:?}",
         paused.revision, intent

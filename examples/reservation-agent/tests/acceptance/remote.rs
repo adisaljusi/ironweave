@@ -17,12 +17,19 @@ pub struct RemoteHost {
     admin: PgPool,
     server: Child,
     worker: Option<Child>,
+    retired: Option<Child>,
 }
 
 fn process(dir: &Path, dsn: &str, mode: &str, version: &str, schema: &str) -> Result<Child> {
     let mut command = Command::new(env!("CARGO_BIN_EXE_reservation-host"));
     if mode == "serve" {
         command.env("RESERVATION_EXTRA_VERSION", "2");
+        if dir.join("event-window").exists() {
+            command.env(
+                "IRONWEAVE_EVENT_WINDOW",
+                std::fs::read_to_string(dir.join("event-window"))?,
+            );
+        }
     }
     let child = command
         .arg(mode)
@@ -37,6 +44,21 @@ fn process(dir: &Path, dsn: &str, mode: &str, version: &str, schema: &str) -> Re
 }
 
 impl RemoteHost {
+    pub async fn scenario(
+        dir: &Path,
+        run: impl AsyncFnOnce(&mut Self) -> Result<()>,
+    ) -> Result<()> {
+        use futures_util::FutureExt;
+        let mut host = Self::launch(dir).await?;
+        let result = std::panic::AssertUnwindSafe(run(&mut host))
+            .catch_unwind()
+            .await;
+        host.close().await?;
+        match result {
+            Ok(outcome) => outcome,
+            Err(panic) => std::panic::resume_unwind(panic),
+        }
+    }
     pub async fn launch(dir: &Path) -> Result<Self> {
         let url = std::env::var("IRONWEAVE_TEST_POSTGRES_URL")
             .map_err(|_| "set IRONWEAVE_TEST_POSTGRES_URL to a disposable database")?;
@@ -93,6 +115,7 @@ impl RemoteHost {
             admin,
             server,
             worker: None,
+            retired: None,
         })
     }
     pub fn start_worker(&mut self, version: &str) -> Result<u32> {
@@ -104,6 +127,11 @@ impl RemoteHost {
         let pid = worker.id();
         self.worker = Some(worker);
         Ok(pid)
+    }
+    pub fn retain_parked_worker(&mut self) -> Result<()> {
+        assert!(self.dir.join("retained-lease").exists());
+        self.retired = Some(self.worker.take().ok_or("missing parked worker")?);
+        Ok(())
     }
     pub fn stop_worker(&mut self) -> Result<u32> {
         let mut child = self.worker.take().ok_or("missing worker")?;
@@ -183,6 +211,10 @@ impl RemoteHost {
         if self.worker.is_some() {
             self.stop_worker()?;
         }
+        if let Some(mut retired) = self.retired.take() {
+            retired.kill()?;
+            retired.wait()?;
+        }
         self.server.kill()?;
         self.server.wait()?;
         sqlx::query(&format!("DROP SCHEMA {} CASCADE", self.schema))
@@ -193,7 +225,10 @@ impl RemoteHost {
 }
 impl Drop for RemoteHost {
     fn drop(&mut self) {
-        for child in std::iter::once(&mut self.server).chain(self.worker.as_mut()) {
+        for child in std::iter::once(&mut self.server)
+            .chain(self.worker.as_mut())
+            .chain(self.retired.as_mut())
+        {
             if matches!(child.try_wait(), Ok(None)) {
                 let _ = child.kill();
                 let _ = child.wait();

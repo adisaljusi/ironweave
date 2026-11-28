@@ -1,0 +1,16 @@
+cargo test --locked -p ironweave-client --tests
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running unittests src/lib.rs (target/debug/deps/ironweave_client-f9d177713af87905)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/watch.rs (target/debug/deps/watch-d1c9dbf7e0f93fd2)
+
+running 2 tests
+test live_resync_applies_checkpoint_before_resuming ... ok
+test server_locations_cannot_forward_the_credential ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+

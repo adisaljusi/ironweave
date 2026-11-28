@@ -7,7 +7,7 @@ use std::time::Duration;
 
 #[derive(Clone)]
 pub struct Lease {
-    store: PgStore,
+    pub(crate) store: PgStore,
     key: ThreadKey,
     run: String,
     worker: String,
@@ -33,7 +33,7 @@ impl Lease {
         self.epoch
     }
 
-    async fn guard(&self, tx: &mut Tx<'_>, expected: Option<u64>) -> StoreResult<i64> {
+    pub(crate) async fn guard(&self, tx: &mut Tx<'_>, expected: Option<u64>) -> StoreResult<i64> {
         sqlx::query_scalar("SELECT revision FROM iw_runs WHERE tenant=$1 AND run=$2 AND worker=$3 AND epoch=$4
          AND status='running' AND expires>clock_timestamp() AND ($5::bigint IS NULL OR revision=$5) FOR UPDATE")
             .bind(&self.key.tenant).bind(&self.run).bind(&self.worker).bind(self.epoch)
@@ -132,6 +132,7 @@ impl Lease {
         if !valid {
             return Err(RecoveryError::Conflict);
         }
+        crate::live::clear(&mut tx, &self.key.tenant, &self.run).await?;
         let pause_reason = if status != RunStatus::Paused {
             None
         } else if cp.interrupt.is_some() {

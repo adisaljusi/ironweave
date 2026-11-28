@@ -117,10 +117,26 @@ impl ModelAdapter for Script {
                 content_index: 0,
                 delta: FRAGMENT.into(),
             };
+            let mut committed_text = FRAGMENT.to_owned();
+            if self.dir.join("probe-output").exists() {
+                while !self.dir.join("next-text").exists() {
+                    tokio::time::sleep(Duration::from_millis(5)).await;
+                }
+                let probe = format!("{}€END", "x".repeat(4095));
+                committed_text.push_str(&probe);
+                yield ModelEvent::TextDelta { output_index:0,content_index:0,delta:probe };
+                while !self.dir.join("burst").exists() {
+                    tokio::time::sleep(Duration::from_millis(5)).await;
+                }
+                for _ in 0..2048 {
+                    committed_text.push('b');
+                    yield ModelEvent::TextDelta { output_index:0,content_index:0,delta:"b".into() };
+                }
+            }
             while !self.dir.join("complete-model").exists() {
                 tokio::time::sleep(Duration::from_millis(5)).await;
             }
-            let mut content = vec![ContentBlock::text(FRAGMENT), proposal(CALL, json!(2))];
+            let mut content = vec![ContentBlock::text(committed_text), proposal(CALL, json!(2))];
             if self.dir.join("invalid-sibling").exists() {
                 content.push(proposal("also-requested", json!("two")));
             } else if self.dir.join("second-sibling").exists() {

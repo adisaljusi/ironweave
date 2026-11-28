@@ -1,0 +1,34 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact reconnect_recovers_committed_state --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4faf84581b3ee9e6)
+
+running 1 test
+serve pid 81598
+backend=worker run=bfa7cf86-10b0-4b14-b0c3-1fb0a6527796 durable subscription detached after queued cursor=1
+worker pid 81599
+client pid 81597 received output readiness epoch 1, then live frame Text { run: "bfa7cf86-10b0-4b14-b0c3-1fb0a6527796", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+parked worker=81599 run=bfa7cf86-10b0-4b14-b0c3-1fb0a6527796 revision=4 call=["bfa7cf86-10b0-4b14-b0c3-1fb0a6527796",1,1,"proposal-7"] ledger=Ledger { attempts: [], reservations: [] }
+worker 81599 killed and joined (signal: 9 (SIGKILL))
+expired cursor 1 replaced local proposal from snapshot cursor 5, revision 4; next cursor 6 references exact approval revision 5
+worker pid 81603
+worker 81603 killed and joined (signal: 9 (SIGKILL))
+serve pid 81611
+backend=worker run=a4156666-456b-45f9-b391-805a82481571 durable subscription detached after queued cursor=1
+worker pid 81612
+client pid 81597 received output readiness epoch 1, then live frame Text { run: "a4156666-456b-45f9-b391-805a82481571", epoch: 1, attempt: 1, output_index: 0, content_index: 0, delta: "Checking stock." }; checkpoint 2 remains at step 0
+reattached at epoch 1, skipped old fragment and reconstructed 4101 UTF-8 bytes from 4095+6
+viewer received a gap during the burst; cursor 1 is still the saved committed position
+reconnected after 1, durable cursor=5 status=paused revision=4
+worker pid 81617
+superseded worker 81612 at epoch 1 rejected before publishing; viewer observed replacement worker 81617 epoch 3 gap
+worker 81617 killed and joined (signal: 9 (SIGKILL))
+expired joined active worker 81617 lease epoch=3 revision=7 run=a4156666-456b-45f9-b391-805a82481571
+worker pid 81618
+reconnected after 5, durable cursor=12 status=completed revision=10
+completed run a4156666-456b-45f9-b391-805a82481571 call ["a4156666-456b-45f9-b391-805a82481571",1,1,"proposal-7"] at revision 10, original opaque receipt 2c1a5c8f6e1e804fbc6844e50b05b957, exact follow-up Message { role: Tool, content: [ToolResult { call_id: "proposal-7", output: "2c1a5c8f6e1e804fbc6844e50b05b957" }] }, ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"a4156666-456b-45f9-b391-805a82481571\",\"[\\\"a4156666-456b-45f9-b391-805a82481571\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"a4156666-456b-45f9-b391-805a82481571\",\"[\\\"a4156666-456b-45f9-b391-805a82481571\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "2c1a5c8f6e1e804fbc6844e50b05b957" }] }, logical tool charges 1
+after offline approval and effect, cursor 12 recovered final committed receipt 2c1a5c8f6e1e804fbc6844e50b05b957
+worker 81618 killed and joined (signal: 9 (SIGKILL))
+test reconnect_recovers_committed_state ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 1.91s
+

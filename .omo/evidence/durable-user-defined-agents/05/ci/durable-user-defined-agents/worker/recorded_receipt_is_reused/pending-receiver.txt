@@ -1,0 +1,4 @@
+Ledger {
+    attempts: [],
+    reservations: [],
+}

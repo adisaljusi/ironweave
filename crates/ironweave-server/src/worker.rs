@@ -1,4 +1,5 @@
 //! A worker claims leases, supervises graph children and releases finished work.
+mod live;
 use crate::workload::Workload;
 use ironweave_observe::Collector;
 use ironweave_postgres::{Lease, PgStore, RunStatus};
@@ -175,15 +176,25 @@ async fn run_agent<S: CheckpointStore + 'static>(
 ) -> StoreResult<()> {
     use ironweave::agent::DurableAgentOutcome;
     let config = (host.config)(cp);
-    let run = host
+    let capacity = config.limits.event_capacity;
+    let mut run = host
         .definition
         .resume(store, cp.owner.clone(), config)
         .await
         .map_err(crate::registry::agent_error)?;
-    let outcome = run
-        .wait_until(lease_lost(lease))
-        .await
-        .map_err(crate::registry::agent_error)?;
+    let observer = run.take_observer();
+    let wait = run.wait_until(lease_lost(lease));
+    tokio::pin!(wait);
+    let outcome = if let Some(observer) = observer {
+        tokio::select! {
+            biased;
+            result=&mut wait => result,
+            ()=live::relay(lease,observer,capacity) => wait.await,
+        }
+    } else {
+        wait.await
+    }
+    .map_err(crate::registry::agent_error)?;
     let status = match outcome {
         DurableAgentOutcome::Completed(_) => RunStatus::Completed,
         DurableAgentOutcome::PendingApproval(_)

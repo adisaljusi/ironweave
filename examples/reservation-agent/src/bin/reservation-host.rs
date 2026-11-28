@@ -74,10 +74,38 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "worker" => {
             let worker = format!("worker-{}", std::process::id());
             loop {
+                let retain =
+                    dir.join("probe-lease").exists() && !dir.join("retained-lease").exists();
+                let mut retained = None;
                 let worked = tick_registered_with(&store, &registry, &worker, |lease| {
+                    if retain {
+                        retained = Some(lease.clone());
+                    }
                     Arc::new(ReceiptGate::new(lease, &dir))
                 })
                 .await?;
+                if let Some(old) = retained {
+                    fs::write(dir.join("retained-lease"), old.epoch().to_string())?;
+                    while !dir.join("check-old-writer").exists() {
+                        tokio::time::sleep(Duration::from_millis(5)).await;
+                    }
+                    let attempted = old
+                        .publish_live(
+                            std::num::NonZeroUsize::MIN,
+                            &[ironweave_postgres::LiveFrame::Text {
+                                attempt: 1,
+                                output_index: 0,
+                                content_index: 0,
+                                delta: "stale text".into(),
+                            }],
+                        )
+                        .await;
+                    if !matches!(attempted, Err(ironweave_runtime::RecoveryError::Conflict)) {
+                        return Err(format!("superseded lease could publish: {attempted:?}").into());
+                    }
+                    fs::write(dir.join("stale-publish-fenced"), old.epoch().to_string())?;
+                    std::future::pending::<()>().await;
+                }
                 if !worked {
                     tokio::time::sleep(Duration::from_millis(15)).await;
                 }

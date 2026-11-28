@@ -1,0 +1,36 @@
+[
+  {
+    "cursor": 2,
+    "payload": {
+      "kind": "checkpoint"
+    },
+    "revision": 2,
+    "type": "event"
+  },
+  {
+    "cursor": 3,
+    "payload": {
+      "kind": "checkpoint"
+    },
+    "revision": 3,
+    "type": "event"
+  },
+  {
+    "cursor": 4,
+    "payload": {
+      "kind": "checkpoint"
+    },
+    "revision": 4,
+    "type": "event"
+  },
+  {
+    "cursor": 5,
+    "payload": {
+      "error": null,
+      "kind": "paused",
+      "pause_reason": "awaiting_approval"
+    },
+    "revision": 4,
+    "type": "event"
+  }
+]

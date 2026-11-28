@@ -2,6 +2,8 @@
 mod checkpoint;
 mod control;
 mod lease;
+mod live;
+pub use live::{LIVE_BATCH_LIMIT, LIVE_TEXT_BYTES, LiveBatch, LiveFrame, LiveHead};
 mod queue;
 mod remote;
 mod store;

@@ -1,0 +1,20 @@
+cargo test --locked -p ironweave-postgres --test leased_runs -- --exact live_ring::blocked_output_subscribers_release_durable_pool --nocapture
+   Compiling ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.46s
+     Running tests/leased_runs.rs (target/debug/deps/leased_runs-ca873663fda193b2)
+
+running 1 test
+
+thread 'live_ring::blocked_output_subscribers_release_durable_pool' (98705918) panicked at crates/ironweave-postgres/tests/leased_runs/live_ring.rs:136:32:
+subscribers occupied the shared pool until the ring lock was released: Elapsed(())
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test live_ring::blocked_output_subscribers_release_durable_pool ... FAILED
+
+failures:
+
+failures:
+    live_ring::blocked_output_subscribers_release_durable_pool
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 3.22s
+
+error: test failed, to rerun pass `-p ironweave-postgres --test leased_runs`
