@@ -15,7 +15,7 @@ pub(super) async fn step(
     policies: &[Arc<dyn Middleware>],
 ) -> Result<NodeOutput<Value>, AgentError> {
     policy_ctx.enter(node.step);
-    let mut state = AgentOutcome::read(&node.state)?;
+    let state = AgentOutcome::read(&node.state)?;
     let assistant = state.messages.last().ok_or(AgentError::State)?;
     let mut pending = Vec::new();
     for block in &assistant.content {
@@ -25,6 +25,9 @@ pub(super) async fn step(
             arguments,
         } = block
         {
+            if tools.policy(name)?.review == ReviewPolicy::Required {
+                return Err(ToolError::ApprovalRequired(name.clone()).into());
+            }
             let progress = node.progress.clone();
             let id = call_id.clone();
             let ctx = context.with_progress(move |data| {
@@ -44,6 +47,7 @@ pub(super) async fn step(
                     ctx: policy_ctx,
                     rest: policies,
                     dispatch,
+                    charged: false,
                     node,
                     call: &call,
                 }
@@ -58,8 +62,22 @@ pub(super) async fn step(
         .try_collect()
         .await?;
     results.sort_unstable_by_key(|(index, _, _)| *index);
+    complete(
+        state,
+        results.into_iter().map(|(_, id, result)| (id, result)),
+        policy_ctx,
+        node.checkpoint.is_some(),
+    )
+}
+
+pub(super) fn complete(
+    mut state: AgentOutcome,
+    results: impl IntoIterator<Item = (String, ToolOutput)>,
+    policy_ctx: &PolicyContext,
+    durable: bool,
+) -> Result<NodeOutput<Value>, AgentError> {
     let mut updates = BTreeMap::new();
-    for (_, call_id, result) in results {
+    for (call_id, result) in results {
         for (key, value) in result.updates {
             if updates.insert(key.clone(), value).is_some() {
                 return Err(AgentError::UpdateConflict(key));
@@ -78,7 +96,7 @@ pub(super) async fn step(
         ("messages".into(), json!(state.messages)),
         ("updates".into(), json!(state.updates)),
     ]);
-    if node.checkpoint.is_some() {
+    if durable {
         writes.insert("allowed_tools".into(), json!(policy_ctx.snapshot().tools));
     }
     Ok(NodeOutput {

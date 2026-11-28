@@ -1,0 +1,24 @@
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+   Compiling ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+   Compiling ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+   Compiling ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+   Compiling ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+   Compiling ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+   Compiling order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.07s
+     Running tests/qualified_flow.rs (target/debug/deps/qualified_flow-7e5f34a63d4679df)
+
+running 3 tests
+test post_write_worker ... ignored, the release-boundaries test starts this process and observes its exit
+
+running 1 test
+test release_boundaries ... ok
+test complete_order ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.46s
+

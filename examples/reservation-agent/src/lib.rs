@@ -1,5 +1,6 @@
 //! Downstream reservation definition shared by the embedded and worker hosts.
 mod model;
+pub mod receiver;
 use ironweave::{agent::*, *};
 use ironweave_runtime::ThreadKey;
 use schemars::JsonSchema;
@@ -21,25 +22,13 @@ struct Stock {
 }
 
 pub fn definition(dir: &Path, version: &str, schema: &str) -> AgentDefinition {
+    let review_dir = dir.to_owned();
     let dir = dir.to_owned();
     AgentDefinition::new("reservation", version, schema, move |id: &ModelId| {
         if id.as_str() != MODEL {
             return Err(ModelError::MissingConfiguration { field: "model" }.into());
         }
-        let mut tools = ToolRegistry::default();
-        let receiver = dir.join("receiver-attempts");
-        tools.register(
-            "reserve_stock",
-            "Reserve stock for a SKU",
-            move |stock: Stock, _| {
-                let receiver = receiver.clone();
-                async move {
-                    std::fs::write(receiver, format!("{} {}", stock.sku, stock.quantity))
-                        .map_err(|e| ToolError::Handler(e.to_string()))?;
-                    Err(ToolError::Handler("reservation requires approval".into()))
-                }
-            },
-        )?;
+        let tools = stock_tools(&dir)?;
         let agent = Agent::new(Arc::new(model::Script::new(dir.clone())), tools);
         if dir.join("with-retry").exists() {
             Ok(agent.with_middleware(Arc::new(ironweave::middleware::RetryModel::new(1))))
@@ -47,6 +36,39 @@ pub fn definition(dir: &Path, version: &str, schema: &str) -> AgentDefinition {
             Ok(agent)
         }
     })
+    .with_review_tools(move || stock_tools(&review_dir))
+}
+
+fn stock_tools(dir: &Path) -> Result<ToolRegistry, AgentError> {
+    let mut tools = ToolRegistry::default();
+    let receiver_dir = dir.to_owned();
+    let keyed = !dir.join("unkeyed").exists();
+    tools.register_with_policy(
+        "reserve_stock",
+        "Reserve stock for a SKU",
+        ToolPolicy {
+            review: ReviewPolicy::Required,
+            retry: if keyed {
+                RetryCapability::Keyed
+            } else {
+                RetryCapability::Unkeyed
+            },
+            ..Default::default()
+        },
+        move |stock: Stock, context| {
+            let dir = receiver_dir.clone();
+            async move {
+                let op = context
+                    .operation()
+                    .ok_or_else(|| ToolError::Handler("missing approved operation".into()))?;
+                let receiver = receiver::Receiver::open(&dir)
+                    .await
+                    .map_err(|e| ToolError::Handler(e.to_string()))?;
+                receiver.reserve(&op.operation_key, stock, keyed).await
+            }
+        },
+    )?;
+    Ok(tools)
 }
 
 pub fn thread() -> ThreadKey {

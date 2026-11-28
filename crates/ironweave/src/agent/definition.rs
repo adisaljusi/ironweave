@@ -2,6 +2,7 @@
 use super::*;
 use ironweave_runtime::{Checkpoint, CheckpointStore, GraphVersion, RecoveryError, ThreadKey};
 use serde::{Deserialize, Serialize};
+mod decision;
 mod run;
 pub use run::{DurableAgentOutcome, DurableAgentRun};
 
@@ -13,6 +14,7 @@ pub struct AgentDefinition {
     version: String,
     graph: GraphVersion,
     bind: Arc<Factory>,
+    review_tools: Option<Arc<dyn Fn() -> Result<ToolRegistry, AgentError> + Send + Sync>>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -60,6 +62,7 @@ impl AgentDefinition {
             version: version.into(),
             graph: GraphVersion::new(format!("agent:{}", json!([name, version])), schema),
             bind: Arc::new(bind),
+            review_tools: None,
         }
     }
 
@@ -156,7 +159,7 @@ impl AgentDefinition {
     async fn execute<S: CheckpointStore + 'static>(
         &self,
         store: Arc<S>,
-        cp: Checkpoint,
+        mut cp: Checkpoint,
         request: ModelRequest,
         agent: Agent,
         mut config: AgentConfig,
@@ -165,8 +168,22 @@ impl AgentDefinition {
         let limits = config.limits;
         let mut ctx = PolicyContext::new(&config, &request.options.tools);
         ctx.bind(store.clone(), &cp)?;
+        let effective = Some(ironweave_runtime::AgentBookkeeping::V1(ctx.snapshot()));
+        if cp.bookkeeping != effective {
+            let mut next = cp.advance()?;
+            next.bookkeeping = effective;
+            store
+                .compare_and_swap(&cp.owner, cp.revision, &next)
+                .await?;
+            cp = next;
+        }
         let ctx = Arc::new(ctx);
-        let (graph, _) = agent.compile(request, config, &self.graph, ctx)?;
+        let session = durable_tools::Session {
+            store: store.clone(),
+            graph: self.graph.clone(),
+        };
+        let (graph, _) =
+            agent.compile(request, config, &self.graph, ctx, Some(Arc::new(session)))?;
         let (run, observer) = graph
             .resume_checkpoint_at(store.clone(), cp.owner.clone(), limits, &cp)
             .await?;

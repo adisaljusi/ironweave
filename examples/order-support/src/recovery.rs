@@ -116,7 +116,8 @@ pub fn observed_workflow<S: CheckpointStore + 'static, R: EffectReceiver + 'stat
                 let call = ProposedCall {
                     id: CALL.into(),
                     tool: "change_delivery_note".into(),
-                    resource_version: version,
+                    provider_call_id: None,
+                    resource_version: Some(version),
                     arguments: json!({"order":"A-104","note":"leave at front desk"}),
                 };
                 let next = cp

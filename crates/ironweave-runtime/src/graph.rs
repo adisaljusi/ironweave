@@ -8,8 +8,15 @@ use std::{
 use thiserror::Error;
 use tokio::sync::watch;
 
+pub(crate) enum StepReview {
+    Propose(crate::ProposedCall),
+    Published(crate::Review),
+}
+pub(crate) type ReviewSlot = Arc<std::sync::Mutex<Option<StepReview>>>;
+
 /// All siblings receive the same immutable state and one-based step number.
 pub struct NodeContext<V> {
+    pub(crate) review: Option<ReviewSlot>,
     /// Tenant and thread selected by the host for durable execution.
     pub checkpoint: Option<crate::ThreadKey>,
     pub state: Arc<State<V>>,
@@ -18,6 +25,32 @@ pub struct NodeContext<V> {
     pub progress: crate::Progress,
     pub diagnostics: crate::DiagnosticScope,
     pub cancellation: watch::Receiver<bool>,
+}
+
+impl<V> NodeContext<V> {
+    /// Publish a single review with this step's state and continuation at the commit barrier.
+    pub fn request_review(&self, proposal: crate::ProposedCall) -> Result<(), RunError> {
+        self.set_review(StepReview::Propose(proposal))
+    }
+
+    /// Stop at a review already published by the receiver's version check. The supervisor
+    /// verifies that exact revision before stopping without committing another step.
+    pub fn park_at_review(&self, review: crate::Review) -> Result<(), RunError> {
+        self.set_review(StepReview::Published(review))
+    }
+
+    fn set_review(&self, review: StepReview) -> Result<(), RunError> {
+        let slot = self
+            .review
+            .as_ref()
+            .ok_or_else(|| RunError::Node("review requires a durable run".into()))?;
+        let mut pending = slot.lock().expect("step review lock");
+        if pending.is_some() {
+            return Err(RunError::Conflict("pending review".into()));
+        }
+        *pending = Some(review);
+        Ok(())
+    }
 }
 
 pub struct NodeOutput<V> {

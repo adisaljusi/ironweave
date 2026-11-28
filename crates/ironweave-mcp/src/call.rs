@@ -43,7 +43,8 @@ impl McpClient {
                 id,
                 tool: tool.clone(),
                 arguments,
-                resource_version: 0,
+                provider_call_id: None,
+                resource_version: Some(0),
             };
             async move {
                 route

@@ -9,6 +9,7 @@ impl Agent {
         config: AgentConfig,
         version: &ironweave_runtime::GraphVersion,
         ctx: Arc<PolicyContext>,
+        durable_tools: Option<Arc<dyn durable_tools::ToolStep>>,
     ) -> Result<(ironweave_runtime::Graph<Value>, Failure), AgentError> {
         let policies: Arc<[Arc<dyn Middleware>]> = self
             .middleware
@@ -57,7 +58,8 @@ impl Agent {
             }
         })?;
         let tool_failure = failure.clone();
-        plan.node("tools", ["model"], move |node| {
+        plan.node("tools", ["model", "tools"], move |node| {
+            let durable_tools = durable_tools.clone();
             let tools = registry.clone();
             let context = config.context.clone();
             let ctx = ctx.clone();
@@ -65,15 +67,19 @@ impl Agent {
             let failure = tool_failure.clone();
             async move {
                 let durable = node.checkpoint.is_some();
-                let result = tools::step(
-                    node,
-                    tools,
-                    context,
-                    config.limits.concurrency,
-                    &ctx,
-                    &policies,
-                )
-                .await;
+                let result = if let Some(session) = durable_tools {
+                    session.run(&node, &tools, &context, &ctx, &policies).await
+                } else {
+                    tools::step(
+                        node,
+                        tools,
+                        context,
+                        config.limits.concurrency,
+                        &ctx,
+                        &policies,
+                    )
+                    .await
+                };
                 finish_node(result, durable, &failure)
             }
         })?;

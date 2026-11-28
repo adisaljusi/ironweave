@@ -1,0 +1,23 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact stale_approval_cannot_dispatch --nocapture
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.99s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4d371977e77439df)
+
+running 1 test
+review host pid 69688
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 69688 killed and joined (signal: 9 (SIGKILL))
+
+thread 'stale_approval_cannot_dispatch' (98578891) panicked at examples/reservation-agent/tests/acceptance/stale.rs:49:5:
+approval host reduced tool allowance to zero but replacement dispatched: Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "ba07a9cfab58eabee834369657a88ecd" }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test stale_approval_cannot_dispatch ... FAILED
+
+failures:
+
+failures:
+    stale_approval_cannot_dispatch
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.28s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

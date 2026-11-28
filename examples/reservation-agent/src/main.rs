@@ -1,3 +1,4 @@
+mod review_host;
 use ironweave::agent::{AgentDefinition, AgentError, DurableAgentOutcome, EventKind};
 use ironweave_runtime::{Checkpoint, CheckpointStore, RecoveryError, StoreResult, ThreadKey};
 use ironweave_sqlite::SqliteCheckpoints;
@@ -38,7 +39,9 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let dir = PathBuf::from(args.next().ok_or("missing fixture directory")?);
     let def = definition(&dir, VERSION, SCHEMA);
     let store = SqliteCheckpoints::open(dir.join("checkpoint.db")).await?;
-    if mode == "inspect" {
+    if mode == "review" || mode == "reopen-review" {
+        review_host::run(&dir, def, store, mode.to_str().ok_or("invalid mode")?).await?;
+    } else if mode == "inspect" {
         let cp = def.inspect(&store, &thread(), RUN).await?;
         fs::write(dir.join("inspected.json"), serde_json::to_vec(&cp)?)?;
     } else if mode == "resume" {

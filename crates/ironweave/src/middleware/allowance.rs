@@ -44,15 +44,7 @@ impl PolicyContext {
         store: Arc<S>,
         cp: &Checkpoint,
     ) -> Result<(), AgentError> {
-        let Some(AgentBookkeeping::V1(saved)) = &cp.bookkeeping else {
-            return Err(ironweave_runtime::RecoveryError::Incompatible.into());
-        };
-        self.merge(saved);
-        if let Some(names) = cp.state.get("allowed_tools") {
-            let allowed: BTreeSet<String> =
-                serde_json::from_value(names.clone()).map_err(|_| AgentError::State)?;
-            self.retain_tools(|name| allowed.contains(name));
-        }
+        self.restore(cp)?;
         let key = cp.owner.clone();
         let graph = cp.graph.clone();
         let run = cp.run.clone();
@@ -72,6 +64,18 @@ impl PolicyContext {
         Ok(())
     }
 
+    pub(crate) fn restore(&self, cp: &Checkpoint) -> Result<(), AgentError> {
+        let Some(AgentBookkeeping::V1(saved)) = &cp.bookkeeping else {
+            return Err(ironweave_runtime::RecoveryError::Incompatible.into());
+        };
+        self.merge(saved);
+        if let Some(names) = cp.state.get("allowed_tools") {
+            let allowed: BTreeSet<String> =
+                serde_json::from_value(names.clone()).map_err(|_| AgentError::State)?;
+            self.retain_tools(|name| allowed.contains(name));
+        }
+        Ok(())
+    }
     pub(crate) fn enter(&self, step: u64) {
         self.step.store(step, Ordering::Relaxed);
     }

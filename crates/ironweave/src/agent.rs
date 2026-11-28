@@ -1,6 +1,7 @@
 //! Model and tool nodes compiled into the embedded graph executor.
 mod compiler;
 mod definition;
+mod durable_tools;
 pub use definition::{AgentDefinition, DurableAgentOutcome, DurableAgentRun};
 pub(crate) mod model;
 mod tools;
@@ -151,7 +152,7 @@ impl Agent {
         let limits = config.limits;
         let version = ironweave_runtime::GraphVersion::new("agent-v1", "conversation-v1");
         let ctx = Arc::new(PolicyContext::new(&config, &request.options.tools));
-        let (graph, failure) = self.compile(request, config, &version, ctx)?;
+        let (graph, failure) = self.compile(request, config, &version, ctx, None)?;
         let (run, observer) = graph.start(identity, initial, limits);
         Ok((AgentRun { run, failure }, observer))
     }

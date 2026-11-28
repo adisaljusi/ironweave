@@ -66,6 +66,7 @@ pub(super) async fn step(
         ("model_calls".into(), json!(ctx.model_calls())),
     ]);
     if node.checkpoint.is_some() {
+        writes.insert("model_turn".into(), json!(node.step));
         writes.insert("allowed_tools".into(), json!(ctx.snapshot().tools));
         let template = run_model.lock().expect("run model");
         writes.insert(

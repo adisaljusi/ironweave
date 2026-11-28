@@ -23,6 +23,49 @@ impl Script {
             },
         }
     }
+    async fn follow_up(&self, request: &ModelRequest) -> Result<Vec<ContentBlock>, ModelError> {
+        let adapter_error = |error: sqlx::Error| ModelError::Adapter(Box::new(error));
+        let ledger = crate::receiver::Receiver::open(&self.dir)
+            .await
+            .map_err(adapter_error)?
+            .audit()
+            .await
+            .map_err(adapter_error)?;
+        let results: Vec<_> = request
+            .messages
+            .iter()
+            .filter(|m| m.role == Role::Tool)
+            .collect();
+        let valid = results.len() == ledger.reservations.len()
+            && results
+                .iter()
+                .zip(&ledger.reservations)
+                .all(|(message, reservation)| {
+                    matches!(
+                        message.content.as_slice(),
+                        [ContentBlock::ToolResult { call_id, output }]
+                            if call_id == CALL && output == &reservation.receipt
+                    )
+                });
+        if !valid {
+            return Err(ModelError::InvalidRequest {
+                reason: "expected one correlated result per receiver receipt",
+            });
+        }
+        if results.len() == 1 && self.dir.join("reuse-provider-id").exists() {
+            return Ok(vec![proposal(CALL, json!(1))]);
+        }
+        let last = ledger
+            .reservations
+            .last()
+            .ok_or(ModelError::InvalidRequest {
+                reason: "missing reservation",
+            })?;
+        Ok(vec![ContentBlock::text(format!(
+            "Reserved stock: {}",
+            last.receipt
+        ))])
+    }
     fn log(&self, request: &ModelRequest) -> Result<(), ModelError> {
         let mut log = OpenOptions::new()
             .append(true)
@@ -59,19 +102,40 @@ impl ModelAdapter for Script {
             return Err(ModelError::RateLimited);
         }
         Ok(Box::pin(async_stream::try_stream! {
-            yield ModelEvent::TextDelta {output_index:0,content_index:0,delta:FRAGMENT.into()};
+            if request.messages.last().is_some_and(|m| m.role == Role::Tool) {
+                let content = self.follow_up(request).await?;
+                yield completion(request, content);
+                return;
+            }
+            yield ModelEvent::TextDelta {
+                output_index: 0,
+                content_index: 0,
+                delta: FRAGMENT.into(),
+            };
             while !self.dir.join("complete-model").exists() {
                 tokio::time::sleep(Duration::from_millis(5)).await;
             }
-            yield ModelEvent::Completed(ModelResponse {
-                model: request.model.clone(),
-                content: vec![ContentBlock::text(FRAGMENT), ContentBlock::ToolCall {
-                    call_id:CALL.into(), name:"reserve_stock".into(),
-                    arguments:json!({"sku":"SKU-7","quantity":2}),
-                }],
-                usage:None,
-                provider_metadata:Default::default()
-            });
+            let mut content = vec![ContentBlock::text(FRAGMENT), proposal(CALL, json!(2))];
+            if self.dir.join("invalid-sibling").exists() {
+                content.push(proposal("also-requested", json!("two")));
+            }
+            yield completion(request, content);
         }))
     }
+}
+
+fn proposal(id: &str, quantity: serde_json::Value) -> ContentBlock {
+    ContentBlock::ToolCall {
+        call_id: id.into(),
+        name: "reserve_stock".into(),
+        arguments: json!({"sku":"SKU-7","quantity":quantity}),
+    }
+}
+fn completion(request: &ModelRequest, content: Vec<ContentBlock>) -> ModelEvent {
+    ModelEvent::Completed(ModelResponse {
+        model: request.model.clone(),
+        content,
+        usage: None,
+        provider_metadata: Default::default(),
+    })
 }

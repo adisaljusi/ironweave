@@ -1,0 +1,52 @@
+cargo test --locked -p ironweave --test order_agent --test policy -- --nocapture
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running tests/order_agent.rs (target/debug/deps/order_agent-5c99fb7c0d28b24e)
+
+running 4 tests
+test live_text_reaches_observer_before_model_completion ... ok
+invalid: invalid arguments for tool: lookup, zero dispatched
+stream=false: receiver B then A, correlated results [("a", "customer:A"), ("b", "customer:B")]
+test host_supplies_external_result_for_the_registered_call ... ok
+schema: invalid arguments for tool: lookup, zero dispatched
+stream=true: receiver B then A, correlated results [("a", "customer:A"), ("b", "customer:B")]
+unknown: unknown tool: invented, zero dispatched
+test interleaved_tools ... ok
+denied: tool permission denied: secret, zero dispatched
+truncated: invalid model response: model stream ended before completion, zero dispatched
+mismatch: invalid model response: incomplete or inconsistent tool arguments, zero dispatched
+changed identity: invalid model response: streamed tool call identity changed, zero dispatched
+stopped at two model calls
+test invalid_or_incomplete ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/policy.rs (target/debug/deps/policy-f863209e17c53c77)
+
+running 5 tests
+test dropped_handle_finishes_middleware ... ok
+rate limited then success: budget 2, actual model attempts ["A", "A"]
+fallback after retries: budget 3, actual model attempts ["A", "A", "B"]
+test resumed_middleware_uses_checkpoint_parent ... ok
+no fallback budget: budget 2, actual model attempts ["A", "A"]
+no retry budget: budget 1, actual model attempts ["A"]
+auth failure: budget 5, actual model attempts ["A"]
+invalid response: budget 5, actual model attempts ["A"]
+classification: tool permission denied: lookup, handler count=0
+revocation: tool permission denied: lookup, handler count=0
+cached: tool permission denied: lookup, handler count=0
+test receipt_preserves_revoked_sibling_grant ... ok
+tool budget: tool call budget exhausted, handler count=0
+rejected Binary answer "yes"
+rejected Category({"known"}) answer "unknown"
+one summary of redacted old context, two agent calls, one lookup; fresh run restored edit and lookup; hook order ["a.run.enter", "b.run.enter", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "a.tool.enter", "b.tool.enter", "b.tool.exit", "a.tool.exit", "a.step.enter", "b.step.enter", "a.model.enter", "b.model.enter", "b.model.exit", "a.model.exit", "b.step.exit", "a.step.exit", "b.run.ok", "a.run.ok"]
+rejected Ordinal { min: 1, max: 5 } answer 6
+rejected Ordinal { min: 1, max: 5 } answer 1.5
+rejected BoundingBox answer [0.1,0.1,1.1,0.9]
+rejected BoundingBox answer [0.8,0.1,0.2,0.9]
+test blocked_dispatch ... ok
+classifier selected B, observed one classifier and one B generation
+test route_by_decision ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

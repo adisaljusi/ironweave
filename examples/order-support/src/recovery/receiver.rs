@@ -179,9 +179,10 @@ impl EffectReceiver for OrderReceiver {
             .fetch_one(&mut *tx)
             .await
             .map_err(storage)?;
-        if u64::try_from(version).ok() != Some(intent.call.resource_version) {
+        let observed = u64::try_from(version).map_err(|e| RecoveryError::Storage(Box::new(e)))?;
+        if Some(observed) != intent.call.resource_version {
             tx.commit().await.map_err(storage)?;
-            return Ok(ReceiverReply::VersionChanged(version as u64));
+            return Ok(ReceiverReply::VersionChanged(observed));
         }
         let note = args["note"].as_str();
         sqlx::query("UPDATE orders SET version=version+1,note=? WHERE id='A-104'")

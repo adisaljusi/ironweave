@@ -77,7 +77,13 @@ impl<V> Drop for Run<V> {
     }
 }
 
+pub(crate) enum CommitOutcome {
+    Continue,
+    Park,
+    AlreadyParked,
+}
 pub(crate) struct StepCommit<V> {
+    pub review: Option<graph::StepReview>,
     pub step: u64,
     pub previous: Arc<State<V>>,
     pub nodes: Vec<String>,
@@ -85,7 +91,7 @@ pub(crate) struct StepCommit<V> {
     pub targets: Vec<String>,
 }
 pub(crate) type CommitHook<V> = Box<
-    dyn Fn(StepCommit<V>) -> Pin<Box<dyn Future<Output = Result<bool, RunError>> + Send>>
+    dyn Fn(StepCommit<V>) -> Pin<Box<dyn Future<Output = Result<CommitOutcome, RunError>> + Send>>
         + Send
         + Sync,
 >;
@@ -207,12 +213,16 @@ impl<V: StateValue> Execution<V> {
                 return Err(RunError::StepLimit);
             }
             let committed_nodes = self.commit.as_ref().map(|_| next.clone());
-            let outputs = self.step(&snap, next).await?;
+            let review = self.commit.as_ref().map(|_| Arc::new(Mutex::new(None)));
+            let outputs = self.step(&snap, next, review.clone()).await?;
             let (state, targets) = self.plan.merge(&snap.state, outputs)?;
             self.check()?;
-            let proceed = match (&self.commit, committed_nodes) {
+            let outcome = match (&self.commit, committed_nodes) {
                 (Some((_, commit)), Some(nodes)) => {
+                    let review =
+                        review.and_then(|pending| pending.lock().expect("step review lock").take());
                     commit(StepCommit {
+                        review,
                         step: snap.step,
                         previous: snap.state.clone(),
                         nodes,
@@ -221,13 +231,16 @@ impl<V: StateValue> Execution<V> {
                     })
                     .await?
                 }
-                _ => true,
+                _ => CommitOutcome::Continue,
             };
+            if matches!(outcome, CommitOutcome::AlreadyParked) {
+                return Ok(());
+            }
             let mut current = self.current.lock().expect("snapshot lock");
             current.state = Arc::new(state);
             current.step += 1;
             Self::publish(&self.events, &mut current, EventKind::Committed);
-            if !proceed {
+            if matches!(outcome, CommitOutcome::Park) {
                 return Ok(());
             }
             next = targets;
@@ -239,6 +252,7 @@ impl<V: StateValue> Execution<V> {
         &self,
         snap: &Snapshot<V>,
         next: Vec<String>,
+        review: Option<graph::ReviewSlot>,
     ) -> Result<BTreeMap<usize, (String, NodeOutput<V>)>, RunError> {
         let mut work = next.into_iter().enumerate();
         let mut children = JoinSet::new();
@@ -278,6 +292,7 @@ impl<V: StateValue> Execution<V> {
                         );
                     }));
                     let ctx = NodeContext {
+                        review: review.clone(),
                         checkpoint: self.commit.as_ref().map(|(key, _)| key.clone()),
                         progress,
                         diagnostics,

@@ -58,7 +58,14 @@ pub async fn streams_and_resumes() -> Result<()> {
             .count(),
         1
     );
-    assert!(!path.join("receiver-attempts").exists());
+    assert!(
+        receiver::Receiver::open(path)
+            .await?
+            .audit()
+            .await?
+            .attempts
+            .is_empty()
+    );
     println!(
         "replacement reopened revision {} graph {:?}, next {:?}, proposal {CALL}; 1 provider request, 0 receiver attempts",
         reopened.revision, reopened.graph, reopened.next
@@ -118,7 +125,14 @@ async fn exhausted_budget(retry: bool) -> Result<()> {
                 .count(),
             budget
         );
-        assert!(!path.join("receiver-attempts").exists());
+        assert!(
+            receiver::Receiver::open(path)
+                .await?
+                .audit()
+                .await?
+                .attempts
+                .is_empty()
+        );
         println!(
             "{mode} rejected before I/O; revision {} intact",
             interrupted.revision
@@ -155,7 +169,14 @@ async fn exhausted_budget(retry: bool) -> Result<()> {
             .count(),
         budget
     );
-    assert!(!path.join("receiver-attempts").exists());
+    assert!(
+        receiver::Receiver::open(path)
+            .await?
+            .audit()
+            .await?
+            .attempts
+            .is_empty()
+    );
     println!(
         "fresh host with allowance 32 recovered original budget {budget} spent before interruption; {count} provider requests, 0 receiver attempts"
     );

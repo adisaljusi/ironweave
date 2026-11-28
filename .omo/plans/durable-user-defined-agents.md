@@ -106,7 +106,7 @@ Work in the existing checkout on `master`. One agent stages and pushes. Run 01, 
 
   Commit: `feat(agent): run a versioned definition against a checkpoint store`.
 
-- [ ] 2. Approve a typed tool call after restarting the embedded host
+- [x] 2. Approve a typed tool call after restarting the embedded host
 
   [Ticket 02](../../.scratch/durable-user-defined-agents/issues/02-review-after-restart.md) · Wave 2 · Blocked by 01 · GAP-2, GAP-3
 

@@ -19,7 +19,10 @@ pub use store::{
 #[cfg(feature = "tools")]
 mod tool;
 #[cfg(feature = "tools")]
-pub use tool::{PreparedTool, ToolContext, ToolError, ToolOutput, ToolRegistry};
+pub use tool::{
+    PreparedTool, ResourceVersion, RetryCapability, ReviewPolicy, ToolContext, ToolError,
+    ToolOperation, ToolOutput, ToolPolicy, ToolRegistry,
+};
 
 pub use message::{ContentBlock, ContentKind, Message, Role};
 pub use options::{ModelOptions, OutputSchema, ProviderMetadata, ToolDefinition};

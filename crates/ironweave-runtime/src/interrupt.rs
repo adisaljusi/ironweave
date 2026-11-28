@@ -8,7 +8,10 @@ pub struct ProposedCall {
     pub id: String,
     pub tool: String,
     pub arguments: Value,
-    pub resource_version: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provider_call_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resource_version: Option<u64>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Review {
@@ -26,6 +29,13 @@ pub enum Decision {
     Answer(Value),
     ExternalResult(Value),
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RecordedDecision {
+    pub review: Review,
+    pub decision: Decision,
+    pub effective_arguments: Option<Value>,
+}
+
 impl Checkpoint {
     pub fn request_review(&self, id: impl Into<String>, call: ProposedCall) -> StoreResult<Self> {
         if self.cancelled
@@ -62,6 +72,11 @@ impl Checkpoint {
         }
         let mut next = self.advance()?;
         let mut call = reviewed.call.clone();
+        let mut record = RecordedDecision {
+            review: reviewed.clone(),
+            decision: choice.clone(),
+            effective_arguments: None,
+        };
         match choice {
             Decision::Reject(reason) => {
                 next.completed.insert(call.id, json!({"rejected":reason}));
@@ -75,9 +90,11 @@ impl Checkpoint {
                     _ => &call.arguments,
                 };
                 call.arguments = validate(args)?;
+                record.effective_arguments = Some(call.arguments.clone());
                 next.effects.insert(call.id.clone(), Effect::Ready(call));
             }
         }
+        next.decisions.insert(reviewed.call.id.clone(), record);
         next.interrupt = None;
         Ok(next)
     }

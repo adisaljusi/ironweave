@@ -1,0 +1,19 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact pending_review_survives_restart --nocapture
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.75s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-b5a9ea2d4b561515)
+
+running 1 test
+review host pid 68330
+Error: "expected pending approval before any typed handler delivery"
+Error: "host exited exit status: 1 before /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/.tmp4Ir7ui/pending"
+test pending_review_survives_restart ... FAILED
+
+failures:
+
+failures:
+    pending_review_survives_restart
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.34s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

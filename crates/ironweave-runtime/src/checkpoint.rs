@@ -63,9 +63,14 @@ pub struct Checkpoint {
     /// Run-local reservations made before external I/O, separate from committed node input.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bookkeeping: Option<AgentBookkeeping>,
+    /// Durable call identities that have consumed a logical tool allowance.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    pub charged_tools: std::collections::BTreeSet<String>,
     pub next: Vec<String>,
     pub completed: BTreeMap<String, Value>,
     pub interrupt: Option<Review>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub decisions: BTreeMap<String, crate::RecordedDecision>,
     pub effects: BTreeMap<String, Effect>,
     pub cancelled: bool,
     pub parent: Option<String>,
@@ -86,8 +91,10 @@ impl Checkpoint {
             step: 0,
             state: BTreeMap::new(),
             bookkeeping: None,
+            charged_tools: Default::default(),
             completed: BTreeMap::new(),
             interrupt: None,
+            decisions: BTreeMap::new(),
             effects: BTreeMap::new(),
             cancelled: false,
             parent: None,

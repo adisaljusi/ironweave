@@ -100,7 +100,23 @@ impl crate::Graph<Value> {
                         {
                             return Err(RecoveryError::Conflict);
                         }
-                        let mut next = current.advance()?;
+                        if let Some(crate::graph::StepReview::Published(review)) = &update.review {
+                            if current.revision == review.revision
+                                && current.interrupt.as_ref() == Some(review)
+                            {
+                                return Ok(crate::executor::CommitOutcome::AlreadyParked);
+                            }
+                            return Err(RecoveryError::Conflict);
+                        }
+                        let mut next =
+                            if let Some(crate::graph::StepReview::Propose(call)) = &update.review {
+                                current.request_review(
+                                    format!("review/{}/{}", call.id, current.revision),
+                                    call.clone(),
+                                )?
+                            } else {
+                                current.advance()?
+                            };
                         next.state.clone_from(&update.state);
                         next.next.clone_from(&update.targets);
                         next.step = update.step.checked_add(1).ok_or(RecoveryError::Conflict)?;
@@ -114,7 +130,13 @@ impl crate::Graph<Value> {
                             review.revision = next.revision;
                         }
                         match store.compare_and_swap(&key, current.revision, &next).await {
-                            Ok(()) => return Ok(proceed),
+                            Ok(()) => {
+                                return Ok(if proceed {
+                                    crate::executor::CommitOutcome::Continue
+                                } else {
+                                    crate::executor::CommitOutcome::Park
+                                });
+                            }
                             Err(RecoveryError::Conflict) => {
                                 let latest = store.resume(&key, &graph).await?;
                                 if latest.revision <= current.revision

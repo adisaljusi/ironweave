@@ -1,0 +1,21 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact pending_review_survives_restart --nocapture
+    Blocking waiting for file lock on build directory
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+   Compiling ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.42s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4d371977e77439df)
+
+running 1 test
+review host pid 70830
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 70830 killed and joined (signal: 9 (SIGKILL))
+reopen-review host pid 70842
+replacement recovered identical checkpoint revision 4, still 1 model request and 0 delivery attempts
+one tool message and one reservation update first became visible together at revision 8
+approved RecordedDecision { review: Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, decision: Approve, effective_arguments: Some(Object {"quantity": Number(2), "sku": String("SKU-7")}) }; independent ledger Ledger { attempts: [Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }], reservations: [Reservation { delivery: Delivery { key: "[\"warehouse\",\"stock\",\"reservation-1\",\"[\\\"reservation-1\\\",1,1,\\\"proposal-7\\\"]\",5]", sku: "SKU-7", quantity: 2 }, receipt: "91f023d8bfd9d252a0ec4a3396ecf8d7" }] }; one correlated tool result, final message Some(Message { role: Assistant, content: [Text("Reserved stock: 91f023d8bfd9d252a0ec4a3396ecf8d7")] })
+test pending_review_survives_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.42s
+

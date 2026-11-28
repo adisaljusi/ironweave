@@ -55,7 +55,8 @@ pub async fn worker() {
                         id: CALL.into(),
                         tool: "change_delivery_note".into(),
                         arguments: json!({"order":"A-104","note":"parcel desk"}),
-                        resource_version: 1,
+                        provider_call_id: None,
+                        resource_version: Some(1),
                     },
                 )
                 .unwrap();

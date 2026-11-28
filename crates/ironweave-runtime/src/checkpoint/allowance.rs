@@ -45,7 +45,7 @@ impl AgentAllowance {
         self.tool_budget = self.tool_budget.min(grants.tool_budget);
     }
 
-    fn charge(&mut self, attempt: Reservation<'_>) -> Result<(), ReservationError> {
+    pub(crate) fn charge(&mut self, attempt: Reservation<'_>) -> Result<(), ReservationError> {
         let spent = match attempt {
             Reservation::Model if self.model_calls >= self.model_budget => {
                 return Err(ReservationError::ModelCallBudget);

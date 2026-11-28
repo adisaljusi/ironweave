@@ -1,0 +1,23 @@
+cargo test --locked -p ironweave --test policy -- --exact receipt_preserves_revoked_sibling_grant
+   Compiling ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.52s
+     Running tests/policy.rs (target/debug/deps/policy-f863209e17c53c77)
+
+running 1 test
+test receipt_preserves_revoked_sibling_grant ... FAILED
+
+failures:
+
+---- receipt_preserves_revoked_sibling_grant stdout ----
+
+thread 'receipt_preserves_revoked_sibling_grant' (98586033) panicked at crates/ironweave/tests/policy/siblings.rs:88:5:
+PendingApproval(Review { owner: ThreadKey { tenant: "tenant", thread: "orders" }, run: "r", interrupt: "review/[\"r\",1,1,\"write\"]/6", revision: 7, call: ProposedCall { id: "[\"r\",1,1,\"write\"]", tool: "write", arguments: String("sku"), provider_call_id: Some("write"), resource_version: None } })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    receipt_preserves_revoked_sibling_grant
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p ironweave --test policy`

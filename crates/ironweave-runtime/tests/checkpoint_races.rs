@@ -122,7 +122,8 @@ async fn late_receiver_reply_resolves_concurrent_uncertainty() {
         id: "change".into(),
         tool: "order".into(),
         arguments: json!({}),
-        resource_version: 1,
+        provider_call_id: None,
+        resource_version: Some(1),
     };
     let review = cp.request_review("review", call).unwrap();
     store
@@ -184,7 +185,8 @@ async fn review_cannot_authorize_another_thread_or_tenant() -> StoreResult<()> {
         id: "same-call".into(),
         tool: "change".into(),
         arguments: json!({"note":"same"}),
-        resource_version: 1,
+        provider_call_id: None,
+        resource_version: Some(1),
     };
     let mut reviews = Vec::new();
     for key in [

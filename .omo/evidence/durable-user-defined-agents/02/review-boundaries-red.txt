@@ -1,0 +1,31 @@
+   Compiling ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.99s
+     Running tests/review_boundaries.rs (target/debug/deps/review_boundaries-ecd629b353f9ff8e)
+
+running 2 tests
+test receipt_commits_middleware_restrictions ... FAILED
+test refreshed_review_keeps_its_first_public_revision ... FAILED
+
+failures:
+
+---- receipt_commits_middleware_restrictions stdout ----
+
+thread 'receipt_commits_middleware_restrictions' (98588007) panicked at crates/ironweave-runtime/tests/review_boundaries.rs:40:5:
+assertion failed: !allowance.tools.contains("second")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- refreshed_review_keeps_its_first_public_revision stdout ----
+
+thread 'refreshed_review_keeps_its_first_public_revision' (98588008) panicked at crates/ironweave-runtime/tests/review_boundaries.rs:66:5:
+assertion `left == right` failed
+  left: Checkpoint { owner: ThreadKey { tenant: "t", thread: "thread" }, revision: 4, run: "run", graph: GraphVersion { graph: "g", schema: "s" }, step: 1, state: {}, bookkeeping: Some(V1(AgentAllowance { tools: {"first", "second"}, model_budget: 1, tool_budget: 2, model_calls: 0, tool_calls: 1 })), charged_tools: {"c"}, next: ["tool"], completed: {}, interrupt: Some(Review { owner: ThreadKey { tenant: "t", thread: "thread" }, run: "run", interrupt: "review/c/3", revision: 4, call: ProposedCall { id: "c", tool: "first", arguments: Object {}, provider_call_id: Some("p"), resource_version: Some(2) } }), decisions: {}, effects: {}, cancelled: false, parent: None }
+ right: Checkpoint { owner: ThreadKey { tenant: "t", thread: "thread" }, revision: 3, run: "run", graph: GraphVersion { graph: "g", schema: "s" }, step: 0, state: {}, bookkeeping: Some(V1(AgentAllowance { tools: {"first", "second"}, model_budget: 1, tool_budget: 2, model_calls: 0, tool_calls: 1 })), charged_tools: {"c"}, next: ["tool"], completed: {}, interrupt: Some(Review { owner: ThreadKey { tenant: "t", thread: "thread" }, run: "run", interrupt: "review/c/3", revision: 3, call: ProposedCall { id: "c", tool: "first", arguments: Object {}, provider_call_id: Some("p"), resource_version: Some(2) } }), decisions: {}, effects: {}, cancelled: false, parent: None }
+
+
+failures:
+    receipt_commits_middleware_restrictions
+    refreshed_review_keeps_its_first_public_revision
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ironweave-runtime --test review_boundaries`

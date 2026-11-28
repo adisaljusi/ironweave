@@ -1,0 +1,56 @@
+   Compiling libc v0.2.191
+    Checking getrandom v0.2.17
+    Checking tokio v1.54.1
+    Checking futures-util v0.3.34
+    Checking parking_lot_core v0.9.12
+    Checking schemars v1.2.3
+    Checking cpufeatures v0.2.17
+   Compiling rmcp-macros v0.6.4
+    Checking sha2 v0.10.9
+    Checking ring v0.17.14
+    Checking rand_core v0.6.4
+    Checking parking_lot v0.12.5
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+    Checking rand_chacha v0.3.1
+    Checking referencing v0.33.0
+    Checking futures-intrusive v0.5.0
+    Checking futures-executor v0.3.34
+    Checking sse-stream v0.2.6
+    Checking rand v0.8.8
+    Checking rustls-webpki v0.103.17
+    Checking jsonschema v0.33.0
+    Checking ironweave-runtime v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-runtime)
+    Checking tokio-stream v0.1.19
+    Checking hyper v1.13.0
+    Checking tower v0.5.3
+    Checking tokio-util v0.7.20
+    Checking futures v0.3.34
+    Checking process-wrap v8.2.2
+    Checking rustls v0.23.46
+    Checking tower-http v0.6.11
+    Checking hyper-util v0.1.21
+    Checking ironweave-observe v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-observe)
+    Checking ironweave-core v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-core)
+    Checking ironweave-sse v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sse)
+    Checking ironweave v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave)
+    Checking ironweave-testkit v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-testkit)
+    Checking ironweave-eval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-eval)
+    Checking tokio-rustls v0.26.6
+    Checking sqlx-core v0.8.6
+    Checking ironweave-retrieval v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-retrieval)
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.12.28
+    Checking sqlx-postgres v0.8.6
+    Checking sqlx-sqlite v0.8.6
+    Checking ironweave-openai v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-openai)
+    Checking ironweave-anthropic v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-anthropic)
+    Checking rmcp v0.6.4
+   Compiling sqlx-macros-core v0.8.6
+    Checking ironweave-mcp v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-mcp)
+   Compiling sqlx-macros v0.8.6
+    Checking sqlx v0.8.6
+    Checking ironweave-sqlite v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-sqlite)
+    Checking ironweave-postgres v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/crates/ironweave-postgres)
+    Checking order-support v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/order-support)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.52s

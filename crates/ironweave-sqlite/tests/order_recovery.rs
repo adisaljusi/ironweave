@@ -109,7 +109,8 @@ async fn resume_after_kill() -> Result<(), BoxError> {
             id: name.into(),
             tool: "external".into(),
             arguments: json!({}),
-            resource_version: 1,
+            provider_call_id: None,
+            resource_version: Some(1),
         };
         let pending = prior.request_review(format!("review-{name}"), call)?;
         memory
@@ -241,7 +242,7 @@ async fn invalid_decisions() -> Result<(), BoxError> {
     ));
     let refresh = drive_effect(store.as_ref(), &thread(), &graph_version(), CALL, &orders).await?;
     let new_review = refresh.interrupt.as_ref().unwrap();
-    assert_eq!(new_review.call.resource_version, 2);
+    assert_eq!(new_review.call.resource_version, Some(2));
     assert_eq!(new_review.owner, thread());
     assert_eq!(orders.audit().await?.mutations, 1);
     assert!(matches!(

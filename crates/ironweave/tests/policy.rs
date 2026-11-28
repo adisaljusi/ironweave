@@ -289,3 +289,11 @@ mod parent;
 async fn resumed_middleware_uses_checkpoint_parent() {
     parent::run().await;
 }
+
+#[path = "policy/siblings.rs"]
+mod siblings;
+
+#[tokio::test]
+async fn receipt_preserves_revoked_sibling_grant() {
+    siblings::run().await;
+}

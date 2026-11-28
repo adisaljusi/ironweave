@@ -109,6 +109,7 @@ pub struct ToolNext<'a> {
     pub(crate) ctx: &'a PolicyContext,
     pub(crate) rest: &'a [Arc<dyn Middleware>],
     pub(crate) dispatch: PreparedTool,
+    pub(crate) charged: bool,
     pub(crate) node: &'a NodeContext<Value>,
     pub(crate) call: &'a ToolCall<'a>,
 }
@@ -119,7 +120,11 @@ impl<'a> ToolNext<'a> {
             if let Some((layer, rest)) = self.rest.split_first() {
                 return layer.wrap_tool(ctx, self.call, Self { rest, ..self }).await;
             }
-            ctx.reserve_tool(self.call.name).await?;
+            if self.charged {
+                ctx.check_tool(self.call.name)?;
+            } else {
+                ctx.reserve_tool(self.call.name).await?;
+            }
             self.node
                 .progress
                 .emit(serde_json::json!({"kind":"tool_started","call_id":self.call.call_id}));
