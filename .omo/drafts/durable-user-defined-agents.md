@@ -1,10 +1,15 @@
 ---
 slug: durable-user-defined-agents
-status: plan-written
+status: partial-review
 intent: clear
-review_required: false
-pending-action: await a separate request for execution or high-accuracy plan review
+review_required: true
+pending-action: await explicit authorization for the independent Codex CLI review
 plan_path: .omo/plans/durable-user-defined-agents.md
+plan_sha256: 7b1cfb971bb68fc110a7e44838405a8a5357ad9dfc8fa702b144d4a6892da3af
+review_round_id: r1-LYduslZl
+review:
+  momus: {status: approved, session: /root/momus_r1, result: OKAY, workspace_root: /Users/adis.aljusi/repos/personal/ironweave, runtime_home: null, launch_id: native-r1-LYduslZl}
+  independent: {status: blocked-before-launch, session: null, result: approval-review-rejected, workspace_root: /private/tmp/iw-plan-review.LYduslZl/workspace, runtime_home: /private/tmp/iw-plan-review.LYduslZl/runtime, launch_id: cli-r1-LYduslZl}
 approach: Compile one host-registered Rust agent definition for the shared executor, bind each run to its definition version, and use checkpointed proposals and effect receipts to resume it.
 ---
 
@@ -82,3 +87,9 @@ The user accepted the host registration and live-output contracts, the test seam
 status: approved
 
 The user replied “yes” to the planning brief at commit `7ce29d1`. The source baseline was `022722a`. The [feature plan](../plans/durable-user-defined-agents.md), [spec](../../.scratch/durable-user-defined-agents/spec.md) and [five tickets](../../.scratch/durable-user-defined-agents/issues) are ready. Approval covered planning. Implementation and optional high-accuracy review each require a separate request.
+
+## High-accuracy review
+
+Round 1 targeted the complete plan at commit `24a31d4` and the SHA-256 in the header. Native Momus returned **OKAY** with no blocking findings or notes. Its response echoed the target, hash, workspace, runtime, round and launch identity. The coordinator rechecked the plan digest using descriptor-relative reads after receiving the verdict.
+
+Automatic approval review rejected the independent `codex exec --ephemeral --skip-git-repo-check -s read-only -m gpt-5.6-sol` invocation with xhigh reasoning before launch. It requires explicit authorization to use the existing private Codex authentication and send planning material to the Codex model service for review. No CLI session or verdict was produced. The dual review is pending. No edits to the plan resulted from the native review.
