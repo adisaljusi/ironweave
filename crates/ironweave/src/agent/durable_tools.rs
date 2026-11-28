@@ -6,7 +6,9 @@ use ironweave_runtime::{
     RecoveryError, drive_effect_for_run,
 };
 
+mod preflight;
 mod receiver;
+use preflight::{Batch, Proposal};
 use receiver::Receiver;
 
 pub(super) trait ToolStep: Send + Sync {
@@ -55,40 +57,44 @@ impl<S: CheckpointStore> ToolStep for Session<S> {
                 .last()
                 .filter(|m| m.role == Role::Assistant)
                 .ok_or(AgentError::State)?;
-            let mut proposals = Vec::new();
-            for (index, block) in message.content.iter().enumerate() {
-                let ContentBlock::ToolCall {
-                    call_id,
-                    name,
-                    arguments,
-                } = block
-                else {
-                    continue;
-                };
-                let id = json!([node.identity.run, turn, index, call_id]).to_string();
-                if !cp.completed.contains_key(&id) {
-                    let args = match cp.effects.get(&id) {
-                        Some(Effect::Ready(call)) => &call.arguments,
-                        Some(Effect::Dispatched(intent)) => &intent.call.arguments,
-                        _ => arguments,
-                    };
-                    policy.check_tool(name)?;
-                    drop(tools.prepare(call_id, name, args.clone(), context.clone())?);
+            let batch = Batch {
+                cp: &cp,
+                tools,
+                context,
+                policy,
+            };
+            let proposals = match batch.prepare(message, turn) {
+                Ok(proposals) => proposals,
+                Err(error) => {
+                    // A failed sibling cannot establish whether an earlier receiver committed.
+                    if cp
+                        .effects
+                        .values()
+                        .any(|effect| matches!(effect, Effect::Dispatched(_)))
+                    {
+                        let mut paused = cp.advance()?;
+                        for effect in paused.effects.values_mut() {
+                            if let Effect::Dispatched(intent) = effect {
+                                *effect = Effect::Reconcile(intent.clone());
+                            }
+                        }
+                        self.store
+                            .compare_and_swap(key, cp.revision, &paused)
+                            .await?;
+                        return Ok(NodeOutput::route(["tools"]));
+                    }
+                    return Err(error);
                 }
-                let version = if cp.completed.contains_key(&id) || cp.effects.contains_key(&id) {
-                    None
-                } else {
-                    tools
-                        .policy(name)?
-                        .resource_version
-                        .as_ref()
-                        .map(|version| version(arguments, context))
-                        .transpose()?
-                };
-                proposals.push((id, call_id, name, arguments, version));
-            }
+            };
             let mut results = Vec::new();
-            for (id, provider_id, name, args, resource_version) in proposals {
+            for Proposal {
+                id,
+                provider_id,
+                name,
+                args,
+                resource_version,
+            } in proposals
+            {
                 if let Some(output) = completed(&cp, &id)? {
                     results.push((provider_id.clone(), output));
                     continue;

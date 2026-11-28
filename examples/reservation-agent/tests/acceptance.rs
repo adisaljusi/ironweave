@@ -30,3 +30,5 @@ async fn stale_approval_cannot_dispatch() -> driver::Result<()> {
     stale::invalid_sibling_and_revocation().await?;
     stale::reused_provider_id().await
 }
+
+include!("acceptance/recovery_cases.rs");

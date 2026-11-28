@@ -14,8 +14,10 @@ pub fn requests(dir: &Path) -> Result<Vec<Value>> {
 }
 
 pub async fn pending(dir: &Path) -> Result<(Host, Checkpoint, Review)> {
-    fs::write(dir.join("complete-model"), [])?;
     let mut host = Host::launch(dir, "review")?;
+    host.gate(&dir.join("saw-fragment")).await?;
+    println!("observer received {FRAGMENT:?} before model completion");
+    fs::write(dir.join("complete-model"), [])?;
     host.gate(&dir.join("pending")).await?;
     let store = SqliteCheckpoints::open(dir.join("checkpoint.db")).await?;
     let cp = store.load(&thread()).await?;
@@ -48,7 +50,11 @@ pub async fn pending(dir: &Path) -> Result<(Host, Checkpoint, Review)> {
             .iter()
             .map(String::as_str)
             .collect::<Vec<_>>(),
-        ["reserve_stock"]
+        if dir.join("availability-sibling").exists() {
+            vec!["available_stock", "reserve_stock"]
+        } else {
+            vec!["reserve_stock"]
+        }
     );
     let ledger = Receiver::open(dir).await?.audit().await?;
     assert!(ledger.attempts.is_empty() && ledger.reservations.is_empty());

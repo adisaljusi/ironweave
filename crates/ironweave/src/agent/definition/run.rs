@@ -5,6 +5,8 @@ pub enum DurableAgentOutcome {
     Completed(AgentOutcome),
     PendingApproval(Review),
     Reconciliation(Intent),
+    /// The keyed receiver may have applied this intent. Calling resume retries it once.
+    Retryable(Intent),
     Cancelled,
     Failed(String),
 }
@@ -43,6 +45,7 @@ enum RunState<S> {
         key: ThreadKey,
         identity: String,
         graph: GraphVersion,
+        failure: Failure,
     },
     Parked(DurableAgentOutcome),
 }
@@ -56,6 +59,7 @@ impl<S: CheckpointStore> DurableAgentRun<S> {
         observer: Observer<Value>,
         store: Arc<S>,
         cp: Checkpoint,
+        failure: Failure,
     ) -> Self {
         Self(RunState::Active {
             run,
@@ -64,6 +68,7 @@ impl<S: CheckpointStore> DurableAgentRun<S> {
             key: cp.owner,
             identity: cp.run,
             graph: cp.graph,
+            failure,
         })
     }
 
@@ -101,6 +106,7 @@ impl<S: CheckpointStore> DurableAgentRun<S> {
                 key,
                 identity,
                 graph,
+                failure,
                 ..
             } => {
                 let result = run.wait_until(stop).await;
@@ -110,6 +116,18 @@ impl<S: CheckpointStore> DurableAgentRun<S> {
                 }
                 if let Some(outcome) = DurableAgentOutcome::read(&cp)? {
                     return Ok(outcome);
+                }
+                let lost_reply = matches!(
+                    failure.lock().expect("agent failure lock").as_ref(),
+                    Some(AgentError::Recovery(RecoveryError::Receiver(_)))
+                );
+                if lost_reply {
+                    if let Some(intent) = cp.effects.values().find_map(|effect| match effect {
+                        Effect::Dispatched(intent) if intent.keyed => Some(intent),
+                        _ => None,
+                    }) {
+                        return Ok(DurableAgentOutcome::Retryable(intent.clone()));
+                    }
                 }
                 match result.status {
                     RunStatus::Failed(error @ (RunError::Cancelled | RunError::Node(_))) => {

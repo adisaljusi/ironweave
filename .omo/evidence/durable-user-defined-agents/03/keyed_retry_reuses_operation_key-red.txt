@@ -1,0 +1,24 @@
+cargo test --locked -p reservation-agent --test acceptance -- --exact keyed_retry_reuses_operation_key --nocapture
+    Blocking waiting for file lock on build directory
+   Compiling reservation-agent v0.1.0 (/Users/adis.aljusi/repos/personal/ironweave/examples/reservation-agent)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.99s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-4d371977e77439df)
+
+running 1 test
+review host pid 72081
+observer received "Checking stock." before model completion
+pending Review { owner: ThreadKey { tenant: "warehouse", thread: "stock" }, run: "reservation-1", interrupt: "review/[\"reservation-1\",1,1,\"proposal-7\"]/3", revision: 4, call: ProposedCall { id: "[\"reservation-1\",1,1,\"proposal-7\"]", tool: "reserve_stock", arguments: Object {"quantity": Number(2), "sku": String("SKU-7")}, provider_call_id: Some("proposal-7"), resource_version: None } }, graph GraphVersion { graph: "agent:[\"reservation\",\"1\"]", schema: "reservation-state-1" }, allowance AgentAllowance { tools: {"reserve_stock"}, model_budget: 4, tool_budget: 2, model_calls: 1, tool_calls: 0 }, receiver Ledger { attempts: [], reservations: [] }
+child 72081 killed and joined (signal: 9 (SIGKILL))
+reopen-review host pid 72082
+reopened identical review revision 4, receiver Ledger { attempts: [], reservations: [] }
+Error: "host exited exit status: 0 before /var/folders/8g/njdmb7zj6dj45qvy5c7_30lc0000gn/T/.tmpoJJ2c4/receiver-committed"
+test keyed_retry_reuses_operation_key ... FAILED
+
+failures:
+
+failures:
+    keyed_retry_reuses_operation_key
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.31s
+
+error: test failed, to rerun pass `-p reservation-agent --test acceptance`

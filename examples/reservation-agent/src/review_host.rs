@@ -12,15 +12,28 @@ pub async fn run(
     store: SqliteCheckpoints,
     mode: &str,
 ) -> Result<()> {
-    let store = Arc::new(store);
+    let store = Arc::new(reservation_agent::gates::ReceiptGate::new(
+        Arc::new(store),
+        dir,
+    ));
     let outcome = if mode == "review" {
         let mut limits = config();
         limits.model_call_budget = 4;
         limits.tool_call_budget = 2;
-        def.start(store.clone(), thread(), request()?, limits)
-            .await?
-            .wait()
-            .await?
+        let mut run = def
+            .start(store.clone(), thread(), request()?, limits)
+            .await?;
+        if !dir.join("complete-model").exists() {
+            let observer = run.observer().ok_or("missing live observer")?;
+            while let Some(event) = observer.recv().await? {
+                if matches!(event.kind,ironweave::agent::EventKind::Custom{payload,..} if payload["delta"]==reservation_agent::FRAGMENT)
+                {
+                    fs::write(dir.join("saw-fragment"), [])?;
+                    break;
+                }
+            }
+        }
+        run.wait().await?
     } else {
         def.resume(store.clone(), thread(), config())
             .await?
@@ -57,6 +70,15 @@ pub async fn run(
     .await?;
     match def.resume(store, thread(), config()).await?.wait().await? {
         DurableAgentOutcome::Completed(_) => Ok(()),
+        DurableAgentOutcome::Retryable(intent) => {
+            fs::write(dir.join("retryable.json"), serde_json::to_vec(&intent)?)?;
+            println!("keyed delivery may be retried explicitly {intent:?}");
+            Ok(())
+        }
+        DurableAgentOutcome::Reconciliation(intent) => {
+            println!("parked for reconciliation {intent:?}");
+            Ok(())
+        }
         other => Err(format!("approved reservation failed: {other:?}").into()),
     }
 }

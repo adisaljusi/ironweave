@@ -126,7 +126,7 @@ Work in the existing checkout on `master`. One agent stages and pushes. Run 01, 
 
   Commit: `feat(agent): persist and review typed tool proposals`.
 
-- [ ] 3. Recover recorded and uncertain tool effects
+- [x] 3. Recover recorded and uncertain tool effects
 
   [Ticket 03](../../.scratch/durable-user-defined-agents/issues/03-recover-tool-effects.md) · Wave 3 · Blocked by 02 · GAP-3
 

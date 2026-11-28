@@ -41,6 +41,37 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let store = SqliteCheckpoints::open(dir.join("checkpoint.db")).await?;
     if mode == "review" || mode == "reopen-review" {
         review_host::run(&dir, def, store, mode.to_str().ok_or("invalid mode")?).await?;
+    } else if mode == "recover" || mode == "recover-failed" {
+        let cp = def.inspect(&store, &thread(), RUN).await?;
+        println!(
+            "replacement pid {} loaded run {} revision {}",
+            std::process::id(),
+            cp.run,
+            cp.revision
+        );
+        let mut grants = config();
+        if dir.join("revoke").exists() {
+            grants.context = ironweave::ToolContext::new("operator", Vec::<String>::new());
+        } else if dir.join("revoke-sibling").exists() {
+            grants.context = ironweave::ToolContext::new("operator", ["reserve_stock"]);
+        }
+        let outcome = def
+            .resume(Arc::new(store), thread(), grants)
+            .await?
+            .wait()
+            .await?;
+        println!("recovery outcome {outcome:?}");
+        if mode == "recover-failed" {
+            let DurableAgentOutcome::Failed(reason) = outcome else {
+                return Err("expected failed sibling".into());
+            };
+            fs::write(dir.join("failure"), reason)?;
+        } else if !matches!(
+            outcome,
+            DurableAgentOutcome::Completed(_) | DurableAgentOutcome::Reconciliation(_)
+        ) {
+            return Err("unexpected recovery outcome".into());
+        }
     } else if mode == "inspect" {
         let cp = def.inspect(&store, &thread(), RUN).await?;
         fs::write(dir.join("inspected.json"), serde_json::to_vec(&cp)?)?;

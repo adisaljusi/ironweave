@@ -118,6 +118,14 @@ impl ModelAdapter for Script {
             let mut content = vec![ContentBlock::text(FRAGMENT), proposal(CALL, json!(2))];
             if self.dir.join("invalid-sibling").exists() {
                 content.push(proposal("also-requested", json!("two")));
+            } else if self.dir.join("second-sibling").exists() {
+                content.push(proposal("also-requested", json!(1)));
+            } else if self.dir.join("availability-sibling").exists() {
+                content.push(ContentBlock::ToolCall {
+                    name: "available_stock".into(),
+                    call_id: "stock-check".into(),
+                    arguments: json!({"sku":"SKU-7","quantity":1}),
+                });
             }
             yield completion(request, content);
         }))

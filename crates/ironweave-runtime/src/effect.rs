@@ -88,7 +88,7 @@ async fn dispatch_at<S: CheckpointStore, R: EffectReceiver>(
         .get(call_id)
         .cloned()
         .ok_or(RecoveryError::Missing)?;
-    let (intent, recovering) = match effect {
+    let (intent, recovering, permitted) = match effect {
         Effect::Receipt { .. } | Effect::Reconcile(_) => return Ok(cp),
         Effect::Ready(call) => {
             if cp.cancelled {
@@ -124,29 +124,25 @@ async fn dispatch_at<S: CheckpointStore, R: EffectReceiver>(
                 .insert(call_id.into(), Effect::Dispatched(intent.clone()));
             store.compare_and_swap(&key, cp.revision, &next).await?;
             cp = next;
-            (intent, false)
+            (intent, false, true)
         }
         Effect::Dispatched(intent) => {
-            if let Some(grants) = grants {
+            let permitted = if let Some(grants) = grants {
                 let Some(crate::AgentBookkeeping::V1(spent)) = &cp.bookkeeping else {
                     return Err(RecoveryError::Incompatible);
                 };
-                if !grants.tools.contains(&intent.call.tool)
-                    || !spent.tools.contains(&intent.call.tool)
-                {
-                    return Err(RecoveryError::Invalid(format!(
-                        "tool access denied: {}",
-                        intent.call.tool
-                    )));
-                }
-            }
-            (intent, true)
+                grants.tools.contains(&intent.call.tool) && spent.tools.contains(&intent.call.tool)
+            } else {
+                true
+            };
+            (intent, true, permitted)
         }
     };
-    if intent.keyed != receiver.keyed() {
+    let compatible = intent.keyed == receiver.keyed();
+    if !compatible && grants.is_none() {
         return Err(RecoveryError::Incompatible);
     }
-    let reply = if recovering && !intent.keyed {
+    let reply = if recovering && (!intent.keyed || !permitted || !compatible) {
         None
     } else if recovering && cp.cancelled {
         receiver
@@ -154,7 +150,11 @@ async fn dispatch_at<S: CheckpointStore, R: EffectReceiver>(
             .await?
             .map(ReceiverReply::Accepted)
     } else {
-        Some(receiver.dispatch(&intent).await?)
+        match receiver.dispatch(&intent).await {
+            Ok(reply) => Some(reply),
+            Err(RecoveryError::Receiver(_)) if grants.is_some() && !intent.keyed => None,
+            Err(error) => return Err(error),
+        }
     };
     loop {
         match cp.effects.get(call_id) {

@@ -24,8 +24,8 @@
       "todos": {
         "01": "complete",
         "02": "complete",
-        "03": "pending",
-        "04": "pending",
+        "03": "complete",
+        "04": "in_progress",
         "05": "pending",
         "F1": "pending",
         "F2": "pending",

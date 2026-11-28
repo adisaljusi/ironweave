@@ -1,6 +1,8 @@
 //! Downstream reservation definition shared by the embedded and worker hosts.
+pub mod gates;
 mod model;
 pub mod receiver;
+mod tool_audit;
 use ironweave::{agent::*, *};
 use ironweave_runtime::ThreadKey;
 use schemars::JsonSchema;
@@ -29,7 +31,12 @@ pub fn definition(dir: &Path, version: &str, schema: &str) -> AgentDefinition {
             return Err(ModelError::MissingConfiguration { field: "model" }.into());
         }
         let tools = stock_tools(&dir)?;
-        let agent = Agent::new(Arc::new(model::Script::new(dir.clone())), tools);
+        let mut agent = Agent::new(Arc::new(model::Script::new(dir.clone())), tools);
+        if dir.join("audit-middleware").exists() {
+            agent = agent.with_middleware(Arc::new(tool_audit::ToolAudit(
+                dir.join("middleware-calls"),
+            )));
+        }
         if dir.join("with-retry").exists() {
             Ok(agent.with_middleware(Arc::new(ironweave::middleware::RetryModel::new(1))))
         } else {
@@ -64,10 +71,37 @@ fn stock_tools(dir: &Path) -> Result<ToolRegistry, AgentError> {
                 let receiver = receiver::Receiver::open(&dir)
                     .await
                     .map_err(|e| ToolError::Handler(e.to_string()))?;
-                receiver.reserve(&op.operation_key, stock, keyed).await
+                let result = receiver.reserve(&op.operation_key, stock, keyed).await?;
+                if dir.join("hold-reply").exists() {
+                    std::fs::write(dir.join("receiver-committed"), [])
+                        .map_err(|e| ToolError::Handler(e.to_string()))?;
+                    while !dir.join("drop-reply").exists() {
+                        tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+                    }
+                    return Err(ToolError::Handler("receiver connection lost".into()));
+                }
+                Ok(result)
             }
         },
     )?;
+    if dir.join("availability-sibling").exists() {
+        let unavailable = dir.join("version-unavailable");
+        tools.register_with_policy(
+            "available_stock",
+            "Check stock availability",
+            ToolPolicy {
+                resource_version: Some(Arc::new(move |_, _| {
+                    if unavailable.exists() {
+                        Err(ToolError::Handler("stock version lookup failed".into()))
+                    } else {
+                        Ok(1)
+                    }
+                })),
+                ..Default::default()
+            },
+            |_: Stock, _| async { Ok(ToolOutput::new("available")) },
+        )?;
+    }
     Ok(tools)
 }
 
@@ -82,7 +116,7 @@ pub fn config() -> AgentConfig {
             run: RUN.into(),
             parent: None,
         },
-        ToolContext::new("operator", ["reserve_stock"]),
+        ToolContext::new("operator", ["reserve_stock", "available_stock"]),
     )
 }
 

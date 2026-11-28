@@ -182,11 +182,11 @@ impl AgentDefinition {
             store: store.clone(),
             graph: self.graph.clone(),
         };
-        let (graph, _) =
+        let (graph, failure) =
             agent.compile(request, config, &self.graph, ctx, Some(Arc::new(session)))?;
         let (run, observer) = graph
             .resume_checkpoint_at(store.clone(), cp.owner.clone(), limits, &cp)
             .await?;
-        Ok(DurableAgentRun::active(run, observer, store, cp))
+        Ok(DurableAgentRun::active(run, observer, store, cp, failure))
     }
 }
